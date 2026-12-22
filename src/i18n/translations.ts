@@ -46,7 +46,7 @@ const es = {
 	meta: {
 		title: 'Zenith Engine — Motor 3D en Rust y Vulkan',
 		description:
-			'Zenith Engine es un motor de juegos 3D ligero y de alto rendimiento escrito desde cero en Rust y Vulkan: render propio, editor visual GameDitor, scripting Lua 5.4 aislado, física Rapier y exportación a ejecutable independiente.',
+			'Zenith Engine es un motor de juegos 3D ligero en Rust y Vulkan con editor en tiempo real, scripting Lua 5.4 aislado, física Rapier y exportación a un ejecutable independiente para Windows.',
 		ogLocale: 'es_ES',
 	},
 	nav: {
@@ -67,10 +67,10 @@ const es = {
 	hero: {
 		pillVersion: '{v} ya disponible',
 		pillPlatform: 'Windows x64',
-		titleBefore: 'El motor 3D escrito ',
-		titleGrad: 'desde cero',
-		titleAfter: ' en Rust y Vulkan',
-		lead: 'Zenith Engine reúne un render Vulkan 1.3 puro, el editor visual GameDitor, scripting Lua 5.4 aislado y física Rapier en un motor ligero, sin capas de más y listo para exportar tu juego.',
+		titleBefore: 'Haz juegos, ',
+		titleGrad: 'no pelees con el motor',
+		titleAfter: '.',
+		lead: 'Olvídate de ensamblar herramientas: editor en tiempo real, scripting Lua aislado, física y audio vienen conectados en un motor ligero en Rust y Vulkan. Dedica el tiempo al juego y expórtalo como un ejecutable independiente para Windows.',
 		download: 'Descargar {v}',
 		docs: 'Documentación',
 		metaAria: 'Requisitos y características',
@@ -207,7 +207,7 @@ const es = {
 		note: 'Requiere GPU con Vulkan 1.3 · Windows x64 · {size} · Código fuente en GitHub',
 	},
 	footer: {
-		tagline: 'Motor 3D ligero y de alto rendimiento, escrito desde cero en Rust y Vulkan.',
+		tagline: 'Un motor 3D ligero para crear y exportar tus juegos en Rust y Vulkan.',
 		version: 'v{v}',
 		product: 'Producto',
 		downloads: 'Descargas',
@@ -230,7 +230,7 @@ const en: typeof es = {
 	meta: {
 		title: 'Zenith Engine — 3D game engine in Rust and Vulkan',
 		description:
-			'Zenith Engine is a lightweight, high-performance 3D game engine written from scratch in Rust and Vulkan: custom renderer, GameDitor visual editor, isolated Lua 5.4 scripting, Rapier physics and standalone executable export.',
+			'Zenith Engine is a lightweight 3D game engine in Rust and Vulkan with a real-time editor, isolated Lua 5.4 scripting, Rapier physics and standalone Windows export.',
 		ogLocale: 'en_US',
 	},
 	nav: {
@@ -251,10 +251,10 @@ const en: typeof es = {
 	hero: {
 		pillVersion: '{v} is now available',
 		pillPlatform: 'Windows x64',
-		titleBefore: 'The 3D engine written ',
-		titleGrad: 'from scratch',
-		titleAfter: ' in Rust and Vulkan',
-		lead: 'Zenith Engine brings together a pure Vulkan 1.3 renderer, the GameDitor visual editor, isolated Lua 5.4 scripting and Rapier physics in a lean engine with no extra layers, ready to export your game.',
+		titleBefore: 'Make games, ',
+		titleGrad: 'not engine plumbing',
+		titleAfter: '.',
+		lead: 'Skip the stack: a real-time editor, sandboxed Lua scripting, physics and audio come wired together in one lean Rust + Vulkan engine. Spend your time on the game, then ship it as a standalone Windows build.',
 		download: 'Download {v}',
 		docs: 'Documentation',
 		metaAria: 'Requirements and features',
@@ -391,7 +391,7 @@ const en: typeof es = {
 		note: 'Requires a Vulkan 1.3 GPU · Windows x64 · {size} · Source code on GitHub',
 	},
 	footer: {
-		tagline: 'A lightweight, high-performance 3D engine, written from scratch in Rust and Vulkan.',
+		tagline: 'A lean 3D engine to build and ship your games in Rust and Vulkan.',
 		version: 'v{v}',
 		product: 'Product',
 		downloads: 'Downloads',
