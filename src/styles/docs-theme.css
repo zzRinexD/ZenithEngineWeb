@@ -81,7 +81,9 @@ header.header {
 }
 
 .site-title img {
-	border-radius: 8px;
+	height: 38px;
+	width: 38px;
+	border-radius: 9px;
 	box-shadow: 0 0 22px -6px rgba(59, 130, 246, 0.6);
 }
 
