@@ -1,0 +1,46 @@
+---
+title: Documentación
+description: Guías, arquitectura, referencia y decisiones técnicas de Zenith Engine.
+tableOfContents: false
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+Zenith Engine es un motor de juegos 3D ligero y de alto rendimiento escrito desde cero en **Rust + Vulkan**.
+Reúne el render propio, el editor visual **GameDitor**, el runtime **gn-runtime**, scripting **Lua 5.4**
+aislado, física **Rapier 3D** y audio 2D/3D.
+
+<Aside type="note" title="Documentación en migración">
+	Estamos trasladando aquí la documentación del motor. Mientras terminamos de publicarla, las
+	fuentes originales están disponibles en el
+	[repositorio de GitHub](https://github.com/zzRinexD/ZenithEngine/tree/main/docs).
+</Aside>
+
+## Explora el motor
+
+<CardGrid>
+	<Card title="Primeros pasos" icon="rocket">
+		Requisitos (Rust, Vulkan 1.3), cómo abrir GameDitor, ejecutar un juego exportado y correr los
+		tests. [Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine#compilar-y-ejecutar)
+	</Card>
+	<Card title="Arquitectura" icon="puzzle">
+		Mapa de crates, flujo de un frame, sombras, escena, scripting y editor.
+		[Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine/blob/main/docs/ARCHITECTURE.md)
+	</Card>
+	<Card title="GameDitor" icon="pencil">
+		Diseño del editor: paneles, Viewport, Inspector, gizmos, historial y Modo Play.
+		[Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine/blob/main/docs/EDITOR_DESIGN.md)
+	</Card>
+	<Card title="Sistema de UI" icon="seti:html">
+		UI sin widgets prefabricados: entidades 2D, capas, input inverso y API en Lua.
+		[Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine/blob/main/docs/UI_DESIGN.md)
+	</Card>
+	<Card title="Decisiones técnicas" icon="list-format">
+		Las 128 decisiones de diseño del motor, con su motivo y alternativas descartadas.
+		[Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine/blob/main/docs/DECISIONES.md)
+	</Card>
+	<Card title="Hoja de ruta" icon="map">
+		Lo pendiente para llegar a la 1.0: render, editor, scripting y plataformas.
+		[Leer en GitHub →](https://github.com/zzRinexD/ZenithEngine/blob/main/docs/ROADMAP.md)
+	</Card>
+</CardGrid>

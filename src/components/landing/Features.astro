@@ -1,0 +1,70 @@
+---
+import Icon from '../Icon.astro';
+
+const features = [
+	{
+		icon: 'layers',
+		title: 'Render Vulkan 1.3 puro',
+		text: 'RHI propio sobre ash con shaders WGSL compilados con naga. Sombras PCF de 32 taps, hasta 8 luces direccionales y caché de recursos por contenido.',
+		crate: 'gn-rhi',
+	},
+	{
+		icon: 'layout',
+		title: 'Editor visual GameDitor',
+		text: 'Jerarquía, Inspector con deshacer y rehacer, Viewport en tiempo real con gizmos 3D, Modo Play instantáneo y editor de código Lua integrado.',
+		crate: 'gn-editor',
+	},
+	{
+		icon: 'code',
+		title: 'Scripting Lua 5.4 aislado',
+		text: 'Una máquina de Lua por script con entorno enjaulado, permisos explícitos isolation y reach, y eventos de colisión, disparadores y UI.',
+		crate: 'gn-script',
+	},
+	{
+		icon: 'cube',
+		title: 'Física 3D con Rapier',
+		text: 'Colliders transformables, cuerpos dinámicos, disparadores y eventos completos de contacto: on_collision, on_trigger y sus salidas.',
+		crate: 'gn-physics',
+	},
+	{
+		icon: 'volume',
+		title: 'Audio 2D y direccional 3D',
+		text: 'Reproducción con rodio, canales de audio, bucles, pausa y reanudación, volumen por canal y sonido posicionado desde Lua.',
+		crate: 'gn-audio',
+	},
+	{
+		icon: 'export',
+		title: 'Exporta tu juego',
+		text: 'Archivo → Exportar… empaqueta escena y assets junto a gn-runtime en un ejecutable independiente para Windows, sin editor ni dependencias.',
+		crate: 'gn-runtime',
+	},
+];
+---
+
+<section class="section" id="caracteristicas">
+	<div class="container">
+		<header class="section-head">
+			<span class="eyebrow">Características</span>
+			<h2>Todo lo esencial del motor, <span class="grad">sin relleno</span></h2>
+			<p>
+				Cada pieza está escrita en Rust seguro y vive en su propio crate. Un motor compacto,
+				medido con tests y documentado decisión a decisión.
+			</p>
+		</header>
+
+		<div class="feature-grid">
+			{
+				features.map((feature) => (
+					<article class="feature-card">
+						<div class="feature-icon" aria-hidden="true">
+							<Icon name={feature.icon} size={21} />
+						</div>
+						<h3>{feature.title}</h3>
+						<p>{feature.text}</p>
+						<span class="feature-crate">{feature.crate}</span>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

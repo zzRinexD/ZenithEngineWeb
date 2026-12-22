@@ -1,0 +1,23 @@
+---
+const stats = [
+	{ value: '15', label: 'crates especializados en el workspace' },
+	{ value: '128', label: 'decisiones técnicas documentadas' },
+	{ value: '720+', label: 'tests automatizados en el motor' },
+	{ value: '0', label: 'unsafe fuera de gn-rhi' },
+];
+---
+
+<section class="stats" aria-label="Zenith Engine en cifras">
+	<div class="container">
+		<dl class="stats-grid">
+			{
+				stats.map((stat) => (
+					<div class="stats-item">
+						<dt>{stat.label}</dt>
+						<dd>{stat.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>

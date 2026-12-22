@@ -1,0 +1,80 @@
+---
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import { site } from '../../data/site';
+
+const links = [
+	{ href: '#caracteristicas', label: 'Características' },
+	{ href: '#scripting', label: 'Scripting' },
+	{ href: '#galeria', label: 'Galería' },
+	{ href: '/docs/', label: 'Documentación' },
+];
+---
+
+<header class="nav">
+	<div class="container nav-inner">
+		<Logo uid="nav" />
+		<nav class="nav-links" aria-label="Principal">
+			{
+				links.map((link) => (
+					<a href={link.href}>{link.label}</a>
+				))
+			}
+		</nav>
+		<div class="nav-actions">
+			<a
+				class="nav-icon"
+				href={site.github}
+				target="_blank"
+				rel="noopener"
+				aria-label="Zenith Engine en GitHub"
+				title="GitHub"
+			>
+				<Icon name="github" size={19} />
+			</a>
+			<a
+				class="btn btn-primary btn-sm"
+				href={site.downloadUrl}
+				rel="noopener"
+				aria-label={`Descargar ${site.versionShort} para Windows`}
+			>
+				<Icon name="download" size={16} />
+				<span>Descargar</span>
+			</a>
+			<details class="nav-mobile">
+				<summary aria-label="Abrir menú de navegación">
+					<Icon name="menu" size={19} class="icon-open" />
+					<Icon name="close" size={19} class="icon-close" />
+				</summary>
+				<nav class="nav-mobile-panel" aria-label="Navegación móvil">
+					{
+						links.map((link) => (
+							<a href={link.href}>{link.label}</a>
+						))
+					}
+				</nav>
+			</details>
+		</div>
+	</div>
+</header>
+
+<script>
+	const mobileNav = document.querySelector<HTMLDetailsElement>('.nav-mobile');
+
+	if (mobileNav) {
+		const close = () => mobileNav.removeAttribute('open');
+
+		mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+
+		document.addEventListener('click', (event) => {
+			if (mobileNav.open && !mobileNav.contains(event.target as Node)) close();
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && mobileNav.open) {
+				close();
+				mobileNav.querySelector('summary')?.focus();
+			}
+		});
+	}
+</script>

@@ -1,0 +1,75 @@
+---
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import { site } from '../../data/site';
+
+const year = 2026;
+---
+
+<footer class="footer">
+	<div class="container">
+		<div class="footer-top">
+			<div class="footer-brand">
+				<Logo uid="footer" />
+				<p>{site.tagline}</p>
+				<span class="footer-version">v{site.version}</span>
+			</div>
+
+			<nav class="footer-col" aria-label="Producto">
+				<h3>Producto</h3>
+				<ul>
+					<li><a href={site.downloadUrl} rel="noopener">Descargas</a></li>
+					<li><a href="/docs/">Documentación</a></li>
+					<li>
+						<a href={`${site.repoBlob}/docs/ROADMAP.md`} target="_blank" rel="noopener">
+							Hoja de ruta <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<nav class="footer-col" aria-label="Recursos">
+				<h3>Recursos</h3>
+				<ul>
+					<li>
+						<a href={site.github} target="_blank" rel="noopener">
+							GitHub <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+					<li>
+						<a href={`${site.repoBlob}/docs/ARCHITECTURE.md`} target="_blank" rel="noopener">
+							Arquitectura <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+					<li>
+						<a href={`${site.repoBlob}/docs/DECISIONES.md`} target="_blank" rel="noopener">
+							Decisiones técnicas <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<nav class="footer-col" aria-label="Comunidad">
+				<h3>Comunidad</h3>
+				<ul>
+					<li>
+						<a href={site.releases} target="_blank" rel="noopener">
+							Releases <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+					<li>
+						<a href={`${site.repoBlob}/AGENTS.md`} target="_blank" rel="noopener">
+							Convenciones del proyecto <Icon name="arrow-up-right" size={13} />
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+
+		<div class="footer-bottom">
+			<span>© {year} Zenith Engine. Hecho con Rust y Vulkan.</span>
+			<span class="footer-dot" aria-hidden="true">·</span>
+			<span>GameDitor · GameNgine · Lua 5.4</span>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,32 @@
+---
+import { gallery } from '../../data/gallery';
+---
+
+<section class="section" id="galeria">
+	<div class="container">
+		<header class="section-head">
+			<span class="eyebrow">Galería</span>
+			<h2>Renders reales, <span class="grad">sin retoques</span></h2>
+			<p>
+				Capturas generadas por el propio renderer del motor en sus tests de regresión. Lo que ves
+				es exactamente lo que dibuja Zenith Engine.
+			</p>
+		</header>
+
+		<div class="gallery-grid">
+			{
+				gallery.map((item) => (
+					<figure class="gallery-card">
+						<div class="gallery-media">
+							<img src={item.src} alt={item.alt} width="900" height="600" loading="lazy" decoding="async" />
+						</div>
+						<figcaption>
+							<span class="gallery-title">{item.title}</span>
+							<span class="gallery-caption">{item.caption}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>

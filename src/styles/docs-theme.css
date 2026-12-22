@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Zenith Engine — tema de la documentación (Starlight, solo oscuro)
+   ========================================================================== */
+
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	/* Tipografía */
+	--sl-font:
+		'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+		sans-serif;
+	--sl-font-mono:
+		ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Escala de grises azulada sobre fondo #09090B */
+	--sl-color-white: #f4f4f5;
+	--sl-color-gray-1: #e4e4e7;
+	--sl-color-gray-2: #c5c5cf;
+	--sl-color-gray-3: #9c9ca8;
+	--sl-color-gray-4: #6e6e7b;
+	--sl-color-gray-5: #2f3340;
+	--sl-color-gray-6: #13151d;
+	--sl-color-black: #09090b;
+
+	/* Acento eléctrico azul → cian */
+	--sl-color-accent-low: #10213e;
+	--sl-color-accent: #3b82f6;
+	--sl-color-accent-high: #a5d8ff;
+
+	/* Superficies */
+	--sl-color-bg: #09090b;
+	--sl-color-bg-nav: rgba(9, 9, 11, 0.82);
+	--sl-color-bg-sidebar: #0a0b10;
+	--sl-color-bg-inline-code: rgba(255, 255, 255, 0.07);
+	--sl-color-bg-accent: #3b82f6;
+	--sl-color-text: #c5c5cf;
+	--sl-color-text-accent: #7dd3fc;
+	--sl-color-text-invert: #06121d;
+	--sl-color-hairline-light: #1f2330;
+	--sl-color-hairline: #161923;
+	--sl-color-hairline-shade: #050608;
+	--sl-color-backdrop-overlay: rgba(4, 5, 9, 0.72);
+
+	--sl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--sl-shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+	--sl-shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+
+	--sl-content-width: 50rem;
+
+	/* Tokens propios de la web */
+	--bg: #09090b;
+	--bg-elevated: #0f1117;
+	--bg-card: #101219;
+	--border: rgba(255, 255, 255, 0.08);
+	--border-strong: rgba(255, 255, 255, 0.14);
+	--border-accent: rgba(96, 165, 250, 0.38);
+	--text: #f4f4f5;
+	--text-muted: #a1a1aa;
+	--blue: #3b82f6;
+	--cyan: #22d3ee;
+	--cyan-bright: #67e8f9;
+	--gradient-accent: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+	--radius-md: 14px;
+	--radius-sm: 8px;
+}
+
+/* Cabecera con brillo sutil */
+header.header {
+	backdrop-filter: saturate(140%) blur(14px);
+	-webkit-backdrop-filter: saturate(140%) blur(14px);
+	border-bottom: 1px solid var(--border);
+	background: rgba(9, 9, 11, 0.78);
+}
+
+.site-title {
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	font-size: 1.05rem;
+}
+
+.site-title img {
+	border-radius: 8px;
+	box-shadow: 0 0 22px -6px rgba(59, 130, 246, 0.6);
+}
+
+/* Barra lateral */
+.sidebar-pane {
+	border-inline-end: 1px solid var(--border);
+	background: linear-gradient(180deg, #0a0b10, #09090b);
+}
+
+.sidebar-content .large {
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+/* Contenido */
+.sl-markdown-content {
+	--sl-line-height: 1.75;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--cyan-bright);
+	text-decoration-color: rgba(103, 232, 249, 0.4);
+	text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	color: #fff;
+	text-decoration-color: #fff;
+}
+
+.sl-markdown-content :not(pre) > code {
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 0.12em 0.38em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: #f4f4f5;
+	letter-spacing: -0.02em;
+}
+
+h1 {
+	letter-spacing: -0.03em;
+}
+
+/* Tarjetas de Starlight */
+.sl-markdown-content .card {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+}
+
+.sl-markdown-content .card .title {
+	color: var(--text);
+	font-weight: 600;
+}
+
+.sl-markdown-content .card .icon {
+	color: var(--cyan-bright);
+}
+
+/* Bloques de código con el marco de la landing */
+.expressive-code .frame {
+	border-radius: 12px;
+}
+
+.expressive-code .frame pre {
+	border: 1px solid var(--border);
+}
+
+/* Página 404 y avisos */
+.hero .tagline {
+	color: var(--text-muted);
+}

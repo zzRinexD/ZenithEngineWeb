@@ -1,0 +1,90 @@
+---
+import Icon from '../Icon.astro';
+
+const points = [
+	{
+		title: 'Permisos explícitos entre scripts',
+		text: 'isolation(0..4) decide qué pueden leer, invocar o escribir otros scripts; reach(0..2) decide a quién puede llegar el tuyo.',
+	},
+	{
+		title: 'Eventos del motor',
+		text: 'on_collision, on_trigger, on_message y callbacks de ratón llegan al script dueño de la entidad, también con el Play en pausa.',
+	},
+	{
+		title: 'Entorno enjaulado',
+		text: 'Sin io, os, package ni debug, con límite de instrucciones por llamada y errores que solo desactivan la instancia rota.',
+	},
+	{
+		title: 'API declarativa',
+		text: 'entity, physics, input, audio, world, time, log y game: propiedades que se leen y escriben como tablas normales.',
+	},
+];
+
+const k = (s: string) => `<span class="tok-k">${s}</span>`;
+const f = (s: string) => `<span class="tok-f">${s}</span>`;
+const a = (s: string) => `<span class="tok-a">${s}</span>`;
+const s = (s: string) => `<span class="tok-s">${s}</span>`;
+const n = (s: string) => `<span class="tok-n">${s}</span>`;
+const c = (s: string) => `<span class="tok-c">${s}</span>`;
+
+const lines = [
+	c('-- jugador.lua'),
+	`${k('function')} ${f('start')}()`,
+	`    ${a('isolation')}(${n('2')}) ${c('-- otros scripts leen mis datos')}`,
+	`    ${a('reach')}(${n('1')})     ${c('-- respeto su aislamiento')}`,
+	k('end'),
+	'',
+	`${k('function')} ${f('update')}(dt)`,
+	`    ${k('if')} ${a('input')}.is_key_down(${s('"space"')}) ${k('then')}`,
+	`        ${a('entity')}.position.y = ${a('entity')}.position.y + ${n('5.0')} * dt`,
+	`    ${k('end')}`,
+	k('end'),
+	'',
+	`${k('function')} ${f('on_trigger')}(otra)`,
+	`    ${k('local')} puerta = ${a('world')}.find(${s('"Puerta"')})`,
+	`    puerta:${f('send')}(${s('"abrir"')}, ${k('true')})`,
+	`    ${a('audio')}.play_at(${s('"portal.ogg"')}, ${a('entity')}.position)`,
+	k('end'),
+];
+---
+
+<section class="section section-scripting" id="scripting">
+	<div class="container scripting-grid">
+		<div class="scripting-copy">
+			<span class="eyebrow">Scripting</span>
+			<h2>Lógica de juego en Lua, <span class="grad">sin ceremonia</span></h2>
+			<p class="scripting-lead">
+				Cada componente Script corre en su propia máquina de Lua 5.4 con su propio entorno. Tú
+				decides qué comparte con los demás.
+			</p>
+			<ul class="check-list">
+				{
+					points.map((point) => (
+						<li>
+							<span class="check-icon" aria-hidden="true">
+								<Icon name="check" size={14} />
+							</span>
+							<div>
+								<strong>{point.title}</strong>
+								<p>{point.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="code-window">
+			<div class="code-window-bar">
+				<span class="hero-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+				<span class="code-window-name">jugador.lua</span>
+				<span class="code-window-lang">Lua 5.4</span>
+			</div>
+			<pre class="code-block" tabindex="0" aria-label="Ejemplo de script en Lua"><code>{
+				lines.map((line) => (
+					<span class="line" set:html={line || ' '} />
+				))
+			}</code></pre>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,77 @@
+---
+import Icon from '../Icon.astro';
+import { site } from '../../data/site';
+---
+
+<section class="hero" id="inicio">
+	<div class="hero-grid" aria-hidden="true"></div>
+	<div class="hero-glow" aria-hidden="true"></div>
+
+	<div class="container hero-inner">
+		<a class="pill" href={site.releaseTag} target="_blank" rel="noopener">
+			<span class="pill-dot" aria-hidden="true"></span>
+			<span>{site.version} ya disponible</span>
+			<span class="pill-sep" aria-hidden="true"></span>
+			<span class="pill-muted">Windows x64</span>
+			<Icon name="arrow-right" size={14} />
+		</a>
+
+		<h1>
+			El motor 3D escrito <span class="grad">desde cero</span> en Rust y Vulkan
+		</h1>
+
+		<p class="hero-lead">
+			Zenith Engine reúne un render Vulkan 1.3 puro, el editor visual GameDitor, scripting Lua 5.4
+			aislado y física Rapier en un motor ligero, sin capas de más y listo para exportar tu juego.
+		</p>
+
+		<div class="hero-actions">
+			<a class="btn btn-primary btn-lg" href={site.downloadUrl} rel="noopener">
+				<Icon name="download" size={18} />
+				Descargar {site.versionShort}
+			</a>
+			<a class="btn btn-secondary btn-lg" href={site.docs}>
+				<Icon name="book" size={18} />
+				Documentación
+			</a>
+		</div>
+
+		<ul class="hero-meta" aria-label="Requisitos y características">
+			<li><Icon name="check" size={15} /> Windows x64 · {site.downloadSize}</li>
+			<li><Icon name="check" size={15} /> Render Vulkan 1.3</li>
+			<li><Icon name="check" size={15} /> Rust · edition 2024</li>
+		</ul>
+
+		<div class="hero-shot">
+			<div class="hero-shot-glow" aria-hidden="true"></div>
+			<div class="hero-window">
+				<div class="hero-window-bar">
+					<span class="hero-dots" aria-hidden="true">
+						<i></i><i></i><i></i>
+					</span>
+					<span class="hero-window-title">Zenith Engine · gn-runtime — Viewport</span>
+					<span class="hero-window-tag">{site.versionShort}</span>
+				</div>
+				<div class="hero-window-body">
+					<img
+						src="/screenshots/shadows.png"
+						width="900"
+						height="600"
+						alt="Escena de prueba de Zenith Engine: un plano en damero con dos cubos y sus sombras proyectadas."
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</div>
+			</div>
+
+			<div class="hero-chip hero-chip--left">
+				<span class="hero-chip-dot" aria-hidden="true"></span>
+				<span>Sombras PCF · 32 taps</span>
+			</div>
+			<div class="hero-chip hero-chip--right">
+				<span class="hero-chip-dot" aria-hidden="true"></span>
+				<span>Hasta 4 sombras · mapas 4096²</span>
+			</div>
+		</div>
+	</div>
+</section>
