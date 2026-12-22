@@ -9,7 +9,7 @@ export default defineConfig({
 		starlight({
 			title: 'Zenith Engine',
 			description:
-				'Documentación de Zenith Engine: motor de juegos 3D ligero y de alto rendimiento en Rust y Vulkan.',
+				'Zenith Engine documentation: a lightweight, high-performance 3D game engine built in Rust and Vulkan.',
 			logo: { src: './public/favicon.svg', alt: 'Zenith Engine' },
 			favicon: '/favicon.ico',
 			head: [
@@ -22,10 +22,10 @@ export default defineConfig({
 					attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
 				},
 			],
-			// El español es el idioma raíz (sin prefijo); el inglés vive en /en/docs/...
+			// El inglés es el idioma raíz (sin prefijo); el español vive en /es/docs/...
 			locales: {
-				root: { label: 'Español', lang: 'es' },
-				en: { label: 'English', lang: 'en' },
+				root: { label: 'English', lang: 'en' },
+				es: { label: 'Español', lang: 'es' },
 			},
 			social: [
 				{
@@ -42,12 +42,12 @@ export default defineConfig({
 			credits: false,
 			sidebar: [
 				{
-					label: 'Empezar',
-					translations: { en: 'Get started' },
+					label: 'Get started',
+					translations: { es: 'Empezar' },
 					items: [
 						{
-							label: 'Documentación',
-							translations: { en: 'Documentation' },
+							label: 'Documentation',
+							translations: { es: 'Documentación' },
 							slug: 'docs',
 						},
 					],

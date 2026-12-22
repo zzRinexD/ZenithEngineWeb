@@ -1,8 +1,8 @@
 /**
  * Idiomas de la web y textos de la landing.
  *
- * - `es` es el idioma por defecto y vive en la raíz (`/`).
- * - Cada idioma adicional vive bajo su prefijo (`/en/`) y su documentación
+ * - `en` es el idioma principal y vive en la raíz (`/`).
+ * - Cada idioma adicional vive bajo su prefijo (`/es/`) y su documentación
  *   en `/<código>/docs/`.
  * - `en` está tipado como `typeof es`, así que TypeScript obliga a que ambas
  *   traducciones tengan exactamente las mismas claves.
@@ -13,25 +13,25 @@
  */
 
 export const languages = {
-	es: {
-		label: 'Español',
-		short: 'ES',
-		htmlLang: 'es',
-		base: '/',
-		docs: '/docs/',
-	},
 	en: {
 		label: 'English',
 		short: 'EN',
 		htmlLang: 'en',
-		base: '/en/',
-		docs: '/en/docs/',
+		base: '/',
+		docs: '/docs/',
+	},
+	es: {
+		label: 'Español',
+		short: 'ES',
+		htmlLang: 'es',
+		base: '/es/',
+		docs: '/es/docs/',
 	},
 } as const;
 
 export type Lang = keyof typeof languages;
 
-export const defaultLang: Lang = 'es';
+export const defaultLang: Lang = 'en';
 
 /** Sustituye marcadores `{clave}` de una plantilla. */
 export function fmt(template: string, values: Record<string, string | number>): string {
@@ -408,4 +408,4 @@ const en: typeof es = {
 	},
 };
 
-export const translations: Record<Lang, typeof es> = { es, en };
+export const translations: Record<Lang, typeof es> = { en, es };

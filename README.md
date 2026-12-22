@@ -9,8 +9,9 @@ Sitio estático construido con **Astro + Starlight**, desplegado en Vercel en
 
 - **Fase 1 (hecha):** esqueleto Astro + Starlight, tema oscuro propio (Inter +
   azul eléctrico/cian), landing completa y página de documentación inicial.
-- **i18n (hecho):** español en la raíz (`/`) e inglés en `/en/`, con selector de
-  idioma en la landing (escritorio y menú móvil) y en la documentación.
+- **i18n (hecho):** inglés como idioma principal en la raíz (`/`) y español en
+  `/es/`, con selector de idioma en la landing (escritorio y menú móvil) y en
+  la documentación.
 - **Fase 2 (pendiente):** sincronización de la documentación de GameNgine
   (`docs/*.md` + README) y troceado de `DECISIONES.md` en índice + páginas.
 - **Fase 3 (pendiente):** página de descargas con `releases.json` (última
@@ -41,15 +42,15 @@ src/
     Logo.astro            # marca con wordmark
     landing/              # Nav, Hero, Stats, Features, CodeShowcase, Gallery, Cta, Footer
     starlight/            # ThemeProvider (tema oscuro fijo) y ThemeSelect vacío
-  content/docs/docs/      # documentación en español (Starlight) — Fase 2 la genera desde GameNgine
-  content/docs/en/docs/   # documentación en inglés
+  content/docs/docs/      # documentación en inglés (Starlight) — Fase 2 la genera desde GameNgine
+  content/docs/es/docs/   # documentación en español
   data/
     site.ts               # enlaces externos, versión, descarga
     gallery.ts            # lista de capturas de la galería
   i18n/translations.ts    # idiomas y todos los textos de la landing (es + en)
   layouts/BaseLayout.astro # <head>, SEO, hreflang, nav y footer de la landing
-  pages/index.astro       # landing en español (/)
-  pages/en/index.astro    # landing en inglés (/en/)
+  pages/index.astro       # landing en inglés (/)
+  pages/es/index.astro    # landing en español (/es/)
   styles/
     theme.css             # tokens + @font-face (compartido)
     landing.css           # estilos de la landing
@@ -74,7 +75,7 @@ src/
 - **Colores y tipografía:** `src/styles/theme.css` (tokens) y
   `src/components/landing/*` (contenido).
 - **Documentación:** `astro.config.mjs` (sidebar e idiomas) y
-  `src/content/docs/docs/` (español) / `src/content/docs/en/docs/` (inglés).
+  `src/content/docs/docs/` (inglés) / `src/content/docs/es/docs/` (español).
 
 ## Despliegue en Vercel
 
