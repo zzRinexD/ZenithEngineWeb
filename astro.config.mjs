@@ -5,6 +5,8 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://zenith-engine.vercel.app',
+	// Oculta la barra flotante de Astro en `astro dev` (no existe en el build).
+	devToolbar: { enabled: false },
 	integrations: [
 		starlight({
 			title: 'Zenith Engine',
