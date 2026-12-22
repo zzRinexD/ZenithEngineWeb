@@ -12,8 +12,10 @@ export default defineConfig({
 				'Documentación de Zenith Engine: motor de juegos 3D ligero y de alto rendimiento en Rust y Vulkan.',
 			logo: { src: './public/favicon.svg', alt: 'Zenith Engine' },
 			favicon: '/favicon.svg',
+			// El español es el idioma raíz (sin prefijo); el inglés vive en /en/docs/...
 			locales: {
 				root: { label: 'Español', lang: 'es' },
+				en: { label: 'English', lang: 'en' },
 			},
 			social: [
 				{
@@ -31,7 +33,14 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Empezar',
-					items: [{ label: 'Documentación', slug: 'docs' }],
+					translations: { en: 'Get started' },
+					items: [
+						{
+							label: 'Documentación',
+							translations: { en: 'Documentation' },
+							slug: 'docs',
+						},
+					],
 				},
 			],
 		}),

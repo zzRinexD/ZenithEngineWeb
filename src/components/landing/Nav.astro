@@ -2,19 +2,31 @@
 import Icon from '../Icon.astro';
 import Logo from '../Logo.astro';
 import { site } from '../../data/site';
+import { languages, translations, fmt, type Lang } from '../../i18n/translations';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang].nav;
+const current = languages[lang];
 
 const links = [
-	{ href: '#caracteristicas', label: 'Características' },
-	{ href: '#scripting', label: 'Scripting' },
-	{ href: '#galeria', label: 'Galería' },
-	{ href: '/docs/', label: 'Documentación' },
+	{ href: '#caracteristicas', label: t.features },
+	{ href: '#scripting', label: t.scripting },
+	{ href: '#galeria', label: t.gallery },
+	{ href: current.docs, label: t.docs },
 ];
+
+const langs = Object.entries(languages) as [Lang, (typeof languages)[Lang]][];
+const downloadAria = fmt(t.downloadAria, { v: site.versionShort });
 ---
 
 <header class="nav">
 	<div class="container nav-inner">
-		<Logo uid="nav" />
-		<nav class="nav-links" aria-label="Principal">
+		<Logo uid="nav" lang={lang} />
+		<nav class="nav-links" aria-label={t.mainLabel}>
 			{
 				links.map((link) => (
 					<a href={link.href}>{link.label}</a>
@@ -22,36 +34,62 @@ const links = [
 			}
 		</nav>
 		<div class="nav-actions">
+			<div class="lang-switch" role="group" aria-label={t.language}>
+				{
+					langs.map(([code, info]) => (
+						<a
+							href={info.base}
+							lang={code}
+							hreflang={code}
+							aria-label={info.label}
+							title={info.label}
+							aria-current={code === lang ? 'true' : undefined}
+						>
+							{info.short}
+						</a>
+					))
+				}
+			</div>
 			<a
 				class="nav-icon"
 				href={site.github}
 				target="_blank"
 				rel="noopener"
-				aria-label="Zenith Engine en GitHub"
+				aria-label={t.githubAria}
 				title="GitHub"
 			>
 				<Icon name="github" size={19} />
 			</a>
-			<a
-				class="btn btn-primary btn-sm"
-				href={site.downloadUrl}
-				rel="noopener"
-				aria-label={`Descargar ${site.versionShort} para Windows`}
-			>
+			<a class="btn btn-primary btn-sm" href={site.downloadUrl} rel="noopener" aria-label={downloadAria}>
 				<Icon name="download" size={16} />
-				<span>Descargar</span>
+				<span>{t.download}</span>
 			</a>
 			<details class="nav-mobile">
-				<summary aria-label="Abrir menú de navegación">
+				<summary aria-label={t.menuOpen}>
 					<Icon name="menu" size={19} class="icon-open" />
 					<Icon name="close" size={19} class="icon-close" />
 				</summary>
-				<nav class="nav-mobile-panel" aria-label="Navegación móvil">
+				<nav class="nav-mobile-panel" aria-label={t.menuLabel}>
 					{
 						links.map((link) => (
 							<a href={link.href}>{link.label}</a>
 						))
 					}
+					<div class="nav-mobile-lang" role="group" aria-label={t.menuLanguage}>
+						{
+							langs.map(([code, info]) => (
+								<a
+									href={info.base}
+									lang={code}
+									hreflang={code}
+									aria-current={code === lang ? 'true' : undefined}
+								>
+									<span class="nav-mobile-lang-code">{info.short}</span>
+									{info.label}
+								</a>
+							))
+						}
+					</div>
 				</nav>
 			</details>
 		</div>

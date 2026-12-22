@@ -1,17 +1,19 @@
 ---
-const stats = [
-	{ value: '15', label: 'crates especializados en el workspace' },
-	{ value: '128', label: 'decisiones técnicas documentadas' },
-	{ value: '720+', label: 'tests automatizados en el motor' },
-	{ value: '0', label: 'unsafe fuera de gn-rhi' },
-];
+import { translations, type Lang } from '../../i18n/translations';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang].stats;
 ---
 
-<section class="stats" aria-label="Zenith Engine en cifras">
+<section class="stats" aria-label={t.aria}>
 	<div class="container">
 		<dl class="stats-grid">
 			{
-				stats.map((stat) => (
+				t.items.map((stat) => (
 					<div class="stats-item">
 						<dt>{stat.label}</dt>
 						<dd>{stat.value}</dd>

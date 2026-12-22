@@ -1,0 +1,95 @@
+---
+import '../styles/theme.css';
+import '../styles/landing.css';
+
+import Nav from '../components/landing/Nav.astro';
+import Footer from '../components/landing/Footer.astro';
+import { site } from '../data/site';
+import { languages, translations, type Lang } from '../i18n/translations';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const current = languages[lang];
+
+const title = t.meta.title;
+const description = t.meta.description;
+const siteUrl = Astro.site ?? new URL('https://zenith-engine.vercel.app');
+const canonical = new URL(current.base, siteUrl).href;
+const ogImage = new URL('/screenshots/shadows.png', siteUrl).href;
+
+const codes = Object.keys(languages) as Lang[];
+const alternates = codes.map((code) => ({
+	code,
+	href: new URL(languages[code].base, siteUrl).href,
+	ogLocale: translations[code].meta.ogLocale,
+}));
+---
+
+<!doctype html>
+<html lang={current.htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="zzRinexD" />
+		<meta name="theme-color" content="#09090b" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonical} />
+		{
+			alternates.map((alternate) => (
+				<link rel="alternate" hreflang={alternate.code} href={alternate.href} />
+			))
+		}
+		<link rel="alternate" hreflang="x-default" href={new URL(languages.es.base, siteUrl).href} />
+		<link rel="preload" href="/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="preload" href="/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={t.meta.ogLocale} />
+		{
+			alternates
+				.filter((alternate) => alternate.code !== lang)
+				.map((alternate) => <meta property="og:locale:alternate" content={alternate.ogLocale} />)
+		}
+		<meta property="og:site_name" content="Zenith Engine" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'SoftwareApplication',
+				name: site.name,
+				description,
+				applicationCategory: 'GameApplication',
+				operatingSystem: 'Windows',
+				softwareVersion: site.version,
+				inLanguage: current.htmlLang,
+				url: canonical,
+				downloadUrl: site.downloadUrl,
+				sameAs: [site.github],
+				offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+			})}
+		/>
+	</head>
+	<body>
+		<a class="skip-link" href="#contenido">{t.skipLink}</a>
+		<Nav lang={lang} />
+		<main id="contenido">
+			<slot />
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>

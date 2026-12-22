@@ -9,6 +9,8 @@ Sitio estático construido con **Astro + Starlight**, desplegado en Vercel en
 
 - **Fase 1 (hecha):** esqueleto Astro + Starlight, tema oscuro propio (Inter +
   azul eléctrico/cian), landing completa y página de documentación inicial.
+- **i18n (hecho):** español en la raíz (`/`) e inglés en `/en/`, con selector de
+  idioma en la landing (escritorio y menú móvil) y en la documentación.
 - **Fase 2 (pendiente):** sincronización de la documentación de GameNgine
   (`docs/*.md` + README) y troceado de `DECISIONES.md` en índice + páginas.
 - **Fase 3 (pendiente):** página de descargas con `releases.json` (última
@@ -38,11 +40,15 @@ src/
     Logo.astro            # marca con wordmark
     landing/              # Nav, Hero, Stats, Features, CodeShowcase, Gallery, Cta, Footer
     starlight/            # ThemeProvider (tema oscuro fijo) y ThemeSelect vacío
-  content/docs/docs/      # documentación (Starlight) — Fase 2 la genera desde GameNgine
+  content/docs/docs/      # documentación en español (Starlight) — Fase 2 la genera desde GameNgine
+  content/docs/en/docs/   # documentación en inglés
   data/
     site.ts               # enlaces externos, versión, descarga
     gallery.ts            # lista de capturas de la galería
-  pages/index.astro       # landing
+  i18n/translations.ts    # idiomas y todos los textos de la landing (es + en)
+  layouts/BaseLayout.astro # <head>, SEO, hreflang, nav y footer de la landing
+  pages/index.astro       # landing en español (/)
+  pages/en/index.astro    # landing en inglés (/en/)
   styles/
     theme.css             # tokens + @font-face (compartido)
     landing.css           # estilos de la landing
@@ -54,11 +60,20 @@ src/
 - **Enlaces, versión y descarga:** `src/data/site.ts`. La descarga apunta
   directamente a GitHub Releases:
   `https://github.com/zzRinexD/ZenithEngine/releases/download/v0.9.0-beta/ZenithEngine-0.9-beta-win64.zip`.
-- **Galería:** `src/data/gallery.ts` + imágenes en `public/screenshots/`. El grid
+- **Textos e idiomas:** `src/i18n/translations.ts`. El diccionario `en` está
+  tipado como `typeof es`, así que TypeScript avisa si falta una traducción. El
+  selector de idioma está en `Nav.astro` (escritorio + móvil); en la
+  documentación lo aporta Starlight (`locales` en `astro.config.mjs`). Para
+  añadir un idioma: añádelo a `languages`, crea su diccionario, registra sus
+  docs en `astro.config.mjs` y añade `src/pages/<código>/index.astro` y
+  `src/content/docs/<código>/docs/index.mdx`.
+- **Galería:** `src/data/gallery.ts` + imágenes en `public/screenshots/`. Los
+  textos de cada captura están en `translations.ts` (`gallery.items`). El grid
   se adapta a cualquier cantidad de capturas.
 - **Colores y tipografía:** `src/styles/theme.css` (tokens) y
   `src/components/landing/*` (contenido).
-- **Documentación:** `astro.config.mjs` (sidebar) y `src/content/docs/docs/`.
+- **Documentación:** `astro.config.mjs` (sidebar e idiomas) y
+  `src/content/docs/docs/` (español) / `src/content/docs/en/docs/` (inglés).
 
 ## Despliegue en Vercel
 

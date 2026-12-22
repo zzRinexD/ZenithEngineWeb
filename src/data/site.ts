@@ -9,7 +9,5 @@ export const site = {
 	releaseTag: 'https://github.com/zzRinexD/ZenithEngine/releases/tag/v0.9.0-beta',
 	downloadUrl:
 		'https://github.com/zzRinexD/ZenithEngine/releases/download/v0.9.0-beta/ZenithEngine-0.9-beta-win64.zip',
-	downloadSize: '12,5 MB',
-	docs: '/docs/',
 	repoBlob: 'https://github.com/zzRinexD/ZenithEngine/blob/main',
 } as const;

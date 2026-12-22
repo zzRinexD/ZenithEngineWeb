@@ -1,24 +1,13 @@
 ---
 import Icon from '../Icon.astro';
+import { translations, type Lang } from '../../i18n/translations';
 
-const points = [
-	{
-		title: 'Permisos explícitos entre scripts',
-		text: 'isolation(0..4) decide qué pueden leer, invocar o escribir otros scripts; reach(0..2) decide a quién puede llegar el tuyo.',
-	},
-	{
-		title: 'Eventos del motor',
-		text: 'on_collision, on_trigger, on_message y callbacks de ratón llegan al script dueño de la entidad, también con el Play en pausa.',
-	},
-	{
-		title: 'Entorno enjaulado',
-		text: 'Sin io, os, package ni debug, con límite de instrucciones por llamada y errores que solo desactivan la instancia rota.',
-	},
-	{
-		title: 'API declarativa',
-		text: 'entity, physics, input, audio, world, time, log y game: propiedades que se leen y escriben como tablas normales.',
-	},
-];
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang].code;
 
 const k = (s: string) => `<span class="tok-k">${s}</span>`;
 const f = (s: string) => `<span class="tok-f">${s}</span>`;
@@ -27,11 +16,13 @@ const s = (s: string) => `<span class="tok-s">${s}</span>`;
 const n = (s: string) => `<span class="tok-n">${s}</span>`;
 const c = (s: string) => `<span class="tok-c">${s}</span>`;
 
+const sample = t.sample;
+
 const lines = [
-	c('-- jugador.lua'),
+	c(sample.header),
 	`${k('function')} ${f('start')}()`,
-	`    ${a('isolation')}(${n('2')}) ${c('-- otros scripts leen mis datos')}`,
-	`    ${a('reach')}(${n('1')})     ${c('-- respeto su aislamiento')}`,
+	`    ${a('isolation')}(${n('2')}) ${c(sample.commentIsolation)}`,
+	`    ${a('reach')}(${n('1')})     ${c(sample.commentReach)}`,
 	k('end'),
 	'',
 	`${k('function')} ${f('update')}(dt)`,
@@ -40,10 +31,10 @@ const lines = [
 	`    ${k('end')}`,
 	k('end'),
 	'',
-	`${k('function')} ${f('on_trigger')}(otra)`,
-	`    ${k('local')} puerta = ${a('world')}.find(${s('"Puerta"')})`,
-	`    puerta:${f('send')}(${s('"abrir"')}, ${k('true')})`,
-	`    ${a('audio')}.play_at(${s('"portal.ogg"')}, ${a('entity')}.position)`,
+	`${k('function')} ${f('on_trigger')}(${sample.triggerParam})`,
+	`    ${k('local')} ${sample.doorVar} = ${a('world')}.find(${s(`"${sample.target}"`)})`,
+	`    ${sample.doorVar}:${f('send')}(${s(`"${sample.message}"`)}, ${k('true')})`,
+	`    ${a('audio')}.play_at(${s(`"${sample.file}"`)}, ${a('entity')}.position)`,
 	k('end'),
 ];
 ---
@@ -51,15 +42,14 @@ const lines = [
 <section class="section section-scripting" id="scripting">
 	<div class="container scripting-grid">
 		<div class="scripting-copy">
-			<span class="eyebrow">Scripting</span>
-			<h2>Lógica de juego en Lua, <span class="grad">sin ceremonia</span></h2>
-			<p class="scripting-lead">
-				Cada componente Script corre en su propia máquina de Lua 5.4 con su propio entorno. Tú
-				decides qué comparte con los demás.
-			</p>
+			<span class="eyebrow">{t.eyebrow}</span>
+			<h2>
+				{t.titleBefore}<span class="grad">{t.titleGrad}</span>
+			</h2>
+			<p class="scripting-lead">{t.lead}</p>
 			<ul class="check-list">
 				{
-					points.map((point) => (
+					t.points.map((point) => (
 						<li>
 							<span class="check-icon" aria-hidden="true">
 								<Icon name="check" size={14} />
@@ -77,10 +67,10 @@ const lines = [
 		<div class="code-window">
 			<div class="code-window-bar">
 				<span class="hero-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-				<span class="code-window-name">jugador.lua</span>
-				<span class="code-window-lang">Lua 5.4</span>
+				<span class="code-window-name">{t.filename}</span>
+				<span class="code-window-lang">{t.langLabel}</span>
 			</div>
-			<pre class="code-block" tabindex="0" aria-label="Ejemplo de script en Lua"><code>{
+			<pre class="code-block" tabindex="0" aria-label={t.codeAria}><code>{
 				lines.map((line) => (
 					<span class="line" set:html={line || ' '} />
 				))

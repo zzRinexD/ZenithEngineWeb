@@ -4,17 +4,22 @@
  * vértice superior iluminado (el «zenit»). `uid` evita ids de gradiente
  * duplicados cuando hay varias instancias en la misma página.
  */
+import { languages, translations, type Lang } from '../i18n/translations';
+
 interface Props {
 	uid: string;
+	lang?: Lang;
 	class?: string;
 }
 
-const { uid, class: className } = Astro.props;
+const { uid, lang = 'es', class: className } = Astro.props;
 const bgId = `logo-bg-${uid}`;
 const lineId = `logo-line-${uid}`;
+const homeLabel = translations[lang].nav.home;
+const homeHref = languages[lang].base;
 ---
 
-<a href="/" class:list={['logo', className]} aria-label="Zenith Engine — Inicio">
+<a href={homeHref} class:list={['logo', className]} aria-label={homeLabel}>
 	<svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
 		<defs>
 			<linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">

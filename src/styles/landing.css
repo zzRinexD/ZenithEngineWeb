@@ -262,6 +262,50 @@ img {
 	border-color: var(--border-strong);
 }
 
+/* Selector de idioma de escritorio (ES / EN) */
+
+.lang-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	height: 36px;
+	padding: 3px;
+	border: 1px solid var(--border);
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.lang-switch a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 31px;
+	height: 100%;
+	padding: 0 7px;
+	border-radius: 6px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	color: var(--text-muted);
+	transition:
+		color 0.15s ease,
+		background 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.lang-switch a:hover {
+	color: var(--text);
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-switch a[aria-current='true'] {
+	color: #e0f2fe;
+	background: rgba(96, 165, 250, 0.18);
+	box-shadow:
+		inset 0 0 0 1px rgba(125, 211, 252, 0.35),
+		0 4px 14px -8px rgba(34, 211, 238, 0.8);
+}
+
 /* Menú móvil (details/summary, sin dependencias) */
 
 .nav-mobile {
@@ -349,6 +393,48 @@ img {
 .nav-mobile-panel a:hover {
 	color: #fff;
 	background: rgba(96, 165, 250, 0.12);
+}
+
+/* Idiomas dentro del panel móvil */
+
+.nav-mobile-lang {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-top: 6px;
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+}
+
+.nav-mobile-panel .nav-mobile-lang a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	padding: 9px 8px;
+	border: 1px solid var(--border);
+	border-radius: 9px;
+	font-size: 0.82rem;
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.nav-mobile-panel .nav-mobile-lang a:hover {
+	color: var(--text);
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-mobile-panel .nav-mobile-lang a[aria-current='true'] {
+	color: #e0f2fe;
+	border-color: rgba(125, 211, 252, 0.35);
+	background: rgba(96, 165, 250, 0.16);
+}
+
+.nav-mobile-lang-code {
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	opacity: 0.85;
 }
 
 /* --- Hero ----------------------------------------------------------------- */
@@ -1321,8 +1407,12 @@ h2 {
 	}
 }
 
-@media (max-width: 880px) {
+@media (max-width: 960px) {
 	.nav-links {
+		display: none;
+	}
+
+	.nav-actions > .lang-switch {
 		display: none;
 	}
 

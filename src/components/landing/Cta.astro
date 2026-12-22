@@ -1,31 +1,38 @@
 ---
 import Icon from '../Icon.astro';
 import { site } from '../../data/site';
+import { translations, fmt, type Lang } from '../../i18n/translations';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = translations[lang];
+const t = dict.cta;
+const values = { v: site.versionShort, size: dict.size };
 ---
 
 <section class="section section-cta">
 	<div class="container">
 		<div class="cta-card">
 			<div class="cta-glow" aria-hidden="true"></div>
-			<span class="eyebrow">Empieza hoy</span>
-			<h2>Prueba Zenith Engine <span class="grad">{site.versionShort}</span></h2>
-			<p>
-				Descarga el paquete para Windows x64, abre GameDitor y exporta tu primer juego con
-				gn-runtime en un ejecutable independiente.
-			</p>
+			<span class="eyebrow">{t.eyebrow}</span>
+			<h2>
+				{t.titleBefore}<span class="grad">{fmt(t.titleGrad, values)}</span>
+			</h2>
+			<p>{t.lead}</p>
 			<div class="cta-actions">
 				<a class="btn btn-primary btn-lg" href={site.downloadUrl} rel="noopener">
 					<Icon name="download" size={18} />
-					Descargar para Windows
+					{t.download}
 				</a>
 				<a class="btn btn-secondary btn-lg" href={site.github} target="_blank" rel="noopener">
 					<Icon name="github" size={18} />
-					Ver en GitHub
+					{t.github}
 				</a>
 			</div>
-			<p class="cta-note">
-				Requiere GPU con Vulkan 1.3 · Windows x64 · {site.downloadSize} · Código fuente en GitHub
-			</p>
+			<p class="cta-note">{fmt(t.note, values)}</p>
 		</div>
 	</div>
 </section>
