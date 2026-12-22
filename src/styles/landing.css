@@ -1015,6 +1015,24 @@ h2 {
 	border-color: rgba(125, 211, 252, 0.3);
 }
 
+/* Captura destacada a todo el ancho (el editor) */
+
+.gallery-card--featured {
+	grid-column: 1 / -1;
+}
+
+.gallery-card--featured .gallery-media {
+	aspect-ratio: 1918 / 992;
+}
+
+.gallery-card--featured figcaption {
+	padding: 18px 24px 21px;
+}
+
+.gallery-card--featured .gallery-title {
+	font-size: 1.05rem;
+}
+
 .gallery-media {
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
@@ -1031,6 +1049,11 @@ h2 {
 
 .gallery-card:hover .gallery-media img {
 	transform: scale(1.035);
+}
+
+/* La captura del editor no se recorta al pasar el ratón: es UI con texto en los bordes */
+.gallery-card--featured:hover .gallery-media img {
+	transform: none;
 }
 
 .gallery-card figcaption {

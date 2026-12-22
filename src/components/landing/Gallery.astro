@@ -6,19 +6,26 @@ import { gallery } from '../../data/gallery';
 	<div class="container">
 		<header class="section-head">
 			<span class="eyebrow">Galería</span>
-			<h2>Renders reales, <span class="grad">sin retoques</span></h2>
+			<h2>El editor y el renderer, <span class="grad">sin retoques</span></h2>
 			<p>
-				Capturas generadas por el propio renderer del motor en sus tests de regresión. Lo que ves
-				es exactamente lo que dibuja Zenith Engine.
+				GameDitor en marcha y capturas generadas por el propio renderer en sus tests de
+				regresión. Lo que ves es exactamente lo que dibuja Zenith Engine.
 			</p>
 		</header>
 
 		<div class="gallery-grid">
 			{
 				gallery.map((item) => (
-					<figure class="gallery-card">
+					<figure class:list={['gallery-card', { 'gallery-card--featured': item.featured }]}>
 						<div class="gallery-media">
-							<img src={item.src} alt={item.alt} width="900" height="600" loading="lazy" decoding="async" />
+							<img
+								src={item.src}
+								alt={item.alt}
+								width={item.width}
+								height={item.height}
+								loading="lazy"
+								decoding="async"
+							/>
 						</div>
 						<figcaption>
 							<span class="gallery-title">{item.title}</span>

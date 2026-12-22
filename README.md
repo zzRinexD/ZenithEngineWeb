@@ -31,7 +31,7 @@ astro.config.mjs          # configuración de Astro + Starlight (sitio, sidebar,
 public/
   favicon.svg             # marca (cubo isométrico azul→cian)
   fonts/                  # Inter Regular/SemiBold + OFL (copiadas de GameNgine)
-  screenshots/            # capturas de la galería (renders reales de gn-app)
+  screenshots/            # capturas de la galería (editor GameDitor + renders reales de gn-app)
 src/
   components/
     Icon.astro            # iconos de línea de la landing
@@ -70,5 +70,7 @@ src/
 ## Créditos
 
 - Tipografía **Inter** (SIL Open Font License 1.1, ver `public/fonts/OFL.txt`).
-- Capturas de la galería: renders reales de los tests golden de `gn-app` en
-  [GameNgine](https://github.com/zzRinexD/ZenithEngine).
+- Capturas de la galería: `editor-gameditor.webp` es una captura real de
+  GameDitor; el resto son renders reales de los tests golden de `gn-app` en
+  [GameNgine](https://github.com/zzRinexD/ZenithEngine). La captura del editor
+  se usa también en el hero.
