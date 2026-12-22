@@ -3,14 +3,14 @@
  * Marca de Zenith Engine: icono oficial (la «Z» con los ejes 3D) + wordmark.
  * El icono vive en `public/favicon.svg`, compartido con el favicon y Starlight.
  */
-import { languages, translations, type Lang } from '../i18n/translations';
+import { defaultLang, languages, translations, type Lang } from '../i18n/translations';
 
 interface Props {
 	lang?: Lang;
 	class?: string;
 }
 
-const { lang = 'es', class: className } = Astro.props;
+const { lang = defaultLang, class: className } = Astro.props;
 const homeLabel = translations[lang].nav.home;
 const homeHref = languages[lang].base;
 ---

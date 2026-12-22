@@ -1,5 +1,7 @@
 /* ==========================================================================
    Zenith Engine — tokens y tipografía compartidos (landing + documentación)
+   Paleta inspirada en el icono: obsidiana, blanco y los tres ejes del gizmo
+   (rojo X, verde Y, azul Z).
    Inter (Regular / SemiBold, licencia OFL en /fonts/OFL.txt)
    ========================================================================== */
 
@@ -22,32 +24,43 @@
 :root {
 	color-scheme: dark;
 
-	/* Superficies */
-	--bg: #09090b;
-	--bg-deep: #06070a;
-	--bg-elevated: #0f1117;
-	--bg-card: #101219;
-	--bg-card-hover: #141826;
-	--bg-code: #0b0d13;
+	/* Superficies (obsidiana, como el fondo del icono) */
+	--bg: #08080a;
+	--bg-deep: #050506;
+	--bg-elevated: #101013;
+	--bg-card: #0f0f13;
+	--bg-card-hover: #15151a;
+	--bg-code: #0a0a0d;
 
 	/* Bordes */
 	--border: rgba(255, 255, 255, 0.08);
-	--border-strong: rgba(255, 255, 255, 0.14);
-	--border-accent: rgba(96, 165, 250, 0.38);
+	--border-strong: rgba(255, 255, 255, 0.15);
+	--border-accent: rgba(41, 121, 255, 0.45);
 
 	/* Texto */
-	--text: #f4f4f5;
-	--text-soft: #d4d4d8;
-	--text-muted: #a1a1aa;
-	--text-dim: #7b7b87;
+	--text: #f5f5f7;
+	--text-soft: #d8d8e0;
+	--text-muted: #a6a6b2;
+	--text-dim: #8a8a97;
 
-	/* Acentos */
-	--blue: #3b82f6;
-	--blue-bright: #60a5fa;
-	--cyan: #22d3ee;
-	--cyan-bright: #67e8f9;
-	--gradient-accent: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
-	--gradient-soft: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(34, 211, 238, 0.1));
+	/* Ejes del gizmo (colores del logo) */
+	--red: #ff3b5c;
+	--red-bright: #ff8fa3;
+	--green: #00e676;
+	--green-bright: #63f0a8;
+	--blue: #2979ff;
+	--blue-bright: #8ab4ff;
+	--accent: var(--blue);
+
+	/* Tres puntos de los ejes (motivo recurrente: cejas, pills, chips) */
+	--axis-dots:
+		radial-gradient(circle at 2.5px 50%, var(--red) 0 1.7px, transparent 2.1px),
+		radial-gradient(circle at 7px 50%, var(--green) 0 1.7px, transparent 2.1px),
+		radial-gradient(circle at 11.5px 50%, var(--blue) 0 1.7px, transparent 2.1px);
+
+	/* Acento principal (eje Z): blanco de la «Z» → azul del aro */
+	--gradient-accent: linear-gradient(100deg, #ffffff 0%, #cfe0ff 42%, #6ea8ff 100%);
+	--gradient-soft: linear-gradient(135deg, rgba(41, 121, 255, 0.18), rgba(0, 230, 118, 0.08));
 
 	/* Tipografía */
 	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -59,11 +72,12 @@
 	--radius-sm: 8px;
 	--radius-md: 14px;
 	--radius-lg: 20px;
+	--radius-squircle: 24%;
 	--radius-full: 999px;
 	--container: 1160px;
 	--nav-height: 68px;
 
 	/* Sombras y brillos */
 	--shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -30px rgba(0, 0, 0, 0.8);
-	--shadow-glow: 0 0 90px -20px rgba(59, 130, 246, 0.5);
+	--shadow-glow: 0 0 90px -24px rgba(41, 121, 255, 0.45);
 }

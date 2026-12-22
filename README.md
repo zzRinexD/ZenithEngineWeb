@@ -7,8 +7,9 @@ Sitio estático construido con **Astro + Starlight**, desplegado en Vercel en
 
 ## Estado
 
-- **Fase 1 (hecha):** esqueleto Astro + Starlight, tema oscuro propio (Inter +
-  azul eléctrico/cian), landing completa y página de documentación inicial.
+- **Fase 1 (hecha):** esqueleto Astro + Starlight, tema oscuro propio inspirado
+  en el icono (obsidiana, blanco de la «Z» y ejes del gizmo rojo/verde/azul),
+  landing completa y página de documentación inicial.
 - **i18n (hecho):** inglés como idioma principal en la raíz (`/`) y español en
   `/es/`, con selector de idioma en la landing (escritorio y menú móvil) y en
   la documentación.
@@ -72,8 +73,14 @@ src/
 - **Galería:** `src/data/gallery.ts` + imágenes en `public/screenshots/`. Los
   textos de cada captura están en `translations.ts` (`gallery.items`). El grid
   se adapta a cualquier cantidad de capturas.
-- **Colores y tipografía:** `src/styles/theme.css` (tokens) y
-  `src/components/landing/*` (contenido).
+- **Colores, tipografía y motivos del logo:** `src/styles/theme.css` define los
+  tokens (obsidiana `#08080a`, blanco y los ejes del gizmo: rojo `#ff3b5c` X,
+  verde `#00e676` Y y azul `#2979ff` Z). La landing (`landing.css`) traduce el
+  icono a interfaz: aros orbítales rojo/verde/azul alrededor del hero y del CTA,
+  tres puntos de ejes en cejas, píldoras y chips, filos rojo→verde→azul en
+  estadísticas, CTA y pie, tarjetas y checks de scripting coloreados por eje,
+  botón primario blanco como la «Z» y esquinas squircle en el icono. La
+  documentación (`docs-theme.css`) comparte la paleta y el acento azul del eje Z.
 - **Documentación:** `astro.config.mjs` (sidebar e idiomas) y
   `src/content/docs/docs/` (inglés) / `src/content/docs/es/docs/` (español).
 

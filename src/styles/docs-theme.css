@@ -1,5 +1,8 @@
 /* ==========================================================================
    Zenith Engine — tema de la documentación (Starlight, solo oscuro)
+   Misma paleta que la landing: obsidiana, blanco de la «Z» y azul del eje Z.
+   Los tokens base (--bg, --border, --blue-bright, --red, --green…) vienen de
+   theme.css, que se carga antes que este archivo.
    ========================================================================== */
 
 :root,
@@ -14,88 +17,91 @@
 	--sl-font-mono:
 		ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
-	/* Escala de grises azulada sobre fondo #09090B */
-	--sl-color-white: #f4f4f5;
-	--sl-color-gray-1: #e4e4e7;
-	--sl-color-gray-2: #c5c5cf;
-	--sl-color-gray-3: #9c9ca8;
-	--sl-color-gray-4: #6e6e7b;
-	--sl-color-gray-5: #2f3340;
-	--sl-color-gray-6: #13151d;
-	--sl-color-black: #09090b;
+	/* Escala de grises sobre obsidiana (#08080a) */
+	--sl-color-white: #f5f5f7;
+	--sl-color-gray-1: #e2e2ea;
+	--sl-color-gray-2: #c2c2ce;
+	--sl-color-gray-3: #9797a6;
+	--sl-color-gray-4: #6a6a78;
+	--sl-color-gray-5: #2a2a33;
+	--sl-color-gray-6: #131318;
+	--sl-color-black: #08080a;
 
-	/* Acento eléctrico azul → cian */
-	--sl-color-accent-low: #10213e;
-	--sl-color-accent: #3b82f6;
-	--sl-color-accent-high: #a5d8ff;
+	/* Acento: el azul del eje Z del icono */
+	--sl-color-accent-low: #0e1f47;
+	--sl-color-accent: #2979ff;
+	--sl-color-accent-high: #bcd3ff;
 
 	/* Superficies */
-	--sl-color-bg: #09090b;
-	--sl-color-bg-nav: rgba(9, 9, 11, 0.82);
-	--sl-color-bg-sidebar: #0a0b10;
+	--sl-color-bg: #08080a;
+	--sl-color-bg-nav: rgba(8, 8, 10, 0.82);
+	--sl-color-bg-sidebar: #0a0a0d;
 	--sl-color-bg-inline-code: rgba(255, 255, 255, 0.07);
-	--sl-color-bg-accent: #3b82f6;
-	--sl-color-text: #c5c5cf;
-	--sl-color-text-accent: #7dd3fc;
-	--sl-color-text-invert: #06121d;
-	--sl-color-hairline-light: #1f2330;
-	--sl-color-hairline: #161923;
-	--sl-color-hairline-shade: #050608;
-	--sl-color-backdrop-overlay: rgba(4, 5, 9, 0.72);
+	--sl-color-bg-accent: #2979ff;
+	--sl-color-text: #c2c2ce;
+	--sl-color-text-accent: #8ab4ff;
+	--sl-color-text-invert: #05070d;
+	--sl-color-hairline-light: #1d1d25;
+	--sl-color-hairline: #15151b;
+	--sl-color-hairline-shade: #050506;
+	--sl-color-backdrop-overlay: rgba(4, 4, 6, 0.74);
 
 	--sl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
 	--sl-shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
 	--sl-shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
 
 	--sl-content-width: 50rem;
-
-	/* Tokens propios de la web */
-	--bg: #09090b;
-	--bg-elevated: #0f1117;
-	--bg-card: #101219;
-	--border: rgba(255, 255, 255, 0.08);
-	--border-strong: rgba(255, 255, 255, 0.14);
-	--border-accent: rgba(96, 165, 250, 0.38);
-	--text: #f4f4f5;
-	--text-muted: #a1a1aa;
-	--blue: #3b82f6;
-	--cyan: #22d3ee;
-	--cyan-bright: #67e8f9;
-	--gradient-accent: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
-	--radius-md: 14px;
-	--radius-sm: 8px;
 }
 
-/* Cabecera con brillo sutil */
+/* Cabecera */
 header.header {
 	backdrop-filter: saturate(140%) blur(14px);
 	-webkit-backdrop-filter: saturate(140%) blur(14px);
 	border-bottom: 1px solid var(--border);
-	background: rgba(9, 9, 11, 0.78);
+	background: rgba(8, 8, 10, 0.8);
 }
 
 .site-title {
 	font-weight: 700;
 	letter-spacing: -0.02em;
 	font-size: 1.05rem;
+	color: var(--text);
 }
 
+/* Icono: mismo squircle y halo azul que en la landing */
 .site-title img {
 	height: 38px;
 	width: 38px;
-	border-radius: 9px;
-	box-shadow: 0 0 22px -6px rgba(59, 130, 246, 0.6);
+	border-radius: 26%;
+	box-shadow:
+		0 0 0 1px rgba(255, 255, 255, 0.06),
+		0 0 22px -6px rgba(41, 121, 255, 0.75);
 }
 
 /* Barra lateral */
 .sidebar-pane {
 	border-inline-end: 1px solid var(--border);
-	background: linear-gradient(180deg, #0a0b10, #09090b);
+	background: linear-gradient(180deg, #0a0a0d, #08080a);
 }
 
 .sidebar-content .large {
 	font-weight: 600;
 	letter-spacing: 0.02em;
+}
+
+/* Tres puntos de los ejes del icono junto al grupo de la barra lateral */
+.sidebar-content .group-label .large {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.sidebar-content .group-label .large::before {
+	content: '';
+	flex: none;
+	width: 14px;
+	height: 5px;
+	background: var(--axis-dots) no-repeat;
 }
 
 /* Contenido */
@@ -104,8 +110,8 @@ header.header {
 }
 
 .sl-markdown-content a:not(:where(.not-content *)) {
-	color: var(--cyan-bright);
-	text-decoration-color: rgba(103, 232, 249, 0.4);
+	color: var(--blue-bright);
+	text-decoration-color: rgba(138, 180, 255, 0.4);
 	text-underline-offset: 3px;
 }
 
@@ -126,7 +132,7 @@ h3,
 h4,
 h5,
 h6 {
-	color: #f4f4f5;
+	color: #f5f5f7;
 	letter-spacing: -0.02em;
 }
 
@@ -139,6 +145,14 @@ h1 {
 	border: 1px solid var(--border);
 	border-radius: var(--radius-md);
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+	transition:
+		border-color 0.2s ease,
+		background 0.2s ease;
+}
+
+.sl-markdown-content .card:hover {
+	border-color: rgba(138, 180, 255, 0.32);
+	background: linear-gradient(180deg, rgba(41, 121, 255, 0.07), rgba(255, 255, 255, 0.012));
 }
 
 .sl-markdown-content .card .title {
@@ -147,7 +161,7 @@ h1 {
 }
 
 .sl-markdown-content .card .icon {
-	color: var(--cyan-bright);
+	color: var(--blue-bright);
 }
 
 /* Bloques de código con el marco de la landing */
