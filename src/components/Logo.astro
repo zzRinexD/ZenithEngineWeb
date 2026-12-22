@@ -1,51 +1,30 @@
 ---
 /**
- * Marca de Zenith Engine: cubo isométrico con gradiente azul→cian y el
- * vértice superior iluminado (el «zenit»). `uid` evita ids de gradiente
- * duplicados cuando hay varias instancias en la misma página.
+ * Marca de Zenith Engine: icono oficial (la «Z» con los ejes 3D) + wordmark.
+ * El icono vive en `public/favicon.svg`, compartido con el favicon y Starlight.
  */
 import { languages, translations, type Lang } from '../i18n/translations';
 
 interface Props {
-	uid: string;
 	lang?: Lang;
 	class?: string;
 }
 
-const { uid, lang = 'es', class: className } = Astro.props;
-const bgId = `logo-bg-${uid}`;
-const lineId = `logo-line-${uid}`;
+const { lang = 'es', class: className } = Astro.props;
 const homeLabel = translations[lang].nav.home;
 const homeHref = languages[lang].base;
 ---
 
 <a href={homeHref} class:list={['logo', className]} aria-label={homeLabel}>
-	<svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
-		<defs>
-			<linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-				<stop stop-color="#141824"></stop>
-				<stop offset="1" stop-color="#07080C"></stop>
-			</linearGradient>
-			<linearGradient id={lineId} x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-				<stop stop-color="#7DB8FF"></stop>
-				<stop offset="1" stop-color="#22D3EE"></stop>
-			</linearGradient>
-		</defs>
-		<rect x="1" y="1" width="62" height="62" rx="15" fill={`url(#${bgId})`} stroke="#2B3348" stroke-width="1.5"
-		></rect>
-		<g
-			fill="none"
-			stroke={`url(#${lineId})`}
-			stroke-width="2.6"
-			stroke-linejoin="round"
-			stroke-linecap="round"
-		>
-			<path d="M32 12 51 22.5 32 33 13 22.5Z" fill="rgba(96,165,250,0.18)"></path>
-			<path d="M13 22.5 32 33V54L13 43.5Z" fill="rgba(34,211,238,0.08)"></path>
-			<path d="M51 22.5 32 33V54L51 43.5Z" fill="rgba(96,165,250,0.08)"></path>
-		</g>
-		<circle cx="32" cy="12" r="7" fill="#22D3EE" opacity="0.22"></circle>
-		<circle cx="32" cy="12" r="3.4" fill="#CFFAFE"></circle>
-	</svg>
+	<img
+		class="logo-mark"
+		src="/favicon.svg"
+		width="32"
+		height="32"
+		alt=""
+		aria-hidden="true"
+		loading="eager"
+		decoding="async"
+	/>
 	<span class="logo-word">Zenith<span class="logo-word-accent">Engine</span></span>
 </a>

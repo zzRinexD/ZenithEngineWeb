@@ -31,7 +31,8 @@ npm run preview    # previsualizar el build
 ```text
 astro.config.mjs          # configuración de Astro + Starlight (sitio, sidebar, tema)
 public/
-  favicon.svg             # marca (cubo isométrico azul→cian)
+  favicon.svg             # icono de la marca (la «Z» con ejes 3D; zenith.svg)
+  favicon.ico             # favicon multirresolución 16–256 px (zenith.ico)
   fonts/                  # Inter Regular/SemiBold + OFL (copiadas de GameNgine)
   screenshots/            # capturas de la galería (editor GameDitor + renders reales de gn-app)
 src/
@@ -85,6 +86,9 @@ src/
 ## Créditos
 
 - Tipografía **Inter** (SIL Open Font License 1.1, ver `public/fonts/OFL.txt`).
+- Icono de marca: `zenith.svg` → `public/favicon.svg` y `zenith.ico` →
+  `public/favicon.ico` (la «Z» blanca con los ejes 3D), usados como logo de la
+  landing, logo de la documentación y favicon (SVG + ICO 16–256 px).
 - Capturas de la galería: `editor-gameditor.webp` es una captura real de
   GameDitor; el resto son renders reales de los tests golden de `gn-app` en
   [GameNgine](https://github.com/zzRinexD/ZenithEngine). La captura del editor
