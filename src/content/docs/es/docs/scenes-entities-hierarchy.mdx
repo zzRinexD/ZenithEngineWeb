@@ -8,7 +8,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 ## 1. El principio de Entidad Única (ECS)
 
 - Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
-- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua). Se puede añadir un `Collider` a cualquier entidad para darle una forma de colisión: tiene forma, fricción, restitución, un indicador `is_trigger`, desplazamiento/rotación/escala locales y un margen `contact_offset` que deja espacio vacío alrededor del collider para evitar atascos y jitter en los contactos collider-collider.
 - Sin componentes, la entidad existe pero no hace nada visible.
 
 ## 2. Jerarquía Padre-Hijo y Herencia

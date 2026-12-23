@@ -8,7 +8,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 ## 1. The principle of Single-Entity (ECS)
 
 - Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic).
+- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` can be added to any entity to give it a collision shape: it has shape, friction, restitution, an `is_trigger` flag, local offset/rotation/scale and a `contact_offset` margin that leaves empty space around the collider to avoid collider-collider sticking and contact jitter.
 - Without components, the entity exists but does nothing visible.
 
 ## 2. Parent-Child Hierarchy and Inheritance
