@@ -54,6 +54,73 @@ const alternates = codes.map((code) => ({
 		<link rel="preload" href="/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
 		<link rel="preload" href="/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
 
+		<script is:inline>
+			(function(){
+				const DB_NAME = 'zenith_lang';
+				const STORE_NAME = 'settings';
+				const KEY = 'lang';
+				const VALID_LANGS = ['en', 'es'];
+				const currentLang = '{lang}';
+
+				function openDb() {
+					return new Promise((resolve, reject) => {
+						const req = indexedDB.open(DB_NAME, 1);
+						req.onerror = () => reject(req.error);
+						req.onsuccess = () => resolve(req.result);
+						req.onupgradeneeded = (event) => {
+							const db = event.target.result;
+							if (!db.objectStoreNames.contains(STORE_NAME)) {
+								db.createObjectStore(STORE_NAME);
+							}
+						};
+					});
+				}
+
+				function saveLang(code) {
+					if (!VALID_LANGS.includes(code)) return Promise.resolve();
+					return openDb().then((db) => {
+						return new Promise((resolve, reject) => {
+							const tx = db.transaction(STORE_NAME, 'readwrite');
+							const store = tx.objectStore(STORE_NAME);
+							const req = store.put(code, KEY);
+							req.onsuccess = () => resolve();
+							req.onerror = () => reject(req.error);
+							tx.oncomplete = () => db.close();
+						});
+					});
+				}
+
+				window.saveLang = saveLang;
+
+				function getLang() {
+					return openDb().then((db) => {
+						return new Promise((resolve, reject) => {
+							const tx = db.transaction(STORE_NAME, 'readonly');
+							const store = tx.objectStore(STORE_NAME);
+							const req = store.get(KEY);
+							req.onsuccess = () => resolve(req.result);
+							req.onerror = () => reject(req.error);
+						});
+					});
+				}
+
+				getLang().then((saved) => {
+					if (!saved || !VALID_LANGS.includes(saved) || saved === currentLang) {
+						return;
+					}
+					let path = window.location.pathname;
+					if (currentLang === 'en' && saved === 'es') {
+						path = path.replace(/^\//, '/es/');
+					} else if (currentLang === 'es' && saved === 'en') {
+						path = path.replace(/^\/es\//, '/');
+					}
+					if (path !== window.location.pathname) {
+						window.location.replace(path);
+					}
+				});
+			})();
+		</script>
+
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content={t.meta.ogLocale} />
 		{

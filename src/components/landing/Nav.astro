@@ -44,6 +44,12 @@ const downloadAria = fmt(t.downloadAria, { v: site.versionShort });
 							aria-label={info.label}
 							title={info.label}
 							aria-current={code === lang ? 'true' : undefined}
+							onclick={(e) => {
+								e.preventDefault();
+								window.saveLang('{code}').then(() => {
+									location.href = '{info.base}';
+								});
+							}}
 						>
 							{info.short}
 						</a>
@@ -83,6 +89,12 @@ const downloadAria = fmt(t.downloadAria, { v: site.versionShort });
 									lang={code}
 									hreflang={code}
 									aria-current={code === lang ? 'true' : undefined}
+									onclick={(e) => {
+										e.preventDefault();
+										window.saveLang('{code}').then(() => {
+											location.href = '{info.base}';
+										});
+									}}
 								>
 									<span class="nav-mobile-lang-code">{info.short}</span>
 									{info.label}

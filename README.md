@@ -12,7 +12,8 @@ Sitio estático construido con **Astro + Starlight**, desplegado en Vercel en
   landing completa y página de documentación inicial.
 - **i18n (hecho):** inglés como idioma principal en la raíz (`/`) y español en
   `/es/`, con selector de idioma en la landing (escritorio y menú móvil) y en
-  la documentación.
+  la documentación. La selección de idioma se persiste en IndexedDB y se
+  restaura al volver a entrar.
 - **Fase 2 (pendiente):** sincronización de la documentación de GameNgine
   (`docs/*.md` + README) y troceado de `DECISIONES.md` en índice + páginas.
 - **Fase 3 (pendiente):** página de descargas con `releases.json` (última
@@ -52,6 +53,8 @@ src/
   layouts/BaseLayout.astro # <head>, SEO, hreflang, nav y footer de la landing
   pages/index.astro       # landing en inglés (/)
   pages/es/index.astro    # landing en español (/es/)
+  scripts/
+    lang.js               # persistencia de idioma en IndexedDB y redirección
   styles/
     theme.css             # tokens + @font-face (compartido)
     landing.css           # estilos de la landing
@@ -70,6 +73,8 @@ src/
   añadir un idioma: añádelo a `languages`, crea su diccionario, registra sus
   docs en `astro.config.mjs` y añade `src/pages/<código>/index.astro` y
   `src/content/docs/<código>/docs/index.mdx`.
+- **Persistencia de idioma:** `src/scripts/lang.js` guarda la selección en
+  IndexedDB (`zenith_lang`) y redirige al idioma guardado al cargar la página.
 - **Galería:** `src/data/gallery.ts` + imágenes en `public/screenshots/`. Los
   textos de cada captura están en `translations.ts` (`gallery.items`). El grid
   se adapta a cualquier cantidad de capturas.
