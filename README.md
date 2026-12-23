@@ -3,7 +3,7 @@
 Official website of **Zenith Engine** (0.9-beta): landing, downloads and documentation.
 
 Static site built with **Astro + Starlight**, deployed on Vercel at
-`https://zenith-engine.vercel.app`.
+`https://zenithengine.vercel.app`.
 
 ## Status
 
