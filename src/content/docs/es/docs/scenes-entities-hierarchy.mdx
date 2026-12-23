@@ -8,7 +8,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 ## 1. El principio de Entidad Única (ECS)
 
 - Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
-- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
 - Sin componentes, la entidad existe pero no hace nada visible.
 
 ## 2. Jerarquía Padre-Hijo y Herencia
@@ -26,7 +26,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Luces direccionales, con sombras dinámicas; cada luz tiene propiedades (dirección, color, intensidad y si genera sombra). Solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`).
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman; solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`, actualmente solo las direccionales).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)

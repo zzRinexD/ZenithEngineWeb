@@ -17,7 +17,7 @@ Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is n
 | `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
 | `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
 | `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
-| `entity.light` | Sub-table of the Light component. | `entity.light.intensity = 2.0` |
+| `entity.light` | Sub-table of the Light component. Exposes `color`, `intensity` and `range` (range applies to point, spot and area lights). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
 
 ## Time (`time`)

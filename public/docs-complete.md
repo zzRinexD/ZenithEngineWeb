@@ -99,7 +99,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 ## 1. The principle of Single-Entity (ECS)
 
 - Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic).
+- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic).
 - Without components, the entity exists but does nothing visible.
 
 ## 2. Parent-Child Hierarchy and Inheritance
@@ -117,7 +117,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 ## 4. Lighting and scene cameras
 
-- Directional lights, with dynamic shadows; each light has properties (direction, color, intensity and whether it casts shadow). Only one light can cast a shadow (the first marked in `World::directional_lights` order).
+- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up; only one light can cast a shadow (the first marked in `World::directional_lights` order, currently directional lights only).
 - Active cameras (`Camera`) define what the player sees when starting the game.
 
 ## 5. Scene files (.zen)
@@ -608,7 +608,7 @@ Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is n
 | `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
 | `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
 | `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
-| `entity.light` | Sub-table of the Light component. | `entity.light.intensity = 2.0` |
+| `entity.light` | Sub-table of the Light component. Exposes `color`, `intensity` and `range` (range applies to point, spot and area lights). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
 
 ## Time (`time`)

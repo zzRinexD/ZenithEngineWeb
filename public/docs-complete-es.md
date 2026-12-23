@@ -99,7 +99,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 ## 1. El principio de Entidad Única (ECS)
 
 - Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
-- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
 - Sin componentes, la entidad existe pero no hace nada visible.
 
 ## 2. Jerarquía Padre-Hijo y Herencia
@@ -117,7 +117,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Luces direccionales, con sombras dinámicas; cada luz tiene propiedades (dirección, color, intensidad y si genera sombra). Solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`).
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman; solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`, actualmente solo las direccionales).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)
@@ -608,7 +608,7 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
 | `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
 | `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
-| `entity.light` | Sub-tabla del componente Light. | `entity.light.intensity = 2.0` |
+| `entity.light` | Sub-tabla del componente Light. Expone `color`, `intensity` y `range` (el alcance se aplica a luces de punto, focales y de área). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-tabla del componente Physics. | `entity.physics.mass = 5.0` |
 
 ## Tiempo (`time`)

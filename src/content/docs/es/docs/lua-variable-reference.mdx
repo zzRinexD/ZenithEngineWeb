@@ -17,7 +17,7 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
 | `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
 | `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
-| `entity.light` | Sub-tabla del componente Light. | `entity.light.intensity = 2.0` |
+| `entity.light` | Sub-tabla del componente Light. Expone `color`, `intensity` y `range` (el alcance se aplica a luces de punto, focales y de área). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-tabla del componente Physics. | `entity.physics.mass = 5.0` |
 
 ## Tiempo (`time`)
