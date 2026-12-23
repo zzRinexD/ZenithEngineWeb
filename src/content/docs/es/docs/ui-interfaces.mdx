@@ -1,0 +1,81 @@
+---
+title: Interfaces de Usuario
+description: 'Construye interfaces 2D combinando Entidades UI con scripts Lua.'
+---
+
+En Zenith Engine, las interfaces de usuario siguen exactamente la misma filosofía que el resto del motor: no existen tipos rígidos ni widgets prefabricados como "Botón", "Barra de vida" o "Panel" ocultando código mágico por debajo. En su lugar, una interfaz se construye combinando Entidades UI (UI + Transform2D) con un Script Lua donde tú mismo declaras su aspecto visual, su anclaje responsivo y su comportamiento ante clics, teclas o foco.
+
+## 1. Cómo crear tu primer elemento de UI
+
+1. En el panel Jerarquía, haz clic en crear entidad y selecciona **Entidad UI** (o añade los componentes UI y Transform2D a una entidad vacía).
+   - Nota: una entidad UI es estrictamente 2D y no puede mezclarse con componentes 3D como Mesh, Collider o Physics.
+2. En el Inspector (o directamente arrastrando el Gizmo 2D en el Viewport), ajusta su posición (X, Y), tamaño (Ancho, Alto) y rotación.
+3. Adjúntale un componente Script con un archivo `.lua` donde defines sus propiedades visuales y eventos.
+
+## 2. Ejemplo completo: crear un botón interactivo desde cero
+
+Para que un rectángulo se comporte como un botón que cambia de color al pasar el ratón y ejecuta una acción al hacer clic, simplemente declara sus propiedades y eventos en Lua:
+
+```lua
+isolation(0)
+reach(0)
+
+-- 1. Posición y tamaño (sincronizados bidireccionalmente con el Gizmo 2D)
+position = { 100.0, 100.0 }
+size     = { 220.0, 60.0 }
+rotation = 0.0
+
+-- 2. Apariencia visual (Panel redondeado SDF + Texto centrado)
+visible = true
+enabled = true
+
+background_color = { 0.14, 0.18, 0.28, 0.95 }
+border_color     = { 0.35, 0.55, 0.95, 1.0 }
+border_width     = 2.0
+corner_radius    = 12.0
+
+text             = "Jugar"
+font_size        = 20
+color            = { 1.0, 1.0, 1.0, 1.0 }
+alignment        = "center"
+
+-- 3. Eventos de interacción
+function on_hover_enter()
+    background_color = { 0.22, 0.30, 0.48, 0.98 }
+end
+
+function on_hover_exit()
+    background_color = { 0.14, 0.18, 0.28, 0.95 }
+end
+
+function on_click()
+    log.info(\"¡Botón pulsado!\")
+end
+```
+
+## 3. Presencia: Incidental (HUD) vs Diegética (Mundo 3D)
+
+En el componente UI puedes elegir cómo y dónde existe la interfaz:
+
+- **Incidental (por defecto):** interfaz proyectada directamente sobre la pantalla (HUD, menús, marcadores de vida, inventario).
+  - Permanece activa e interactiva incluso cuando pausas el mundo 3D con `F6`.
+  - Tiene prioridad máxima al recibir clics del ratón.
+- **Diegética:** interfaz proyectada como un plano real dentro del mundo 3D (XY, XZ o ZY), ideal para pantallas de computadoras, carteles, paneles de control o indicadores sobre objetos.
+  - Puede ser hija de una entidad 3D para seguir su posición en el mundo.
+  - Es ocluida por muros y objetos 3D, responde a clics mediante trazado de rayos 3D y se congela junto con el mundo al pausar con `F6`.
+
+## 4. Capas, Jerarquía y Recorte (`clip_children`)
+
+- **Capas (`layer`):** define el orden macro de dibujo e interacción (1..∞). Un elemento con `layer = 2` siempre se dibuja encima y captura clics antes que uno con `layer = 1`. A igual capa, gana el que aparezca más abajo en la Jerarquía.
+- **Contenedores y recorte (`clip_children = true`):** si haces una entidad UI hija de otra y activas `clip_children = true` en el padre, todo lo que sobresalga del rectángulo padre quedará recortado tanto visualmente como en los clics (ideal para listas desplazables).
+
+## 5. Diseño responsivo (`anchor` y `dock`) y teclado
+
+- **Anclajes (`anchor`):** mantienen el elemento pegado a un punto relativo de la ventana o contenedor al cambiar de resolución (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
+- **Acoplamiento (`dock`):** ajusta automáticamente el elemento a un borde (`"top"`, `"bottom"`, `"left"`, `"right"`) o rellena todo el contenedor (`"fill"`).
+- **Navegación con teclado:** activa `tab_stop = true` y asigna `tab_index` para recorrer tus controles con Tab / Shift+Tab (disparando `on_focus()` y `on_blur()`) y activarlos con Enter o Space (disparando `on_click()`).
+
+## 6. Controles rápidos en el Viewport
+
+- **Interruptor global "Mostrar UI":** en la barra superior del Viewport puedes ocultar o mostrar toda la previsualización de UI mientras editas el escenario 3D.
+- **Visibilidad individual (Mostrar en Viewport):** cada componente UI tiene su propia casilla para ocultarlo en el editor sin afectar su aparición durante el juego.

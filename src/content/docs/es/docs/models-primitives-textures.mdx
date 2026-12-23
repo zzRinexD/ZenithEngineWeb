@@ -1,0 +1,30 @@
+---
+title: Modelos 3D, Primitivas y Texturas
+description: 'Primitivas integradas, importación de glTF/GLB, texturas y gestión de VRAM.'
+---
+
+Después de organizar entidades y jerarquía, el siguiente paso es dar forma visual a tu mundo 3D.
+
+## 1. Primitivas integradas
+
+- **Cubo, Esfera, Cápsula y Plano:** formas geométricas generadas por el motor a partir del código; ideales para prototipar niveles en segundos.
+- Se crean desde la Jerarquía y se asignan al componente `Mesh` (su `MeshRenderer`).
+
+## 2. Importación de modelos 3D (glTF / GLB)
+
+- Coloca archivos `.glb` o `.gltf` en `assets/models/`.
+- Asigna el modelo al componente `Mesh` de una entidad.
+- Un modelo puede contener varias primitivas (mallas); todas se instancian en la entidad.
+- Convenciones glTF: mano derecha, `Y` arriba, origen de UV arriba a la izquierda.
+
+## 3. Texturas y gestión de VRAM (Texture)
+
+- Aplica imágenes (`.png`, `.jpg`) al material de una malla (su componente `Texture`).
+- Las texturas embebidas en un `.glb` también se cargan.
+- La gestión de texturas es por contenido (hash): si 100 objetos usan la misma textura, la textura se carga una sola vez en VRAM.
+
+## 4. Optimización visual
+
+- Usa tamaños de textura razonables: los mipmaps se generan automáticamente según el tamaño (niveles de mipmaps según dimensiones), lo que mantiene los FPS altos.
+- Reutiliza meshes y modelos idénticos (la carga por contenido deduplica).
+- Luces direccionales con sombras dinámicas para dar profundidad sin coste excesivo.

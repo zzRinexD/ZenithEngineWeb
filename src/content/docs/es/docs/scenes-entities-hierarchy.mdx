@@ -1,0 +1,35 @@
+---
+title: Escenas, Entidades y Jerarquía
+description: 'Cómo está construido un mundo por dentro: ECS, jerarquía, coordenadas, iluminación/cámaras y archivos .zen.'
+---
+
+Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que aparece es una entidad, y cada entidad es básicamente un contenedor vacío al que le añades componentes.
+
+## 1. El principio de Entidad Única (ECS)
+
+- Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua).
+- Sin componentes, la entidad existe pero no hace nada visible.
+
+## 2. Jerarquía Padre-Hijo y Herencia
+
+- Las relaciones se gestionan con `Parent`/`Children`; en el editor se crean arrastrando entidades o creando jerarquía desde la Jerarquía.
+- Al emparentar un hijo en un padre, sus transformaciones se interpretan en el espacio del padre: los hijos siguen automáticamente el movimiento, rotación y escala de su padre.
+- La jerarquía rechaza ciclos y auto-parentesco; `remove_parent` desliga el hijo, y `despawn` destruye recursivamente a la entidad y a sus descendientes.
+- Las carpetas (entidades vacías) sirven para organizar niveles grandes y mantener el árbol legible.
+
+## 3. Los tres espacios de coordenadas
+
+- **Local:** la transformación de la propia entidad (`Transform`).
+- **Paternal/global:** la composición con el padre (`Global = padre × local`, en orden topológico, con corrección de matriz padre-inversa cuando es necesaria).
+- En resumen: los cambios en un padre se propagan a los hijos que lo siguen, así la jerarquía mueve la escena como una sola pieza.
+
+## 4. Iluminación y cámaras de escena
+
+- Luces direccionales, con sombras dinámicas; cada luz tiene propiedades (dirección, color, intensidad y si genera sombra). Solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`).
+- Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
+
+## 5. Archivos de Escena (.zen)
+
+- Las escenas se guardan en texto legible (JSON) dentro de `scenes/`, por lo que puedes editar el archivo con cualquier editor de texto.
+- Un mismo proyecto puede contener varias escenas, una por archivo.

@@ -1,0 +1,78 @@
+---
+title: Lua Variable Reference
+description: 'Complete catalog of variables and properties available from Lua in Zenith Engine.'
+---
+
+This chapter is the complete catalog of the variables and properties you can read and modify from Zenith Engine Lua scripts. Each entry states what it is and a minimal usage example.
+
+## Entity (`entity`)
+
+Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is no global `Vec3` type. You can assign the full table or modify each axis individually.
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `entity.name` | Entity name (read/write). | `entity.name = "Player"` |
+| `entity.id` | Unique identifier. | `local id = entity.id` |
+| `entity.position` | Position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.position = { x = 0, y = 5, z = 0 }` or `entity.position.y = 5` |
+| `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
+| `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
+| `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
+| `entity.light` | Sub-table of the Light component. | `entity.light.intensity = 2.0` |
+| `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
+
+## Time (`time`)
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
+
+## UI 2D (`entity.ui`)
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `entity.ui.presence` | Presence of the UI element (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | Text alignment (string). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | Render layer (number). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | Visibility (boolean). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | Enabled (boolean). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | Background color (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | Border color (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | Tint color (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | Main color (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | Border width (number). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | Corner radius (number). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | Font size (number). | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `entity.transform2d.position` | 2D position (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D size (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | Rotation in degrees (number). | `entity.transform2d.rotation = 45` |
+
+## Reserved declarative UI variables
+
+These variables are declared as globals in the header of a UI script and the engine reads them automatically to build the element:
+
+| Variable | Description | Example |
+|---|---|---|
+| `presence` | Presence of the UI element. | `presence = "visible"` |
+| `text` | Displayed text. | `text = "Hello"` |
+| `text_key` | Localizable text key. | `text_key = "menu.start"` |
+| `texture` | Texture path. | `texture = "assets/ui/button.png"` |
+| `alignment` | Text alignment. | `alignment = "center"` |
+| `layer` | Render layer. | `layer = 2` |
+| `visible` | Visibility. | `visible = true` |
+| `enabled` | Enabled. | `enabled = false` |
+| `background_color` | Background color (r, g, b, a). | `background_color = { r=1, g=0, b=0, a=1 }` |
+| `border_color` | Border color (r, g, b, a). | `border_color = { r=0, g=0, b=0, a=1 }` |
+| `tint_color` | Tint color (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
+| `color` | Main color (r, g, b, a). | `color = { r=1, g=1, b=1, a=1 }` |
+| `border_width` | Border width. | `border_width = 2.0` |
+| `corner_radius` | Corner radius. | `corner_radius = 4.0` |
+| `font_size` | Font size. | `font_size = 16.0` |

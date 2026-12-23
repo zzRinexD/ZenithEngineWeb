@@ -1,0 +1,38 @@
+---
+title: Export and Distribution
+description: 'How to export your game as a standalone executable.'
+---
+
+Once your game works in Play mode in the editor, turning it into a standalone executable for distribution takes just a few seconds.
+
+## 1. How to export your project
+
+1. Open your project in the visual editor (GameDitor).
+2. In the top bar, go to **File → Export…**.
+3. Choose a clean destination folder and confirm the export.
+
+**Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+
+## 2. Structure of the exported game
+
+In the destination folder a clean structure is generated, ready to compress into a `.zip` and share:
+
+```text
+MyGameExported/
+├─ MyGame.exe          # Standalone executable based on gn-runtime
+├─ game.zenproj        # Game configuration (window title, starting scene)
+├─ scenes/
+│  └─ main.zen         # Game scenes
+└─ assets/
+   ├─ models/          # 3D models (.glb / .gltf)
+   ├─ textures/        # Textures (.png / .jpg)
+   ├─ audio/           # Sounds and music
+   └─ scripts/         # Lua scripts of the game
+```
+
+## 3. Distribution and Mod Support
+
+- **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
+- **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
+- **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
+- **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.

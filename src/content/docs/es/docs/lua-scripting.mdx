@@ -1,0 +1,30 @@
+---
+title: Programación en Lua
+description: 'Cada Script tiene su propia VM Lua 5.4: ciclo de vida, variables públicas y control de la entidad.'
+---
+
+Cada componente `Script` de una entidad ejecuta su propio código Lua 5.4 en una máquina virtual independiente. Así, un archivo `.lua` no puede colisionar accidentalmente con otro, y cada uno tiene su propio entorno y estado.
+
+## 1. Arquitectura de ejecución
+
+- Cada `Script` tiene su **propia máquina virtual Lua 5.4**: cero colisiones accidentales entre archivos `.lua`.
+- Los scripts se ejecutan solo en el **Modo Play** (F5): al pulsar Esc (Stop) la escena se restaura y las máquinas se destruyen.
+
+## 2. El flujo de ejecución (Ciclo de vida)
+
+- **`start()`**: se llama una vez al arrancar el Modo Play. Ideal para inicializar estado.
+- **`update(dt)`**: se llama una vez por frame. Usar para movimiento, input y lógica de juego.
+- **`fixed_update(dt)`**: se llama por paso fijo de física (1/60 s). Usar para física y movimiento estable.
+- **Eventos:** `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)`, `on_trigger_exit(otra)`, `on_message(mensaje, dato)`, además de eventos de UI (`on_click`, etc.).
+
+## 3. Variables públicas en el Inspector
+
+- Las variables públicas de un script (número, booleano y texto del nivel superior) se detectan automáticamente y se muestran en el Inspector.
+- Se pueden ajustar desde el editor sin tocar el código: por ejemplo `velocidad = 5.0` o `activo = true`.
+- Los cambios se aplican en vivo durante el Modo Play y se registran en el historial de Deshacer/Rehacer.
+
+## 4. Control de la propia entidad
+
+- Cada script tiene acceso a `entity` (su entidad) y a sus componentes: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- También a namespaces como `physics`, `input`, `audio`, `world`, `time`, `log` y `game`.
+- Para el catálogo completo de variables y funciones, consulta los capítulos de **Referencia de Variables** y **Referencia de Funciones**.

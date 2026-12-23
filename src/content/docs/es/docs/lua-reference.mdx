@@ -1,0 +1,100 @@
+---
+title: Referencia de Funciones Lua
+description: 'Catálogo completo de funciones y variables disponibles desde Lua en Zenith Engine.'
+---
+
+Este capítulo es el catálogo completo de las funciones y variables que puedes usar desde los scripts Lua de Zenith Engine. Para cada entrada se indica qué hace y un ejemplo mínimo de uso.
+
+## Ciclo de vida
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `start()` | Se llama una vez al arrancar el Modo Play. Ideal para inicializar estado. | `function start() isolation(2) end` |
+| `on_hover_enter()` | Se llama cuando el cursor entra sobre la entidad (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | Se llama cuando el cursor sale de la entidad (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | Se llama al pulsar la entidad (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | Se llama al soltar la entidad (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | Se llama al hacer clic sobre la entidad (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | Se llama cuando la entidad recibe el foco (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | Se llama cuando la entidad pierde el foco (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | Se llama una vez por frame. Usar para movimiento, input y lógica de juego. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | Se llama por paso fijo de física (1/60 s). Usar para física y movimiento estable. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(otra)` | Se llama al empezar un contacto sólido. | `function on_collision(otra) log.info("chocó") end` |
+| `on_collision_exit(otra)` | Se llama al terminar un contacto sólido. | `function on_collision_exit(otra) log.info("salió") end` |
+| `on_trigger(otra)` | Se llama al entrar en un disparador. | `function on_trigger(otra) log.info("trigger") end` |
+| `on_trigger_exit(otra)` | Se llama al salir de un disparador. | `function on_trigger_exit(otra) log.info("salió trigger") end` |
+| `on_message(mensaje, dato)` | Se llama al recibir `entidad:send(mensaje, dato)`. | `function on_message(m, d) if m == "abrir" then ... end end` |
+
+## Seguridad
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `isolation(0..4)` | Fija el nivel de entrada: 0 hermético (por defecto), 4 abierto. | `isolation(2)` |
+| `reach(0..2)` | Fija el nivel de salida: 0 no interactúa, 1 respeta el isolation del destino, 2 lo ignora. | `reach(1)` |
+
+## Entidad (`entity`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `entity.translate(dx, dy, dz)` | Traslada la entidad. | `entity.translate(0, 1, 0)` |
+| `entity.rotate(...)` | Rota la entidad. | `entity.rotate(0, 90, 0)` |
+| `entity.get_script(ruta)` | Obtiene la referencia a otro script (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
+| `entity.send(mensaje, dato)` | Envía un mensaje desacoplado. | `entidad:send("abrir", "Palanca")` |
+
+## Física (`physics`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | Fija la velocidad lineal. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | Devuelve la velocidad actual. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | Aplica un impulso instantáneo. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | Aplica una fuerza continua. | `physics.apply_force(0, 0, 10)` |
+
+## Audio (`audio`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `audio.play(ruta[, volumen])` | Reproduce una vez (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(ruta[, volumen])` | Reproduce en bucle (2D). | `audio.play_loop("assets/audio/tema.ogg", 0.8)` |
+| `audio.play_at(ruta, posición[, opciones])` | Reproduce en una posición fija del mundo (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(ruta, entidad[, opciones])` | Reproduce una vez ligado a una entidad (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(ruta, entidad[, opciones])` | Reproduce en bucle ligado a una entidad (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | Pausa un canal (conserva la posición). | `audio.pause(canal_id)` |
+| `audio.resume(id)` | Reanuda un canal pausado. | `audio.resume(canal_id)` |
+| `audio.stop(id)` | Detiene un canal. | `audio.stop(canal_id)` |
+| `audio.set_volume(id, volumen)` | Cambia el volumen en vivo (0..1). | `audio.set_volume(canal_id, 0.3)` |
+| `audio.stop_all()` | Detiene todos los canales. | `audio.stop_all()` |
+
+## Input (`input`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `input.is_key_down(tecla)` | ¿Está la tecla pulsada ahora? | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(tecla)` | ¿Se pulsó la tecla este frame? | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | Eje de movimiento (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | Desplazamiento del ratón desde el frame anterior. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(boton)` | ¿Está el botón del ratón pulsado? | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | Captura y bloquea el cursor en el centro de la ventana (`true`, ocultándolo por defecto) o lo libera (`false`). Ideal para cámaras orbitales o FPS. En el editor, pausar con F6 o detener con Esc libera el cursor automáticamente. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | Devuelve `true` si el cursor está actualmente capturado. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | Muestra (`true`) u oculta (`false`) el puntero del sistema de forma explícita. | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | Devuelve `true` si el puntero del sistema es visible. | `local vis = input.is_cursor_visible()` |
+
+## Mundo (`world`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `world.find(nombre)` | Busca una entidad por nombre; devuelve la entidad o `nil`. | `local puerta = world.find("PuertaPrincipal")` |
+
+## Log (`log`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `log.info(texto)` | Mensaje informativo. | `log.info("Hola")` |
+| `log.warn(texto)` | Advertencia. | `log.warn("Cuidado")` |
+| `log.error(texto)` | Error. | `log.error("Fallo")` |
+
+## Juego (`game`)
+
+| Función | Descripción | Ejemplo |
+|---|---|---|
+| `game.quit()` | Pide al editor detener el Modo Play. | `game.quit()` |

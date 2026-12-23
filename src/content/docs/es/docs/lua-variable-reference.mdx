@@ -1,0 +1,78 @@
+---
+title: Referencia de Variables Lua
+description: 'Catálogo completo de variables y propiedades disponibles desde Lua en Zenith Engine.'
+---
+
+Este capítulo es el catálogo completo de las variables y propiedades que puedes leer y modificar desde los scripts Lua de Zenith Engine. Para cada entrada se indica qué es y un ejemplo mínimo de uso.
+
+## Entidad (`entity`)
+
+Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no hay un tipo `Vec3` global. Puedes asignar la tabla completa o modificar cada eje por separado.
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `entity.name` | Nombre de la entidad (lectura/escritura). | `entity.name = "Jugador"` |
+| `entity.id` | Identificador único. | `local id = entity.id` |
+| `entity.position` | Posición (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.position = { x = 0, y = 5, z = 0 }` o `entity.position.y = 5` |
+| `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
+| `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
+| `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
+| `entity.light` | Sub-tabla del componente Light. | `entity.light.intensity = 2.0` |
+| `entity.physics` | Sub-tabla del componente Physics. | `entity.physics.mass = 5.0` |
+
+## Tiempo (`time`)
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `time.delta` | Delta del frame en segundos. | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Tiempo acumulado desde el inicio del Modo Play. | `log.info(tostring(time.elapsed))` |
+
+## UI 2D (`entity.ui`)
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `entity.ui.presence` | Presencia del elemento UI (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.text` | Texto mostrado (string). | `entity.ui.text = "Hola"` |
+| `entity.ui.text_key` | Clave de texto localizable (string). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | Ruta de la textura (string). | `entity.ui.texture = "assets/ui/boton.png"` |
+| `entity.ui.alignment` | Alineación del texto (string). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | Capa de renderizado (número). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | Visibilidad (booleano). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | Habilitado (booleano). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | Color de fondo (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | Color del borde (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | Color de tinte (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | Color principal (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | Ancho del borde (número). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | Radio de las esquinas (número). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | Tamaño de fuente (número). | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `entity.transform2d.position` | Posición 2D (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | Tamaño 2D (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | Rotación en grados (número). | `entity.transform2d.rotation = 45` |
+
+## Variables declarativas reservadas de UI
+
+Estas variables se declaran como globales en la cabecera de un script UI y el motor las lee automáticamente para construir el elemento:
+
+| Variable | Descripción | Ejemplo |
+|---|---|---|
+| `presence` | Presencia del elemento UI. | `presence = "visible"` |
+| `text` | Texto mostrado. | `text = "Hola"` |
+| `text_key` | Clave de texto localizable. | `text_key = "menu.start"` |
+| `texture` | Ruta de la textura. | `texture = "assets/ui/boton.png"` |
+| `alignment` | Alineación del texto. | `alignment = "center"` |
+| `layer` | Capa de renderizado. | `layer = 2` |
+| `visible` | Visibilidad. | `visible = true` |
+| `enabled` | Habilitado. | `enabled = false` |
+| `background_color` | Color de fondo (r, g, b, a). | `background_color = { r=1, g=0, b=0, a=1 }` |
+| `border_color` | Color del borde (r, g, b, a). | `border_color = { r=0, g=0, b=0, a=1 }` |
+| `tint_color` | Color de tinte (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
+| `color` | Color principal (r, g, b, a). | `color = { r=1, g=1, b=1, a=1 }` |
+| `border_width` | Ancho del borde. | `border_width = 2.0` |
+| `corner_radius` | Radio de las esquinas. | `corner_radius = 4.0` |
+| `font_size` | Tamaño de fuente. | `font_size = 16.0` |

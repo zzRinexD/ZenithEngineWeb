@@ -1,0 +1,32 @@
+---
+title: 3D Physics and Collisions
+description: 'Weight, gravity, solidity and contact detection with Rapier 3D.'
+---
+
+Once the world is populated with entities, models and textures, the next step is to give them weight, gravity, solidity and contact detection.
+
+## 1. How physics works in Zenith Engine
+
+- The simulation advances at a **fixed step of 1/60 s**, driven by **Rapier 3D**, with gravity pointing down (9.81 m/s²).
+- Physics and colliders are split into two distinct components: `Collider` (the collision shape) and `Physics` (the rigid-body dynamics).
+- The `Collider` defines the shape; the `Physics` component defines how it moves.
+
+## 2. The Collider component (collision shapes)
+
+- **Fast analytic shapes:** `Box` (unit cube), `Sphere` (unit sphere), `Capsule` (0.5 diameter and 1.0 height), `Mesh` (entity mesh, trimesh or convex hull) and `Plane` (finite quad).
+- The real size comes from multiplying the unit shape by the `Transform` scale.
+- **Key properties:** `offset` (local displacement), `rotation`, `scale` (multiplier), `friction`, `restitution` (bounciness) and `is_trigger` (invisible detection zone).
+- **Trigger:** detects overlap without blocking movement; ideal for checkpoints, traps or goals.
+
+## 3. The Physics component (rigid bodies)
+
+- **Three body types:**
+  - `Dynamic`: affected by gravity and forces.
+  - `Kinematic`: moved by code, pushes others without receiving.
+  - `Static`: immovable (floors and walls).
+- **Physical parameters:** `mass` (minimum 0.01), `use_gravity`, `pushable` (if false, a `Dynamic` is not pushed by others; it only moves by gravity or scripts) and `freeze_rotation` (lock per axis X/Y/Z, vital so the capsule character does not fall sideways).
+
+## 4. Contact events in Lua
+
+- `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)` and `on_trigger_exit(otra)`.
+- Apply forces and impulses: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

@@ -42,6 +42,7 @@ export default defineConfig({
 				ThemeSelect: './src/components/starlight/ThemeSelect.astro',
 			},
 			credits: false,
+			pagination: false,
 			sidebar: [
 				{
 					label: 'Get started',
@@ -51,6 +52,71 @@ export default defineConfig({
 							label: 'Documentation',
 							translations: { es: 'Documentación' },
 							slug: 'docs',
+						},
+						{
+							label: 'What is Zenith Engine',
+							translations: { es: 'Qué es Zenith Engine' },
+							slug: 'docs/what-is-zenith-engine',
+						},
+						{
+							label: 'Installation',
+							translations: { es: 'Instalación' },
+							slug: 'docs/installation',
+						},
+						{
+							label: 'Visual Editor',
+							translations: { es: 'El Editor Visual' },
+							slug: 'docs/visual-editor',
+						},
+						{
+							label: 'Scenes, Entities and Hierarchy',
+							translations: { es: 'Escenas, Entidades y Jerarquía' },
+							slug: 'docs/scenes-entities-hierarchy',
+						},
+						{
+							label: '3D Models, Primitives and Textures',
+							translations: { es: 'Modelos 3D, Primitivas y Texturas' },
+							slug: 'docs/models-primitives-textures',
+						},
+						{
+							label: '3D Physics and Collisions',
+							translations: { es: 'Física 3D y Colisiones' },
+							slug: 'docs/physics-collisions',
+						},
+						{
+							label: '2D and Spatial 3D Audio',
+							translations: { es: 'Audio 2D y Espacial 3D' },
+							slug: 'docs/audio-2d-3d',
+						},
+						{
+							label: 'Lua Scripting',
+							translations: { es: 'Programación en Lua' },
+							slug: 'docs/lua-scripting',
+						},
+						{
+							label: 'Security and Communication between Scripts',
+							translations: { es: 'Seguridad y Comunicación entre Scripts' },
+							slug: 'docs/security-communication-scripts',
+						},
+						{
+							label: 'User Interfaces',
+							translations: { es: 'Interfaces de Usuario' },
+							slug: 'docs/ui-interfaces',
+						},
+						{
+							label: 'Lua Function Reference',
+							translations: { es: 'Referencia de Funciones Lua' },
+							slug: 'docs/lua-reference',
+						},
+						{
+							label: 'Lua Variable Reference',
+							translations: { es: 'Referencia de Variables Lua' },
+							slug: 'docs/lua-variable-reference',
+						},
+						{
+							label: 'Export and Distribution',
+							translations: { es: 'Exportación y Distribución' },
+							slug: 'docs/exportation-distribution',
 						},
 					],
 				},

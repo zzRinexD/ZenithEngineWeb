@@ -1,0 +1,32 @@
+---
+title: Física 3D y Colisiones
+description: 'Peso, gravedad, solidez y detección de contactos con Rapier 3D.'
+---
+
+Una vez que el mundo está poblado con entidades, modelos y texturas, el siguiente paso es darles peso, gravedad, solidez y detección de contactos.
+
+## 1. Cómo funciona la física en Zenith Engine
+
+- La simulación avanza a **paso fijo de 1/60 s**, impulsada por **Rapier 3D**, con gravedad hacia abajo (9,81 m/s²).
+- La física y los colisionadores están separados en dos componentes distintos: `Collider` (la forma de colisión) y `Physics` (la dinámica del cuerpo rígido).
+- El `Collider` define la forma; el componente `Physics` define cómo se mueve.
+
+## 2. El componente Collider (formas de colisión)
+
+- **Formas analíticas rápidas:** `Box` (cubo unitario), `Sphere` (esfera unitaria), `Capsule` (diámetro 0,5 y alto 1,0), `Mesh` (malla de la entidad, trimesh o envolvente convexa) y `Plane` (quad finito).
+- El tamaño real sale de multiplicar la forma unitaria por la escala del `Transform`.
+- **Propiedades clave:** `offset` (desplazamiento local), `rotation`, `scale` (multiplicador), `friction`, `restitution` (rebote) y `is_trigger` (zona de detección invisible).
+- **Trigger:** detecta solapamiento sin bloquear el paso; ideal para checkpoints, trampas o metas.
+
+## 3. El componente Physics (cuerpos rígidos)
+
+- **Tres tipos de cuerpo:**
+  - `Dynamic`: afectado por gravedad y fuerzas.
+  - `Kinematic`: movido por código, empuja a los demás sin recibir.
+  - `Static`: inamovible (suelos y paredes).
+- **Parámetros físicos:** `mass` (mínimo 0,01), `use_gravity`, `pushable` (si no, un `Dynamic` no es empujado por otros; solo se mueve por gravedad o por scripts) y `freeze_rotation` (bloqueo por eje X/Y/Z, vital para que el personaje cápsula no se caiga de lado).
+
+## 4. Eventos de contacto en Lua
+
+- `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)` y `on_trigger_exit(otra)`.
+- Aplicar fuerzas e impulsos: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

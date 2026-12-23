@@ -1,0 +1,38 @@
+---
+title: Exportación y Distribución
+description: 'Cómo exportar tu juego como ejecutable independiente.'
+---
+
+Una vez que tu juego funciona en el Modo Play del editor, convertirlo en un ejecutable independiente para distribuirlo a otros jugadores toma apenas unos segundos.
+
+## 1. Cómo exportar tu proyecto
+
+1. Abre tu proyecto en el editor visual (GameDitor).
+2. En la barra superior, ve a **Archivo → Exportar…**.
+3. Elige una carpeta de destino limpia y confirma la exportación.
+
+**Exportación instantánea:** si tienes `gn-runtime.exe` junto al ejecutable del editor (incluido por defecto en las descargas oficiales), la exportación copia el runtime precompilado y empaqueta tus escenas y recursos en menos de un segundo, sin necesidad de tener Rust ni compiladores instalados en tu equipo.
+
+## 2. Estructura del juego exportado
+
+En la carpeta de destino se generará una estructura limpia y lista para comprimir en `.zip` y compartir:
+
+```text
+MiJuegoExportado/
+├─ MiJuego.exe          # Ejecutable independiente basado en gn-runtime
+├─ game.zenproj         # Configuración del juego (título de ventana, escena inicial)
+├─ scenes/
+│  └─ main.zen          # Escenas del juego
+└─ assets/
+   ├─ models/           # Modelos 3D (.glb / .gltf)
+   ├─ textures/         # Texturas (.png / .jpg)
+   ├─ audio/            # Efectos y música
+   └─ scripts/          # Scripts Lua del juego
+```
+
+## 3. Distribución y Soporte para Mods
+
+- **Sin dependencias externas:** el jugador final solo necesita hacer doble clic sobre `MiJuego.exe` en cualquier PC compatible con Vulkan 1.3 (sin instaladores adicionales).
+- **Amigable con los mods:** al mantener `scenes/` y `assets/` en carpetas estándar junto al ejecutable, la comunidad puede modificar niveles, texturas o scripts Lua fácilmente si decides permitirlo.
+- **Título de ventana:** al exportar, el título de la ventana del ejecutable independiente toma automáticamente el nombre de la escena inicial (en lugar del nombre interno del proyecto de desarrollo).
+- **Interacciones nativas en `gn-runtime`:** todas las interacciones de ratón, la UI 2D/3D y la captura de cursor funcionan de forma nativa en el runtime exportado.

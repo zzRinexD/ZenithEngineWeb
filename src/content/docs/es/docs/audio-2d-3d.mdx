@@ -1,0 +1,32 @@
+---
+title: Audio 2D y Espacial 3D
+description: 'Sonido bajo demanda: 2D global y espacial 3D vinculado a entidades.'
+---
+
+La vida sonora del juego se construye disparando sonidos desde Lua cuando ocurren los eventos: música, efectos y sonido espacial 3D vinculado a entidades.
+
+## 1. La filosofía del Audio Bajo Demanda
+
+- En Zenith Engine no existen entidades de audio ensuciando la Jerarquía: los sonidos son recursos en `assets/audio/` (`.wav`, `.ogg`, `.mp3`) que se disparan directamente desde Lua cuando ocurren los eventos.
+- El motor gestiona un mezclador, una caché de muestras en RAM y un oyente; no necesitas colocar "altavoces" en la escena. Las muestras se leen una vez del disco y se reutilizan, y sin dispositivo de salida el motor queda en modo silencioso (sin panic).
+- El oyente sigue a la `Camera` activa de la escena (posición y orientación), con dos oídos separados 0,18 m a lo largo del eje derecho de la cámara.
+
+## 2. Audio 2D (Música y Efectos Globales)
+
+- **Reproducción única:** `audio.play(ruta, volumen)` para botones, alertas o efectos sin posición.
+- **Música de fondo en bucle:** `audio.play_loop(ruta, volumen)` para reproducir en bucle continuo.
+- El `volumen` es opcional (por defecto 1,0) y se acota a 0..1.
+
+## 3. Audio Espacial 3D (Posicional y Ligado a Entidades)
+
+- **Atenuación por distancia:** lineal, con volumen 1 en el oyente y 0 a la distancia máxima (por defecto 25 m).
+- **Posición fija:** `audio.play_at(ruta, posición, opciones)` dispara un sonido en coordenadas del mundo.
+- **Ligado a una entidad:** `audio.play_on(ruta, entidad, opciones)` (puntual) y `audio.loop_on(ruta, entidad, opciones)` (bucle), ideal para motores, antorchas o pasos. El sonido sigue a la entidad mientras se mueve.
+- Las `opciones` son una tabla opcional con `volume` (0..1) y `max_dist` (distancia máxima de audibilidad).
+
+## 4. Control por Canal
+
+- Cada reproducción devuelve un `id` opaco (válido dentro del Modo Play) que se usa para controlar el canal.
+- `audio.pause(id)`, `audio.resume(id)` (conservan la posición), `audio.set_volume(id, volumen)` y `audio.stop(id)`.
+- `audio.stop_all()` detiene todos los canales a la vez.
+- Durante la pausa global del Modo Play (`F6`), el audio también se pausa y se reanuda al reanudar.

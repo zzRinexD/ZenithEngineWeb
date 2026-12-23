@@ -1,0 +1,43 @@
+---
+title: El Editor Visual
+description: 'Anatomía de GameDitor: paneles, navegación y modo Play.'
+---
+
+Antes de hablar de código Lua o física, conviene orientarse dentro de la ventana del editor. Aquí te explico cómo está organizada la interfaz, cómo mueves la cámara y qué hace cada pieza, para que puedas trabajar sin perderte.
+
+## Anatomía de la interfaz (Los 4 paneles + barra)
+
+GameDitor distribuye fijamente la ventana en cinco zonas: la barra de menú arriba, la Jerarquía a la izquierda, el Componentes/Inspector a la derecha, el Viewport en el centro y el Explorador solo bajo el Viewport. Al final de la ventana hay también una barra de estado.
+
+- **Barra de menú (arriba):** comandos de la aplicación (Archivo, etc.).
+- **Jerarquía (izquierda):** el árbol de entidades activas en la escena actual. Permite seguir relaciones padre-hijo, crear entidades (vaciía, carpeta, cámara, entidad UI, Cubo, Esfera, Cápsula, Plano y Luz) y renombrar o eliminar.
+- **Explorador (abajo, bajo el Viewport):** navegador real de las carpetas de tu proyecto (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) y creación rápida de prefabs primitivos (Cubo, Esfera, Cápsula, Plano).
+- **Componentes / Inspector (derecha):** propiedades editables de la entidad seleccionada (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), con el historial completo de Deshacer/Rehacer (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (centro):** la ventana de trabajo en vivo, con interruptores superiores para alternar rejilla, colisiones y previsualización de UI.
+
+## Navegación y manipulación en el Viewport
+
+- **Cámara libre:** mantén `Clic Derecho` sobre el Viewport (sin soltarlo) para capturar la cámara. Con las teclas puedes moverte y cambiar el punto de vista:
+  - `W` / `S`: avanzar / retroceder.
+  - `A` / `D`: mover a la izquierda / derecha.
+  - `Space`: subir; `Ctrl` o `C`: bajar.
+  - `Shift`: acelerar.
+  - Mientras el botón derecho está pulsado, arrastra con el ratón para rotar la cámara.
+
+- **Gizmos interactivos:** en los objetos 3D del mundo y en las entidades UI 2D de la pantalla, los gizmos permiten mover, rotar y escalar. Haz clic sobre un gizmo para actuar sobre el objeto correspondiente.
+
+## Modo Play y prueba instantánea
+
+- **F5 (Play):** arranca la simulación física, el audio y los scripts Lua al instante dentro del editor. Pulsa `F6` para pausar.
+- **Esc (Stop):** detiene la partida y restaura la escena exactamente como estaba antes de pulsar Play.
+
+## El Editor de Código Lua integrado
+
+Cada archivo `.lua` del proyecto (por ejemplo, los de la carpeta `scripts/` o `assets/scripts/`) se abre en su propia pestaña dentro del área central, junto al Viewport.
+
+- **Pestañas de código:** al abrir un `.lua` (doble clic en el Explorador o desde el menú de la Jerarquía), la pestaña muestra el nombre del archivo y un punto si tiene cambios sin guardar. La pestaña se cierra con su botón de cierre.
+- **Editor embebido:** el texto se edita con teclado (Tab inserta cuatro espacios, Enter mantiene la indentación del bloque) y el resaltado de sintaxis colorea tokens de Lua (funciones, tablas, números, etc.).
+- **Guardar:** `Ctrl+S` guarda el documento en su ruta de proyecto, así el archivo en disco queda actualizado.
+- **Sincronización con el Inspector (Lua → Inspector/Viewport):** los cambios escritos en el editor de código integrado solo se aplican al Inspector y a la transformada de la entidad al guardar el archivo (`Ctrl+S`), evitando cambios accidentales mientras escribes.
+- **Sincronización con el Inspector (Inspector/Gizmo 2D → Lua):** modificar una variable en el Inspector o arrastrar un Gizmo 2D actualiza el archivo `.lua` y lo guarda automáticamente al instante.
+- **Transformadas UI:** si un `.lua` define transformaciones (posición, tamaño y rotación) para entidades UI 2D, esos literales se reescriben automáticamente cuando cambias la transformada en el Viewport o el Inspector.

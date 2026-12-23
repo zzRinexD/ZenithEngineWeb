@@ -5,9 +5,9 @@
 	"private": true,
 	"description": "Web oficial de Zenith Engine: landing, descargas y documentación.",
 	"scripts": {
-		"dev": "astro dev",
+		"dev": "node scripts/concat-docs.mjs && astro dev",
 		"start": "astro dev",
-		"build": "astro build",
+		"build": "node scripts/concat-docs.mjs && astro build",
 		"preview": "astro preview",
 		"astro": "astro"
 	},

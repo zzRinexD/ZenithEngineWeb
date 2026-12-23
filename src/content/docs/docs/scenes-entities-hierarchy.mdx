@@ -1,0 +1,35 @@
+---
+title: Scenes, Entities and Hierarchy
+description: 'How a world is built from the inside: ECS, hierarchy, coordinate spaces, lighting/cameras and .zen files.'
+---
+
+A world in Zenith Engine is not a set of loose objects: every thing you see is an entity, and every entity is basically an empty container to which you add components.
+
+## 1. The principle of Single-Entity (ECS)
+
+- Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
+- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic).
+- Without components, the entity exists but does nothing visible.
+
+## 2. Parent-Child Hierarchy and Inheritance
+
+- Relations are managed with `Parent`/`Children`; in the editor they are created by dragging entities or creating hierarchy from the Hierarchy panel.
+- When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
+- The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
+- Folders (empty entities) help organize large scenes and keep the tree readable.
+
+## 3. The three coordinate spaces
+
+- **Local:** the entity's own transform (`Transform`).
+- **Parental/global:** the composition with the parent (`Global = parent × local`, in topological order, with a parent-inverse correction when needed).
+- In short: changes in a parent propagate to the children that follow it, so the hierarchy moves the scene as one piece.
+
+## 4. Lighting and scene cameras
+
+- Directional lights, with dynamic shadows; each light has properties (direction, color, intensity and whether it casts shadow). Only one light can cast a shadow (the first marked in `World::directional_lights` order).
+- Active cameras (`Camera`) define what the player sees when starting the game.
+
+## 5. Scene files (.zen)
+
+- Scenes are saved as readable text (JSON) inside `scenes/`, so you can edit the file with any text editor.
+- A single project can contain several scenes, one per file.

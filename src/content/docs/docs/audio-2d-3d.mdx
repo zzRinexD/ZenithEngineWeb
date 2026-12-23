@@ -1,0 +1,32 @@
+---
+title: 2D and Spatial 3D Audio
+description: 'On-demand sound: global 2D and spatial 3D tied to entities.'
+---
+
+The sound of the game is built by triggering sounds from Lua when events happen: music, effects and spatial 3D sound tied to entities.
+
+## 1. The on-demand audio philosophy
+
+- In Zenith Engine there are no audio entities cluttering the Hierarchy: sounds are resources in `assets/audio/` (`.wav`, `.ogg`, `.mp3`) that are triggered directly from Lua when events happen.
+- The engine manages a mixer, a sample cache in RAM and a listener; you don't need to place "speakers" in the scene. Samples are read once from disk and reused, and without an output device the engine runs in silent mode (no panic).
+- The listener follows the active `Camera` of the scene (position and orientation), with two ears 0.18 m apart along the camera's right axis.
+
+## 2. 2D Audio (Music and Global Effects)
+
+- **One-shot playback:** `audio.play(path, volume)` for buttons, alerts or positionless effects.
+- **Looping background music:** `audio.play_loop(path, volume)` for continuous looping.
+- `volume` is optional (defaults to 1.0) and is clamped to 0..1.
+
+## 3. Spatial 3D Audio (Positional and Tied to Entities)
+
+- **Distance attenuation:** linear, with volume 1 at the listener and 0 at the maximum distance (default 25 m).
+- **Fixed position:** `audio.play_at(path, position, options)` fires a sound at world coordinates.
+- **Tied to an entity:** `audio.play_on(path, entity, options)` (one-shot) and `audio.loop_on(path, entity, options)` (looping), ideal for engines, torches or footsteps. The sound follows the entity as it moves.
+- `options` is an optional table with `volume` (0..1) and `max_dist` (maximum audible distance).
+
+## 4. Per-channel control
+
+- Each playback returns an opaque `id` (valid within Play mode) used to control the channel.
+- `audio.pause(id)`, `audio.resume(id)` (keeps position), `audio.set_volume(id, volume)` and `audio.stop(id)`.
+- `audio.stop_all()` stops all channels at once.
+- During the global pause of Play mode (`F6`), audio is also paused and resumes when play resumes.

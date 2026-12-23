@@ -1,0 +1,43 @@
+---
+title: The Visual Editor
+description: 'Anatomy of GameDitor: panels, navigation and Play mode.'
+---
+
+Before we talk about Lua code or physics, it's worth orienting yourself inside the editor window. Here's how the interface is organized, how to move the camera and what each piece does, so you can work without getting lost.
+
+## Anatomy of the interface (4 panels + status bar)
+
+GameDitor distributes the window fixed into five zones: the menu bar on top, the Hierarchy on the left, the Components/Inspector on the right, the Viewport in the center and the Explorer only below the Viewport. At the bottom there is also a status bar.
+
+- **Menu bar (top):** application commands (File, etc.).
+- **Hierarchy (left):** the tree of active entities in the current scene. Lets you follow parent-child relations, create entities (empty, folder, camera, UI entity, Cube, Sphere, Capsule, Plane and Light) and rename or delete them.
+- **Explorer (bottom, under the Viewport):** real file browser for your project's folders (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) and quick creation of primitive prefabs (Cube, Sphere, Capsule, Plane).
+- **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
+
+## Navigation and manipulation in the Viewport
+
+- **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:
+  - `W` / `S`: forward / back.
+  - `A` / `D`: move left / right.
+  - `Space`: up; `Ctrl` or `C`: down.
+  - `Shift`: faster.
+  - While the right button is held, drag with the mouse to rotate the camera.
+
+- **Interactive gizmos:** on 3D objects in the world and on 2D UI entities on screen, the gizmos let you move, rotate and scale. Click on a gizmo to act on the corresponding object.
+
+## Play mode and instant testing
+
+- **F5 (Play):** starts physics, audio and Lua scripts instantly inside the editor. Press `F6` to pause.
+- **Esc (Stop):** stops the play and restores the scene exactly as it was before pressing Play.
+
+## Integrated Lua code editor
+
+Each `.lua` file in the project (for example, the ones in the `scripts/` or `assets/scripts/` folders) opens in its own tab in the central area, alongside the Viewport.
+
+- **Code tabs:** opening a `.lua` (double-click in the Explorer or via the Hierarchy menu) shows a tab with the file name and a dot if it has unsaved changes. The tab closes with its close button.
+- **Embedded editor:** text is edited with the keyboard (Tab inserts four spaces, Enter keeps the block indentation) and syntax highlighting colors Lua tokens (functions, tables, numbers, etc.).
+- **Save:** `Ctrl+S` saves the document to its project path, so the file on disk is updated.
+- **Sync with the Inspector (Lua → Inspector/Viewport):** changes written in the integrated code editor only apply to the Inspector and to the entity's transform when saving the file (`Ctrl+S`), avoiding accidental changes while you type.
+- **Sync with the Inspector (Inspector/2D Gizmo → Lua):** modifying a variable in the Inspector or dragging a 2D Gizmo updates the `.lua` file and saves it automatically instantly.
+- **UI transforms:** if a `.lua` defines transforms (position, size and rotation) for 2D UI entities, those literals are rewritten automatically when you change the transform in the Viewport or the Inspector.

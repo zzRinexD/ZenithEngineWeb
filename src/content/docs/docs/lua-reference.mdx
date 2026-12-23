@@ -1,0 +1,100 @@
+---
+title: Lua Function Reference
+description: 'Complete catalog of functions and variables available from Lua in Zenith Engine.'
+---
+
+This chapter is the complete catalog of the functions and variables you can use from Zenith Engine Lua scripts. Each entry states what it does and a minimal usage example.
+
+## Lifecycle
+
+| Function | Description | Example |
+|---|---|---|
+| `start()` | Called once when Play mode starts. Ideal for initializing state. | `function start() isolation(2) end` |
+| `on_hover_enter()` | Called when the cursor enters the entity (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | Called when the cursor leaves the entity (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | Called when the entity is pressed (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | Called when the entity is released (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | Called when the entity is clicked (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | Called when the entity receives focus (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | Called when the entity loses focus (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | Called once per frame. Use for movement, input and game logic. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | Called per fixed physics step (1/60 s). Use for physics and stable movement. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(otra)` | Called when a solid contact begins. | `function on_collision(otra) log.info("hit") end` |
+| `on_collision_exit(otra)` | Called when a solid contact ends. | `function on_collision_exit(otra) log.info("left") end` |
+| `on_trigger(otra)` | Called when entering a trigger. | `function on_trigger(otra) log.info("trigger") end` |
+| `on_trigger_exit(otra)` | Called when leaving a trigger. | `function on_trigger_exit(otra) log.info("left trigger") end` |
+| `on_message(mensaje, dato)` | Called when receiving `entidad:send(mensaje, dato)`. | `function on_message(m, d) if m == "abrir" then ... end end` |
+
+## Security
+
+| Function | Description | Example |
+|---|---|---|
+| `isolation(0..4)` | Sets the input level: 0 hermetic (default), 4 open. | `isolation(2)` |
+| `reach(0..2)` | Sets the output level: 0 does not interact, 1 respects the destination's isolation, 2 ignores it. | `reach(1)` |
+
+## Entity (`entity`)
+
+| Function | Description | Example |
+|---|---|---|
+| `entity.translate(dx, dy, dz)` | Translates the entity. | `entity.translate(0, 1, 0)` |
+| `entity.rotate(...)` | Rotates the entity. | `entity.rotate(0, 90, 0)` |
+| `entity.get_script(ruta)` | Gets a reference to another script (subject to isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
+| `entity.send(mensaje, dato)` | Sends a decoupled message. | `entidad:send("abrir", "Palanca")` |
+
+## Physics (`physics`)
+
+| Function | Description | Example |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | Sets the linear velocity. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | Returns the current velocity. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | Applies an instant impulse. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | Applies a continuous force. | `physics.apply_force(0, 0, 10)` |
+
+## Audio (`audio`)
+
+| Function | Description | Example |
+|---|---|---|
+| `audio.play(path[, volume])` | Plays once (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/tema.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | Plays at a fixed world position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | Plays once tied to an entity (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | Loops tied to an entity (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(canal_id)` |
+| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(canal_id)` |
+| `audio.stop(id)` | Stops a channel. | `audio.stop(canal_id)` |
+| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(canal_id, 0.3)` |
+| `audio.stop_all()` | Stops all channels. | `audio.stop_all()` |
+
+## Input (`input`)
+
+| Function | Description | Example |
+|---|---|---|
+| `input.is_key_down(key)` | Is the key held now? | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | Was the key pressed this frame? | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | Movement axis (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | Mouse displacement since last frame. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | Is the mouse button held? | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | Locks the cursor to the center of the window (`true`, hidden by default) or releases it (`false`). Ideal for orbital or FPS cameras. In the editor, pausing with F6 or stopping with Esc releases the cursor automatically. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | Returns `true` if the cursor is currently captured. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | Shows (`true`) or hides (`false`) the system pointer explicitly. | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | Returns `true` if the system pointer is visible. | `local vis = input.is_cursor_visible()` |
+
+## World (`world`)
+
+| Function | Description | Example |
+|---|---|---|
+| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local puerta = world.find("PuertaPrincipal")` |
+
+## Log (`log`)
+
+| Function | Description | Example |
+|---|---|---|
+| `log.info(text)` | Informational message. | `log.info("Hola")` |
+| `log.warn(text)` | Warning. | `log.warn("Cuidado")` |
+| `log.error(text)` | Error. | `log.error("Fallo")` |
+
+## Game (`game`)
+
+| Function | Description | Example |
+|---|---|---|
+| `game.quit()` | Asks the editor to stop Play mode. | `game.quit()` |

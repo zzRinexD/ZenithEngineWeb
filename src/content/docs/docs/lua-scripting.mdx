@@ -1,0 +1,30 @@
+---
+title: Lua Scripting
+description: 'Each Script has its own Lua 5.4 VM: lifecycle, public variables and entity control.'
+---
+
+Each `Script` component of an entity runs its own Lua 5.4 code in an independent virtual machine. This way, one `.lua` file cannot accidentally collide with another, and each has its own environment and state.
+
+## 1. Execution architecture
+
+- Each `Script` has its **own Lua 5.4 virtual machine**: zero accidental collisions between `.lua` files.
+- Scripts run only in **Play mode** (F5): pressing Esc (Stop) restores the scene and destroys the machines.
+
+## 2. Execution flow (Lifecycle)
+
+- **`start()`**: called once when Play mode starts. Ideal for initializing state.
+- **`update(dt)`**: called once per frame. Use for movement, input and game logic.
+- **`fixed_update(dt)`**: called per fixed physics step (1/60 s). Use for physics and stable movement.
+- **Events:** `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)`, `on_trigger_exit(otra)`, `on_message(mensaje, dato)`, plus UI events (`on_click`, etc.).
+
+## 3. Public variables in the Inspector
+
+- The public variables of a script (top-level number, boolean and string fields) are detected automatically and shown in the Inspector.
+- They can be tuned from the editor without touching the code: for example `velocidad = 5.0` or `activo = true`.
+- Changes apply live during Play mode and are recorded in the undo/redo history.
+
+## 4. Controlling the entity itself
+
+- Each script has access to `entity` (its entity) and its components: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Also to namespaces such as `physics`, `input`, `audio`, `world`, `time`, `log` and `game`.
+- For the full catalog of variables and functions, see the **Variable Reference** and **Function Reference** chapters.

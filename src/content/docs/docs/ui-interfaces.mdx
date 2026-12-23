@@ -1,0 +1,81 @@
+---
+title: User Interfaces
+description: 'Build 2D interfaces by combining UI Entities with Lua scripts.'
+---
+
+In Zenith Engine, user interfaces follow exactly the same philosophy as the rest of the engine: there are no rigid types or prefabricated widgets like "Button", "Health bar" or "Panel" hiding magic code underneath. Instead, an interface is built by combining UI Entities (UI + Transform2D) with a Lua Script where you declare its visual appearance, its responsive anchoring and its behavior on clicks, keys or focus.
+
+## 1. How to create your first UI element
+
+1. In the Hierarchy panel, click create entity and select **UI Entity** (or add the UI and Transform2D components to an empty entity).
+   - Note: a UI entity is strictly 2D and cannot be mixed with 3D components like Mesh, Collider or Physics.
+2. In the Inspector (or directly dragging the 2D Gizmo in the Viewport), adjust its position (X, Y), size (Width, Height) and rotation.
+3. Attach a Script component with a `.lua` file where you define its visual properties and events.
+
+## 2. Complete example: build an interactive button from scratch
+
+For a rectangle to behave like a button that changes color on hover and runs an action on click, just declare its properties and events in Lua:
+
+```lua
+isolation(0)
+reach(0)
+
+-- 1. Position and size (bidirectionally synced with the 2D Gizmo)
+position = { 100.0, 100.0 }
+size     = { 220.0, 60.0 }
+rotation = 0.0
+
+-- 2. Visual appearance (rounded SDF panel + centered text)
+visible = true
+enabled = true
+
+background_color = { 0.14, 0.18, 0.28, 0.95 }
+border_color     = { 0.35, 0.55, 0.95, 1.0 }
+border_width     = 2.0
+corner_radius    = 12.0
+
+text             = "Play"
+font_size        = 20
+color            = { 1.0, 1.0, 1.0, 1.0 }
+alignment        = "center"
+
+-- 3. Interaction events
+function on_hover_enter()
+    background_color = { 0.22, 0.30, 0.48, 0.98 }
+end
+
+function on_hover_exit()
+    background_color = { 0.14, 0.18, 0.28, 0.95 }
+end
+
+function on_click()
+    log.info(\"Button pressed!\")
+end
+```
+
+## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
+
+In the UI component you can choose how and where the interface exists:
+
+- **Incidental (default):** interface projected directly on screen (HUD, menus, health markers, inventory).
+  - Stays active and interactive even when pausing the 3D world with `F6`.
+  - Has top priority when receiving mouse clicks.
+- **Diegetic:** interface projected as a real plane inside the 3D world (XY, XZ or ZY), ideal for computer screens, signs, control panels or indicators on objects.
+  - Can be a child of a 3D entity to follow its position in the world.
+  - Is occluded by walls and 3D objects, responds to clicks via 3D raycasting and freezes together with the world when pausing with `F6`.
+
+## 4. Layers, Hierarchy and Clipping (`clip_children`)
+
+- **Layers (`layer`):** defines the macro draw and interaction order (1..∞). An element with `layer = 2` is always drawn on top and captures clicks before one with `layer = 1`. At equal layer, the one lower in the Hierarchy wins.
+- **Containers and clipping (`clip_children = true`):** if you make a UI entity a child of another and enable `clip_children = true` on the parent, everything overflowing the parent rectangle is clipped both visually and for clicks (ideal for scrollable lists).
+
+## 5. Responsive design (`anchor` and `dock`) and keyboard
+
+- **Anchors (`anchor`):** keep the element pinned to a relative point of the window or container when resolution changes (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
+- **Docking (`dock`):** automatically adjusts the element to an edge (`"top"`, `"bottom"`, `"left"`, `"right"`) or fills the whole container (`"fill"`).
+- **Keyboard navigation:** enable `tab_stop = true` and assign `tab_index` to traverse your controls with Tab / Shift+Tab (firing `on_focus()` and `on_blur()`) and activate them with Enter or Space (firing `on_click()`).
+
+## 6. Quick controls in the Viewport
+
+- **Global "Show UI" toggle:** in the top bar of the Viewport you can hide or show the whole UI preview while editing the 3D scene.
+- **Individual visibility (Show in Viewport):** each UI component has its own checkbox to hide it in the editor without affecting its appearance during the game.
