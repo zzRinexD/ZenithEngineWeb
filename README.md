@@ -1,111 +1,111 @@
 # ZenithEngineWeb
 
-Web oficial de **Zenith Engine** (0.9-beta): landing, descargas y documentación.
+Official website of **Zenith Engine** (0.9-beta): landing, downloads and documentation.
 
-Sitio estático construido con **Astro + Starlight**, desplegado en Vercel en
+Static site built with **Astro + Starlight**, deployed on Vercel at
 `https://zenith-engine.vercel.app`.
 
-## Estado
+## Status
 
-- **Fase 1 (hecha):** esqueleto Astro + Starlight, tema oscuro propio inspirado
-  en el icono (obsidiana, blanco de la «Z» y ejes del gizmo rojo/verde/azul),
-  landing completa y página de documentación inicial.
-- **i18n (hecho):** inglés como idioma principal en la raíz (`/`) y español en
-  `/es/`, con selector de idioma en la landing (escritorio y menú móvil) y en
-  la documentación. La selección de idioma se persiste en IndexedDB y se
-  restaura al volver a entrar.
-- **Fase 2 (pendiente):** sincronización de la documentación de GameNgine
-  (`docs/*.md` + README) y troceado de `DECISIONES.md` en índice + páginas.
-- **Fase 3 (pendiente):** página de descargas con `releases.json` (última
-  versión destacada + historial).
-- **Fase 4 (pendiente):** pulido, OG image propia, accesibilidad y 404.
+- **Phase 1 (done):** Astro + Starlight skeleton, custom dark theme inspired by
+  the icon (obsidian, white of the «Z» and gizmo axes red/green/blue), complete
+  landing and initial documentation page.
+- **i18n (done):** English as main language at root (`/`) and Spanish at
+  `/es/`, with language selector on the landing (desktop and mobile menu) and
+  in the documentation. The language selection is persisted in IndexedDB and
+  restored when you come back.
+- **Phase 2 (pending):** sync GameNgine documentation (`docs/*.md` + README)
+  and split `DECISIONES.md` into index + pages.
+- **Phase 3 (pending):** downloads page with `releases.json` (latest version
+  highlighted + history).
+- **Phase 4 (pending):** polish, own OG image, accessibility and 404.
 
-## Comandos
+## Commands
 
 ```powershell
-npm install        # instalar dependencias
-npm run dev        # servidor de desarrollo (http://localhost:4321)
-npm run build      # build estático en dist/
-npm run preview    # previsualizar el build
+npm install        # install dependencies
+npm run dev        # dev server (http://localhost:4321)
+npm run build      # static build in dist/
+npm run preview    # preview the build
 ```
 
-## Estructura
+## Structure
 
 ```text
-astro.config.mjs          # configuración de Astro + Starlight (sitio, sidebar, tema)
+astro.config.mjs          # Astro + Starlight config (site, sidebar, theme)
 public/
-  favicon.svg             # icono de la marca (la «Z» con ejes 3D; zenith.svg)
-  favicon.ico             # favicon 16–256 px, regenerado desde favicon.svg
-  fonts/                  # Inter Regular/SemiBold + OFL (copiadas de GameNgine)
-  screenshots/            # capturas de la galería (editor GameDitor + renders reales de gn-app)
+  favicon.svg             # brand icon (the «Z» with 3D axes; zenith.svg)
+  favicon.ico             # favicon 16–256 px, regenerated from favicon.svg
+  fonts/                  # Inter Regular/SemiBold + OFL (copied from GameNgine)
+  screenshots/            # gallery screenshots (GameDitor editor + real gn-app renders)
 src/
   components/
-    Icon.astro            # iconos de línea de la landing
-    Logo.astro            # marca con wordmark
+    Icon.astro            # line icons for the landing
+    Logo.astro            # brand with wordmark
     landing/              # Nav, Hero, Stats, Features, CodeShowcase, Gallery, Cta, Footer
-    starlight/            # ThemeProvider (tema oscuro fijo) y ThemeSelect vacío
-  content/docs/docs/      # documentación en inglés (Starlight) — Fase 2 la genera desde GameNgine
-  content/docs/es/docs/   # documentación en español
+    starlight/            # ThemeProvider (fixed dark theme) and empty ThemeSelect
+  content/docs/docs/      # documentation in English (Starlight) — Phase 2 generates it from GameNgine
+  content/docs/es/docs/   # documentation in Spanish
   data/
-    site.ts               # enlaces externos, versión, descarga
-    gallery.ts            # lista de capturas de la galería
-  i18n/translations.ts    # idiomas y todos los textos de la landing (es + en)
-  layouts/BaseLayout.astro # <head>, SEO, hreflang, nav y footer de la landing
-  pages/index.astro       # landing en inglés (/)
-  pages/es/index.astro    # landing en español (/es/)
+    site.ts               # external links, version, download
+    gallery.ts            # gallery screenshot list
+  i18n/translations.ts    # languages and all landing texts (es + en)
+  layouts/BaseLayout.astro # <head>, SEO, hreflang, nav and footer of the landing
+  pages/index.astro       # landing in English (/)
+  pages/es/index.astro    # landing in Spanish (/es/)
   scripts/
-    lang.js               # persistencia de idioma en IndexedDB y redirección
+    lang.js               # language persistence in IndexedDB and redirection
   styles/
-    theme.css             # tokens + @font-face (compartido)
-    landing.css           # estilos de la landing
-    docs-theme.css        # tema de Starlight
+    theme.css             # tokens + @font-face (shared)
+    landing.css           # landing styles
+    docs-theme.css        # Starlight theme
 ```
 
-## Dónde tocar
+## Where to edit
 
-- **Enlaces, versión y descarga:** `src/data/site.ts`. La descarga apunta
-  directamente a GitHub Releases:
+- **Links, version and download:** `src/data/site.ts`. Download points directly
+  to GitHub Releases:
   `https://github.com/zzRinexD/ZenithEngine/releases/download/v0.9.0-beta/ZenithEngine-0.9-beta-win64.zip`.
-- **Textos e idiomas:** `src/i18n/translations.ts`. El diccionario `en` está
-  tipado como `typeof es`, así que TypeScript avisa si falta una traducción. El
-  selector de idioma está en `Nav.astro` (escritorio + móvil); en la
-  documentación lo aporta Starlight (`locales` en `astro.config.mjs`). Para
-  añadir un idioma: añádelo a `languages`, crea su diccionario, registra sus
-  docs en `astro.config.mjs` y añade `src/pages/<código>/index.astro` y
-  `src/content/docs/<código>/docs/index.mdx`.
-- **Persistencia de idioma:** `src/scripts/lang.js` guarda la selección en
-  IndexedDB (`zenith_lang`) y redirige al idioma guardado al cargar la página.
-- **Galería:** `src/data/gallery.ts` + imágenes en `public/screenshots/`. Los
-  textos de cada captura están en `translations.ts` (`gallery.items`). El grid
-  se adapta a cualquier cantidad de capturas.
-- **Colores, tipografía y motivos del logo:** `src/styles/theme.css` define los
-  tokens (obsidiana `#08080a`, blanco y los ejes del gizmo: rojo `#ff3b5c` X,
-  verde `#00e676` Y y azul `#2979ff` Z). La landing (`landing.css`) traduce el
-  icono a interfaz: aros orbítales rojo/verde/azul alrededor del hero y del CTA,
-  tres puntos de ejes en cejas, píldoras y chips, filos rojo→verde→azul en
-  estadísticas, CTA y pie, tarjetas y checks de scripting coloreados por eje,
-  botón primario blanco como la «Z» y esquinas squircle en el icono. La
-  documentación (`docs-theme.css`) comparte la paleta y el acento azul del eje Z.
-- **Documentación:** `astro.config.mjs` (sidebar e idiomas) y
-  `src/content/docs/docs/` (inglés) / `src/content/docs/es/docs/` (español).
+- **Texts and languages:** `src/i18n/translations.ts`. The `en` dictionary is
+  typed as `typeof es`, so TypeScript warns if a translation is missing. The
+  language selector is in `Nav.astro` (desktop + mobile); in the documentation
+  it is provided by Starlight (`locales` in `astro.config.mjs`). To add a
+  language: add it to `languages`, create its dictionary, register its docs in
+  `astro.config.mjs` and add `src/pages/<code>/index.astro` and
+  `src/content/docs/<code>/docs/index.mdx`.
+- **Language persistence:** `src/scripts/lang.js` saves the selection in
+  IndexedDB (`zenith_lang`) and redirects to the saved language on page load.
+- **Gallery:** `src/data/gallery.ts` + images in `public/screenshots/`. The
+  text for each screenshot is in `translations.ts` (`gallery.items`). The grid
+  adapts to any number of screenshots.
+- **Colors, typography and logo motifs:** `src/styles/theme.css` defines the
+  tokens (obsidian `#08080a`, white and gizmo axes: red `#ff3b5c` X, green
+  `#00e676` Y and blue `#2979ff` Z). The landing (`landing.css`) translates the
+  icon into UI: red/green/blue orbital rings around the hero and the CTA, three
+  axis dots in eyebrows, pills and chips, red→green→blue edges in stats, CTA and
+  footer, cards and axis-colored scripting checks, primary white button like the
+  «Z» and squircle corners on the icon. Documentation (`docs-theme.css`) shares
+  the palette and Z axis blue accent.
+- **Documentation:** `astro.config.mjs` (sidebar and languages) and
+  `src/content/docs/docs/` (English) / `src/content/docs/es/docs/` (Spanish).
 
-## Despliegue en Vercel
+## Deployment on Vercel
 
-1. Importar el repositorio `ZenithEngineWeb` en Vercel (proyecto `zenith-engine`).
+1. Import the `ZenithEngineWeb` repository in Vercel (project `zenith-engine`).
 2. Framework preset: **Astro**. Build: `npm run build`. Output: `dist/`.
-3. Sin variables de entorno: el sitio es 100 % estático y no llama a la API de
-   GitHub en tiempo de ejecución.
+3. No environment variables: the site is 100 % static and does not call the
+   GitHub API at runtime.
 
-## Créditos
+## Credits
 
-- Tipografía **Inter** (SIL Open Font License 1.1, ver `public/fonts/OFL.txt`).
-- Icono de marca: `zenith.svg` → `public/favicon.svg` y `zenith.ico` →
-  `public/favicon.ico` (la «Z» blanca con los ejes 3D), usados como logo de la
-  landing y de la documentación y como favicon. Para que se lea más grande a
-  tamaño pequeño, el SVG está recortado al squircle (`viewBox="30 30 452 452"`)
-  con el grupo interior escalado a 1,50×, y el ICO se regeneró desde ese SVG en
-  siete tamaños (16, 24, 32, 48, 64, 128 y 256 px, entradas PNG).
-- Capturas de la galería: `editor-gameditor.webp` es una captura real de
-  GameDitor; el resto son renders reales de los tests golden de `gn-app` en
-  [GameNgine](https://github.com/zzRinexD/ZenithEngine). La captura del editor
-  se usa también en el hero.
+- Typeface **Inter** (SIL Open Font License 1.1, see `public/fonts/OFL.txt`).
+- Brand icon: `zenith.svg` → `public/favicon.svg` and `zenith.ico` →
+  `public/favicon.ico` (the white «Z» with the 3D axes), used as landing and
+  documentation logo and as favicon. So it reads larger at small sizes, the SVG
+  is cropped to the squircle (`viewBox="30 30 452 452"`) with the inner group
+  scaled 1.50×, and the ICO was regenerated from that SVG at seven sizes (16,
+  24, 32, 48, 64, 128 and 256 px, PNG entries).
+- Gallery screenshots: `editor-gameditor.webp` is a real capture of GameDitor;
+  the rest are real renders from the golden tests of `gn-app` in
+  [GameNgine](https://github.com/zzRinexD/ZenithEngine). The editor capture is
+  also used in the hero.
