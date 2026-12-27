@@ -59,7 +59,7 @@ GameDitor distributes the window fixed into five zones: the menu bar on top, the
 - **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
 - **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
 
-## Viewport display toggles (D139–D140)
+## Viewport display toggles
 
 The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
 
@@ -69,7 +69,7 @@ The top bar of the Viewport exposes visibility switches that persist in `game.ze
 - **Lighting** — toggle scene lighting.
 - **Grid** — show/hide the work grid.
 
-## Integrated console (D141)
+## Integrated console
 
 The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
 
@@ -174,7 +174,7 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
 - Apply images (`.png`, `.jpg`) to the material of a mesh (its `Texture` component).
 - Textures embedded in a `.glb` are also loaded.
 - Texture management is by content (hash): if 100 objects share the same texture, it is loaded only once into VRAM.
-- **Advanced UV mapping (D146):** the Inspector exposes per-texture UV controls:
+- **Advanced UV mapping:** the Inspector exposes per-texture UV controls:
   - **Mapping mode:** `Repeat` or `Clamp`.
   - **Tiling (U/V):** repetition count on each axis.
   - **Offset (U/V):** displacement of the UV coordinates.
@@ -220,6 +220,7 @@ Once the world is populated with entities, models and textures, the next step is
 ## 4. Contact events in Lua
 
 - `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` and `on_trigger_exit(other)`.
+  - The `other` argument is a **string** with the name of the other entity, not a full entity object. It does not have `.name` or `:send()`. Use `world.find(other)` if you need to access the other entity.
 - Apply forces and impulses: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
 
@@ -458,6 +459,7 @@ rotation = 0.0
 visible = true
 enabled = true
 
+-- Colors accept either indexed tables `{ r, g, b, a }` or named tables `{ r = ..., g = ..., b = ..., a = ... }`, values 0..1:
 background_color = { 0.14, 0.18, 0.28, 0.95 }
 border_color     = { 0.35, 0.55, 0.95, 1.0 }
 border_width     = 2.0
@@ -465,12 +467,12 @@ corner_radius    = 12.0
 
 text             = "Play"
 font_size        = 20
-color            = { 1.0, 1.0, 1.0, 1.0 }
+color            = { r = 1, g = 1, b = 1, a = 1 }
 alignment        = "center"
 
 -- 3. Interaction events
 function on_hover_enter()
-    background_color = { 0.22, 0.30, 0.48, 0.98 }
+    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
@@ -480,7 +482,8 @@ end
 function on_click()
     log.info("Button pressed!")
 end
-```
+
+> Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
 
 ## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
 
@@ -599,6 +602,32 @@ This chapter is the complete catalog of the functions and variables you can use 
 | Function | Description | Example |
 |---|---|---|
 | `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
+
+## UI (`ui`)
+
+Reserved declarative variables of the UI component. They are read/write from Lua and synced with the Inspector.
+
+| Variable | Description | Example |
+|---|---|---|
+| `ui.visible` | Show/hide the element. | `ui.visible = true` |
+| `ui.enabled` | Whether the element receives input. | `ui.enabled = true` |
+| `ui.position` | Position `{ x, y }` in pixels. | `ui.position = { x = 100, y = 100 }` |
+| `ui.size` | Size `{ width, height }` in pixels. | `ui.size = { width = 220, height = 60 }` |
+| `ui.rotation` | Rotation in degrees. | `ui.rotation = 0` |
+| `ui.layer` | Draw/interaction order (1..∞). | `ui.layer = 2` |
+| `ui.clip_children` | Clip overflow of child elements. | `ui.clip_children = true` |
+| `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. | `ui.background_color = { r = 0.14, g = 0.18, b = 0.28, a = 0.95 }` |
+| `ui.border_color` | Border RGBA. | `ui.border_color = { 0.35, 0.55, 0.95, 1.0 }` |
+| `ui.border_width` | Border thickness in pixels. | `ui.border_width = 2.0` |
+| `ui.corner_radius` | Corner rounding radius in pixels. | `ui.corner_radius = 12.0` |
+| `ui.text` | Text content. | `ui.text = "Play"` |
+| `ui.font_size` | Font size in pixels. | `ui.font_size = 20` |
+| `ui.color` | Text color RGBA. | `ui.color = { 1, 1, 1, 1 }` |
+| `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). | `ui.alignment = "center"` |
+| `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. | `ui.anchor = "bottom_right"` |
+| `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). | `ui.dock = "fill"` |
+| `ui.tab_stop` | Whether the element can receive Tab focus. | `ui.tab_stop = true` |
+| `ui.tab_index` | Tab navigation order. | `ui.tab_index = 3` |
 
 ## Log (`log`)
 

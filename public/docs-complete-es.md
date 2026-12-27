@@ -59,7 +59,7 @@ GameDitor distribuye fijamente la ventana en cinco zonas: la barra de menú arri
 - **Componentes / Inspector (derecha):** propiedades editables de la entidad seleccionada (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), con el historial completo de Deshacer/Rehacer (`Ctrl+Z` / `Ctrl+Y`).
 - **Viewport (centro):** la ventana de trabajo en vivo, con interruptores superiores para alternar rejilla, colisiones y previsualización de UI.
 
-## Interruptores de visualización del Viewport (D139–D140)
+## Interruptores de visualización del Viewport
 
 La barra superior del Viewport expone interruptores de visibilidad que se persisten en `game.zenproj`:
 
@@ -69,7 +69,7 @@ La barra superior del Viewport expone interruptores de visibilidad que se persis
 - **Iluminación** — activa/desactiva la iluminación de la escena.
 - **Cuadrícula** — muestra/oculta la cuadrícula de trabajo.
 
-## Consola integrada (D141)
+## Consola integrada
 
 El panel inferior alterna entre **Explorador** y **Consola**; cambia automáticamente a Consola al entrar en Modo Play (F5). La Consola tiene dos pestañas:
 
@@ -174,7 +174,7 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 - Aplica imágenes (`.png`, `.jpg`) al material de una malla (su componente `Texture`).
 - Las texturas embebidas en un `.glb` también se cargan.
 - La gestión de texturas es por contenido (hash): si 100 objetos usan la misma textura, la textura se carga una sola vez en VRAM.
-- **Mapeo UV avanzado (D146):** el Inspector expone controles UV por textura:
+- **Mapeo UV avanzado:** el Inspector expone controles UV por textura:
   - **Modo de mapeo:** `Repeat` o `Clamp`.
   - **Repetición (U/V):** número de repeticiones en cada eje.
   - **Desplazamiento (U/V):** desplazamiento de las coordenadas UV.
@@ -219,7 +219,8 @@ Una vez que el mundo está poblado con entidades, modelos y texturas, el siguien
 
 ## 4. Eventos de contacto en Lua
 
-- `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)` y `on_trigger_exit(otra)`.
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` y `on_trigger_exit(other)`.
+  - El argumento `other` es una **cadena** con el nombre de la otra entidad, no un objeto entidad completo. No tiene `.name` ni `:send()`. Usa `world.find(other)` si necesitas acceder a la otra entidad.
 - Aplicar fuerzas e impulsos: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
 
@@ -458,6 +459,7 @@ rotation = 0.0
 visible = true
 enabled = true
 
+-- Los colores aceptan tablas indexadas `{ r, g, b, a }` o nombradas `{ r = ..., g = ..., b = ..., a = ... }`, valores 0..1:
 background_color = { 0.14, 0.18, 0.28, 0.95 }
 border_color     = { 0.35, 0.55, 0.95, 1.0 }
 border_width     = 2.0
@@ -465,12 +467,12 @@ corner_radius    = 12.0
 
 text             = "Jugar"
 font_size        = 20
-color            = { 1.0, 1.0, 1.0, 1.0 }
+color            = { r = 1, g = 1, b = 1, a = 1 }
 alignment        = "center"
 
 -- 3. Eventos de interacción
 function on_hover_enter()
-    background_color = { 0.22, 0.30, 0.48, 0.98 }
+    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
@@ -480,7 +482,8 @@ end
 function on_click()
     log.info("¡Botón pulsado!")
 end
-```
+
+> Ambos formatos son válidos: tablas indexadas `{ r, g, b, a }` y tablas nombradas `{ r = ..., g = ..., b = ..., a = ... }`; los canales omitidos toman su valor por defecto (`0`, o `1` para `a`).
 
 ## 3. Presencia: Incidental (HUD) vs Diegética (Mundo 3D)
 
@@ -598,15 +601,41 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 
 | Función | Descripción | Ejemplo |
 |---|---|---|
-| `world.find(nombre)` | Busca una entidad por nombre; devuelve la entidad o `nil`. | `local puerta = world.find("PuertaPrincipal")` |
+| `world.find(name)` | Busca una entidad por nombre; devuelve la entidad o `nil`. | `local puerta = world.find("MainDoor")` |
+
+## UI (`ui`)
+
+Variables declarativas reservadas del componente UI. Se leen y escriben desde Lua y se sincronizan con el Inspector.
+
+| Variable | Descripción | Ejemplo |
+|---|---|---|
+| `ui.visible` | Mostrar/ocultar el elemento. | `ui.visible = true` |
+| `ui.enabled` | Si el elemento recibe input. | `ui.enabled = true` |
+| `ui.position` | Posición `{ x, y }` en píxeles. | `ui.position = { x = 100, y = 100 }` |
+| `ui.size` | Tamaño `{ ancho, alto }` en píxeles. | `ui.size = { ancho = 220, alto = 60 }` |
+| `ui.rotation` | Rotación en grados. | `ui.rotation = 0` |
+| `ui.layer` | Orden de dibujo/interacción (1..∞). | `ui.layer = 2` |
+| `ui.clip_children` | Recortar el desbordamiento de elementos hijos. | `ui.clip_children = true` |
+| `ui.background_color` | Fondo RGBA `{ r, g, b, a }` o `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. | `ui.background_color = { r = 0.14, g = 0.18, b = 0.28, a = 0.95 }` |
+| `ui.border_color` | Color de borde RGBA. | `ui.border_color = { 0.35, 0.55, 0.95, 1.0 }` |
+| `ui.border_width` | Grosor del borde en píxeles. | `ui.border_width = 2.0` |
+| `ui.corner_radius` | Radio de redondeo de esquinas en píxeles. | `ui.corner_radius = 12.0` |
+| `ui.text` | Contenido de texto. | `ui.text = "Jugar"` |
+| `ui.font_size` | Tamaño de fuente en píxeles. | `ui.font_size = 20` |
+| `ui.color` | Color del texto RGBA. | `ui.color = { 1, 1, 1, 1 }` |
+| `ui.alignment` | Alineación de texto (`"center"`, `"left"`, `"right"`). | `ui.alignment = "center"` |
+| `ui.anchor` | Punto de anclaje (`"top_left"`, `"center"`, ...) o tabla `{ x, y }`. | `ui.anchor = "bottom_right"` |
+| `ui.dock` | Borde de acoplamiento (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). | `ui.dock = "fill"` |
+| `ui.tab_stop` | Si el elemento puede recibir foco con Tab. | `ui.tab_stop = true` |
+| `ui.tab_index` | Orden de navegación con Tab. | `ui.tab_index = 3` |
 
 ## Log (`log`)
 
 | Función | Descripción | Ejemplo |
 |---|---|---|
-| `log.info(texto)` | Mensaje informativo. | `log.info("Hola")` |
-| `log.warn(texto)` | Advertencia. | `log.warn("Cuidado")` |
-| `log.error(texto)` | Error. | `log.error("Fallo")` |
+| `log.info(text)` | Mensaje informativo. | `log.info("Hola")` |
+| `log.warn(text)` | Advertencia. | `log.warn("Cuidado")` |
+| `log.error(text)` | Error. | `log.error("Fallo")` |
 
 ## Juego (`game`)
 

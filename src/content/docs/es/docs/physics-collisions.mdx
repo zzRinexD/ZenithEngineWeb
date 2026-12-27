@@ -28,5 +28,6 @@ Una vez que el mundo está poblado con entidades, modelos y texturas, el siguien
 
 ## 4. Eventos de contacto en Lua
 
-- `on_collision(otra)`, `on_collision_exit(otra)`, `on_trigger(otra)` y `on_trigger_exit(otra)`.
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` y `on_trigger_exit(other)`.
+  - El argumento `other` es una **cadena** con el nombre de la otra entidad, no un objeto entidad completo. No tiene `.name` ni `:send()`. Usa `world.find(other)` si necesitas acceder a la otra entidad.
 - Aplicar fuerzas e impulsos: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

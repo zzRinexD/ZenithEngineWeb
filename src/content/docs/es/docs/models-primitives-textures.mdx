@@ -8,12 +8,12 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 ## 1. Primitivas integradas
 
 - **Cubo, Esfera, Cápsula y Plano:** formas geométricas generadas por el motor a partir del código; ideales para prototipar niveles en segundos.
-- Se crean desde la Jerarquía y se asignan al componente `Mesh` (su `MeshRenderer`).
+- Se crean desde la Jerarquía y se asignan al componente `MeshRenderer`.
 
 ## 2. Importación de modelos 3D (glTF / GLB)
 
 - Coloca archivos `.glb` o `.gltf` en `assets/models/`.
-- Asigna el modelo al componente `Mesh` de una entidad.
+- Asigna el modelo al componente `MeshRenderer` de una entidad.
 - Un modelo puede contener varias primitivas (mallas); todas se instancian en la entidad.
 - Convenciones glTF: mano derecha, `Y` arriba, origen de UV arriba a la izquierda.
 
@@ -22,7 +22,7 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 - Aplica imágenes (`.png`, `.jpg`) al material de una malla (su componente `Texture`).
 - Las texturas embebidas en un `.glb` también se cargan.
 - La gestión de texturas es por contenido (hash): si 100 objetos usan la misma textura, la textura se carga una sola vez en VRAM.
-- **Mapeo UV avanzado (D146):** el Inspector expone controles UV por textura:
+- **Mapeo UV avanzado:** el Inspector expone controles UV por textura:
   - **Modo de mapeo:** `Repeat` o `Clamp`.
   - **Repetición (U/V):** número de repeticiones en cada eje.
   - **Desplazamiento (U/V):** desplazamiento de las coordenadas UV.

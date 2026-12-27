@@ -29,6 +29,7 @@ rotation = 0.0
 visible = true
 enabled = true
 
+-- Colors accept either indexed tables `{ r, g, b, a }` or named tables `{ r = ..., g = ..., b = ..., a = ... }`, values 0..1:
 background_color = { 0.14, 0.18, 0.28, 0.95 }
 border_color     = { 0.35, 0.55, 0.95, 1.0 }
 border_width     = 2.0
@@ -36,12 +37,12 @@ corner_radius    = 12.0
 
 text             = "Play"
 font_size        = 20
-color            = { 1.0, 1.0, 1.0, 1.0 }
+color            = { r = 1, g = 1, b = 1, a = 1 }
 alignment        = "center"
 
 -- 3. Interaction events
 function on_hover_enter()
-    background_color = { 0.22, 0.30, 0.48, 0.98 }
+    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
@@ -51,6 +52,8 @@ end
 function on_click()
     log.info("Button pressed!")
 end
+
+> Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
 ```
 
 ## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
