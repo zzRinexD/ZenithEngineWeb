@@ -482,6 +482,7 @@ end
 function on_click()
     log.info("¡Botón pulsado!")
 end
+```
 
 > Ambos formatos son válidos: tablas indexadas `{ r, g, b, a }` y tablas nombradas `{ r = ..., g = ..., b = ..., a = ... }`; los canales omitidos toman su valor por defecto (`0`, o `1` para `a`).
 
@@ -603,31 +604,35 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 |---|---|---|
 | `world.find(name)` | Busca una entidad por nombre; devuelve la entidad o `nil`. | `local puerta = world.find("MainDoor")` |
 
-## UI (`ui`)
+## Variables declarativas de UI (se declaran sin prefijo `ui.` en la cabecera del script)
 
-Variables declarativas reservadas del componente UI. Se leen y escriben desde Lua y se sincronizan con el Inspector.
+Estas variables se declaran en el nivel superior del archivo `.lua` (fuera de funciones) **sin** el prefijo `ui.`, por ejemplo `background_color = { r = 0.14, ... }`. Dentro de funciones se leen y escriben con el prefijo `ui.`, por ejemplo `ui.background_color`. Se sincronizan con el Inspector. Ver también la sección `Variables declarativas reservadas de UI` más abajo para claves adicionales.
 
-| Variable | Descripción | Ejemplo |
+| Variable (cabecera) | Acceso en funciones | Descripción |
 |---|---|---|
-| `ui.visible` | Mostrar/ocultar el elemento. | `ui.visible = true` |
-| `ui.enabled` | Si el elemento recibe input. | `ui.enabled = true` |
-| `ui.position` | Posición `{ x, y }` en píxeles. | `ui.position = { x = 100, y = 100 }` |
-| `ui.size` | Tamaño `{ ancho, alto }` en píxeles. | `ui.size = { ancho = 220, alto = 60 }` |
-| `ui.rotation` | Rotación en grados. | `ui.rotation = 0` |
-| `ui.layer` | Orden de dibujo/interacción (1..∞). | `ui.layer = 2` |
-| `ui.clip_children` | Recortar el desbordamiento de elementos hijos. | `ui.clip_children = true` |
-| `ui.background_color` | Fondo RGBA `{ r, g, b, a }` o `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. | `ui.background_color = { r = 0.14, g = 0.18, b = 0.28, a = 0.95 }` |
-| `ui.border_color` | Color de borde RGBA. | `ui.border_color = { 0.35, 0.55, 0.95, 1.0 }` |
-| `ui.border_width` | Grosor del borde en píxeles. | `ui.border_width = 2.0` |
-| `ui.corner_radius` | Radio de redondeo de esquinas en píxeles. | `ui.corner_radius = 12.0` |
-| `ui.text` | Contenido de texto. | `ui.text = "Jugar"` |
-| `ui.font_size` | Tamaño de fuente en píxeles. | `ui.font_size = 20` |
-| `ui.color` | Color del texto RGBA. | `ui.color = { 1, 1, 1, 1 }` |
-| `ui.alignment` | Alineación de texto (`"center"`, `"left"`, `"right"`). | `ui.alignment = "center"` |
-| `ui.anchor` | Punto de anclaje (`"top_left"`, `"center"`, ...) o tabla `{ x, y }`. | `ui.anchor = "bottom_right"` |
-| `ui.dock` | Borde de acoplamiento (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). | `ui.dock = "fill"` |
-| `ui.tab_stop` | Si el elemento puede recibir foco con Tab. | `ui.tab_stop = true` |
-| `ui.tab_index` | Orden de navegación con Tab. | `ui.tab_index = 3` |
+| `visible` | `ui.visible` | Mostrar/ocultar el elemento. |
+| `enabled` | `ui.enabled` | Si el elemento recibe input. |
+| `position` | `ui.position` | Posición `{ x, y }` en píxeles. |
+| `size` | `ui.size` | Tamaño `{ ancho, alto }` en píxeles. |
+| `rotation` | `ui.rotation` | Rotación en grados. |
+| `layer` | `ui.layer` | Orden de dibujo/interacción (1..∞). |
+| `clip_children` | `ui.clip_children` | Recortar el desbordamiento de elementos hijos. |
+| `background_color` | `ui.background_color` | Fondo RGBA `{ r, g, b, a }` o `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | Color de borde RGBA. |
+| `border_width` | `ui.border_width` | Grosor del borde en píxeles. |
+| `corner_radius` | `ui.corner_radius` | Radio de redondeo de esquinas en píxeles. |
+| `text` | `ui.text` | Contenido de texto. |
+| `font_size` | `ui.font_size` | Tamaño de fuente en píxeles. |
+| `color` | `ui.color` | Color del texto RGBA. |
+| `alignment` | `ui.alignment` | Alineación de texto (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | Punto de anclaje (`"top_left"`, `"center"`, ...) o tabla `{ x, y }`. |
+| `dock` | `ui.dock` | Borde de acoplamiento (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Si el elemento puede recibir foco con Tab. |
+| `tab_index` | `ui.tab_index` | Orden de navegación con Tab. |
+| `presence` | `ui.presence` | Presencia del elemento UI (`"Incidental"` HUD o `"Diegetic"` mundo 3D). |
+| `text_key` | `ui.text_key` | Clave de texto localizable. |
+| `texture` | `ui.texture` | Ruta de textura. |
+| `tint_color` | `ui.tint_color` | Color de tinte (r, g, b, a). |
 
 ## Log (`log`)
 
@@ -722,25 +727,14 @@ end
 
 ## Variables declarativas reservadas de UI
 
-Estas variables se declaran como globales en la cabecera de un script UI y el motor las lee automáticamente para construir el elemento:
+> Estas variables se declaran como globales en la cabecera de un script UI (sin el prefijo `ui.`) y el motor las lee automáticamente para construir el elemento. Están listadas arriba en la sección `Variables declarativas de UI`; las entradas de abajo son las claves adicionales no cubiertas allí.
 
 | Variable | Descripción | Ejemplo |
 |---|---|---|
 | `presence` | Presencia del elemento UI. Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `presence = "Incidental"` |
-| `text` | Texto mostrado. | `text = "Hola"` |
 | `text_key` | Clave de texto localizable. | `text_key = "menu.start"` |
 | `texture` | Ruta de la textura. | `texture = "assets/ui/boton.png"` |
-| `alignment` | Alineación del texto. | `alignment = "center"` |
-| `layer` | Capa de renderizado. | `layer = 2` |
-| `visible` | Visibilidad. | `visible = true` |
-| `enabled` | Habilitado. | `enabled = false` |
-| `background_color` | Color de fondo (r, g, b, a). | `background_color = { r=1, g=0, b=0, a=1 }` |
-| `border_color` | Color del borde (r, g, b, a). | `border_color = { r=0, g=0, b=0, a=1 }` |
 | `tint_color` | Color de tinte (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
-| `color` | Color principal (r, g, b, a). | `color = { r=1, g=1, b=1, a=1 }` |
-| `border_width` | Ancho del borde. | `border_width = 2.0` |
-| `corner_radius` | Radio de las esquinas. | `corner_radius = 4.0` |
-| `font_size` | Tamaño de fuente. | `font_size = 16.0` |
 
 
 

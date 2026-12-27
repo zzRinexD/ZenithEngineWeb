@@ -482,6 +482,7 @@ end
 function on_click()
     log.info("Button pressed!")
 end
+```
 
 > Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
 
@@ -603,31 +604,35 @@ This chapter is the complete catalog of the functions and variables you can use 
 |---|---|---|
 | `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
 
-## UI (`ui`)
+## UI declarative variables (declared without `ui.` prefix in the script header)
 
-Reserved declarative variables of the UI component. They are read/write from Lua and synced with the Inspector.
+These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector. See also the `Reserved declarative UI variables` section below for additional keys.
 
-| Variable | Description | Example |
+| Variable (header) | Accessed in functions | Description |
 |---|---|---|
-| `ui.visible` | Show/hide the element. | `ui.visible = true` |
-| `ui.enabled` | Whether the element receives input. | `ui.enabled = true` |
-| `ui.position` | Position `{ x, y }` in pixels. | `ui.position = { x = 100, y = 100 }` |
-| `ui.size` | Size `{ width, height }` in pixels. | `ui.size = { width = 220, height = 60 }` |
-| `ui.rotation` | Rotation in degrees. | `ui.rotation = 0` |
-| `ui.layer` | Draw/interaction order (1..∞). | `ui.layer = 2` |
-| `ui.clip_children` | Clip overflow of child elements. | `ui.clip_children = true` |
-| `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. | `ui.background_color = { r = 0.14, g = 0.18, b = 0.28, a = 0.95 }` |
-| `ui.border_color` | Border RGBA. | `ui.border_color = { 0.35, 0.55, 0.95, 1.0 }` |
-| `ui.border_width` | Border thickness in pixels. | `ui.border_width = 2.0` |
-| `ui.corner_radius` | Corner rounding radius in pixels. | `ui.corner_radius = 12.0` |
-| `ui.text` | Text content. | `ui.text = "Play"` |
-| `ui.font_size` | Font size in pixels. | `ui.font_size = 20` |
-| `ui.color` | Text color RGBA. | `ui.color = { 1, 1, 1, 1 }` |
-| `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). | `ui.alignment = "center"` |
-| `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. | `ui.anchor = "bottom_right"` |
-| `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). | `ui.dock = "fill"` |
-| `ui.tab_stop` | Whether the element can receive Tab focus. | `ui.tab_stop = true` |
-| `ui.tab_index` | Tab navigation order. | `ui.tab_index = 3` |
+| `visible` | `ui.visible` | Show/hide the element. |
+| `enabled` | `ui.enabled` | Whether the element receives input. |
+| `position` | `ui.position` | Position `{ x, y }` in pixels. |
+| `size` | `ui.size` | Size `{ width, height }` in pixels. |
+| `rotation` | `ui.rotation` | Rotation in degrees. |
+| `layer` | `ui.layer` | Draw/interaction order (1..∞). |
+| `clip_children` | `ui.clip_children` | Clip overflow of child elements. |
+| `background_color` | `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | Border RGBA. |
+| `border_width` | `ui.border_width` | Border thickness in pixels. |
+| `corner_radius` | `ui.corner_radius` | Corner rounding radius in pixels. |
+| `text` | `ui.text` | Text content. |
+| `font_size` | `ui.font_size` | Font size in pixels. |
+| `color` | `ui.color` | Text color RGBA. |
+| `alignment` | `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. |
+| `dock` | `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Whether the element can receive Tab focus. |
+| `tab_index` | `ui.tab_index` | Tab navigation order. |
+| `presence` | `ui.presence` | Presence of the UI element (`"Incidental"` HUD or `"Diegetic"` 3D world). |
+| `text_key` | `ui.text_key` | Localizable text key. |
+| `texture` | `ui.texture` | Texture path. |
+| `tint_color` | `ui.tint_color` | Tint color (r, g, b, a). |
 
 ## Log (`log`)
 
@@ -722,25 +727,14 @@ end
 
 ## Reserved declarative UI variables
 
-These variables are declared as globals in the header of a UI script and the engine reads them automatically to build the element:
+> These variables are declared as globals in the header of a UI script (without the `ui.` prefix) and the engine reads them automatically to build the element. They are listed above in the `UI declarative variables` section; the entries below are the additional keys not covered there.
 
 | Variable | Description | Example |
 |---|---|---|
 | `presence` | Presence of the UI element. Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `presence = "Incidental"` |
-| `text` | Displayed text. | `text = "Hello"` |
 | `text_key` | Localizable text key. | `text_key = "menu.start"` |
 | `texture` | Texture path. | `texture = "assets/ui/button.png"` |
-| `alignment` | Text alignment. | `alignment = "center"` |
-| `layer` | Render layer. | `layer = 2` |
-| `visible` | Visibility. | `visible = true` |
-| `enabled` | Enabled. | `enabled = false` |
-| `background_color` | Background color (r, g, b, a). | `background_color = { r=1, g=0, b=0, a=1 }` |
-| `border_color` | Border color (r, g, b, a). | `border_color = { r=0, g=0, b=0, a=1 }` |
 | `tint_color` | Tint color (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
-| `color` | Main color (r, g, b, a). | `color = { r=1, g=1, b=1, a=1 }` |
-| `border_width` | Border width. | `border_width = 2.0` |
-| `corner_radius` | Corner radius. | `corner_radius = 4.0` |
-| `font_size` | Font size. | `font_size = 16.0` |
 
 
 
