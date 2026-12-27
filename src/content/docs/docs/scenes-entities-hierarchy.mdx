@@ -31,6 +31,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 - Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
 - Active cameras (`Camera`) define what the player sees when starting the game.
+- **Practical tip for first/third person cameras:** place the `Camera` (or an empty pivot entity) as a **direct child** of the player entity. It will automatically inherit the player's position and rotation, so you get a first- or third-person camera without writing any follow script. Adjust the child's local offset (for example `0, 1.6, 0` for eye height) to fine-tune the view.
 
 ## 5. Scene files (.zen)
 

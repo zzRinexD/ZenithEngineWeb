@@ -63,6 +63,7 @@ MyGameExported/
 ## 3. Distribution and Mod Support
 
 - **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
+- **Automatic texture compression:** textures are pre-compressed to BC1 (opaque, 8× VRAM savings) or BC3 (transparent, 4× VRAM savings) and packed as `.ztex` inside `game.zpak`, so the exported game starts instantly and uses far less video memory.
 - **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
 - **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
 - **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.

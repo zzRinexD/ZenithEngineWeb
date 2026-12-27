@@ -31,6 +31,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 - Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir (hasta 8) y sus contribuciones se suman; las sombras dinámicas funcionan simultáneamente, pero solo las **primeras 4 luces marcadas con `casts_shadow`** proyectan mapa de sombras (el resto iluminan sin sombra).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
+- **Consejo práctico para cámaras en primera o tercera persona:** coloca la `Camera` (o una entidad pivote vacía) como **hija directa** de la entidad del jugador. Heredará automáticamente su posición y rotación, así tendrás una cámara en primera o tercera persona sin escribir ningún script de seguimiento. Ajusta el desplazamiento local (por ejemplo `0, 1.6, 0` para la altura de los ojos) para afinar la vista.
 
 ## 5. Archivos de Escena (.zen)
 

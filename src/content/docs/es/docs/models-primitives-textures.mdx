@@ -27,6 +27,7 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
   - **Repetición (U/V):** número de repeticiones en cada eje.
   - **Desplazamiento (U/V):** desplazamiento de las coordenadas UV.
   - **Rotación UV:** rotación en grados.
+- **Compresión automática de GPU:** al exportar, el motor comprime las texturas a formatos de bloque nativos de GPU — **BC1 para texturas opacas (8× menos VRAM)** y **BC3 para texturas con transparencia (4× menos VRAM)**. Los mipmaps se pre-generan y el resultado se empaqueta como `.ztex` dentro de `game.zpak`, por lo que el runtime las carga directamente en VRAM sin descompresión y con arranque instantáneo.
 
 ## 4. Optimización visual
 

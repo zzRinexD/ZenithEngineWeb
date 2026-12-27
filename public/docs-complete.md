@@ -141,6 +141,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 - Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
 - Active cameras (`Camera`) define what the player sees when starting the game.
+- **Practical tip for first/third person cameras:** place the `Camera` (or an empty pivot entity) as a **direct child** of the player entity. It will automatically inherit the player's position and rotation, so you get a first- or third-person camera without writing any follow script. Adjust the child's local offset (for example `0, 1.6, 0` for eye height) to fine-tune the view.
 
 ## 5. Scene files (.zen)
 
@@ -179,6 +180,7 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
   - **Tiling (U/V):** repetition count on each axis.
   - **Offset (U/V):** displacement of the UV coordinates.
   - **UV rotation:** rotation in degrees.
+- **Automatic GPU compression:** on export the engine compresses textures to native GPU block formats — **BC1 for opaque textures (8× VRAM savings)** and **BC3 for textures with transparency (4× VRAM savings)**. Mipmaps are pre-generated and the result is packed as `.ztex` inside `game.zpak`, so the runtime loads them directly into VRAM with no decompression and instant startup.
 
 ## 4. Visual optimization
 
@@ -608,7 +610,7 @@ This chapter is the complete catalog of the functions and variables you can use 
 
 ## UI declarative variables (declared without `ui.` prefix in the script header)
 
-These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector. See also the `Reserved declarative UI variables` section below for additional keys.
+These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector.
 
 | Variable (header) | Accessed in functions | Description |
 |---|---|---|
@@ -742,9 +744,7 @@ end
 | `entity.transform2d.size` | 2D size (x, y). | `entity.transform2d.size.y = 40` |
 | `entity.transform2d.rotation` | Rotation in degrees (number). | `entity.transform2d.rotation = 45` |
 
-## Reserved declarative UI variables
-
-> These variables are declared as globals in the header of a UI script (without the `ui.` prefix) and the engine reads them automatically to build the element. They are fully documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`). |
+> The declarative UI variables (`visible`, `background_color`, `text`, etc.) are declared without the `entity.ui.` prefix in the header of a UI script and are documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`).
 
 
 
@@ -814,6 +814,7 @@ MyGameExported/
 ## 3. Distribution and Mod Support
 
 - **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
+- **Automatic texture compression:** textures are pre-compressed to BC1 (opaque, 8× VRAM savings) or BC3 (transparent, 4× VRAM savings) and packed as `.ztex` inside `game.zpak`, so the exported game starts instantly and uses far less video memory.
 - **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
 - **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
 - **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.

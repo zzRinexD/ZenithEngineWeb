@@ -141,6 +141,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 - Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir (hasta 8) y sus contribuciones se suman; las sombras dinámicas funcionan simultáneamente, pero solo las **primeras 4 luces marcadas con `casts_shadow`** proyectan mapa de sombras (el resto iluminan sin sombra).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
+- **Consejo práctico para cámaras en primera o tercera persona:** coloca la `Camera` (o una entidad pivote vacía) como **hija directa** de la entidad del jugador. Heredará automáticamente su posición y rotación, así tendrás una cámara en primera o tercera persona sin escribir ningún script de seguimiento. Ajusta el desplazamiento local (por ejemplo `0, 1.6, 0` para la altura de los ojos) para afinar la vista.
 
 ## 5. Archivos de Escena (.zen)
 
@@ -160,12 +161,12 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 ## 1. Primitivas integradas
 
 - **Cubo, Esfera, Cápsula y Plano:** formas geométricas generadas por el motor a partir del código; ideales para prototipar niveles en segundos.
-- Se crean desde la Jerarquía y se asignan al componente `Mesh` (su `MeshRenderer`).
+- Se crean desde la Jerarquía y se asignan al componente `MeshRenderer`.
 
 ## 2. Importación de modelos 3D (glTF / GLB)
 
 - Coloca archivos `.glb` o `.gltf` en `assets/models/`.
-- Asigna el modelo al componente `Mesh` de una entidad.
+- Asigna el modelo al componente `MeshRenderer` de una entidad.
 - Un modelo puede contener varias primitivas (mallas); todas se instancian en la entidad.
 - Convenciones glTF: mano derecha, `Y` arriba, origen de UV arriba a la izquierda.
 
@@ -179,6 +180,7 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
   - **Repetición (U/V):** número de repeticiones en cada eje.
   - **Desplazamiento (U/V):** desplazamiento de las coordenadas UV.
   - **Rotación UV:** rotación en grados.
+- **Compresión automática de GPU:** al exportar, el motor comprime las texturas a formatos de bloque nativos de GPU — **BC1 para texturas opacas (8× menos VRAM)** y **BC3 para texturas con transparencia (4× menos VRAM)**. Los mipmaps se pre-generan y el resultado se empaqueta como `.ztex` dentro de `game.zpak`, por lo que el runtime las carga directamente en VRAM sin descompresión y con arranque instantáneo.
 
 ## 4. Optimización visual
 
@@ -539,11 +541,11 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 | `on_blur()` | Se llama cuando la entidad pierde el foco (UI). | `function on_blur() log.info("blur") end` |
 | `update(dt)` | Se llama una vez por frame. Usar para movimiento, input y lógica de juego. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
 | `fixed_update(dt)` | Se llama por paso fijo de física (1/60 s). Usar para física y movimiento estable. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
-| `on_collision(otra)` | Se llama al empezar un contacto sólido. | `function on_collision(otra) log.info("chocó") end` |
-| `on_collision_exit(otra)` | Se llama al terminar un contacto sólido. | `function on_collision_exit(otra) log.info("salió") end` |
-| `on_trigger(otra)` | Se llama al entrar en un disparador. | `function on_trigger(otra) log.info("trigger") end` |
-| `on_trigger_exit(otra)` | Se llama al salir de un disparador. | `function on_trigger_exit(otra) log.info("salió trigger") end` |
-| `on_message(mensaje, dato)` | Se llama al recibir `entidad:send(mensaje, dato)`. | `function on_message(m, d) if m == "abrir" then ... end end` |
+| `on_collision(other)` | Se llama al empezar un contacto sólido. | `function on_collision(other) log.info("golpe") end` |
+| `on_collision_exit(other)` | Se llama al terminar un contacto sólido. | `function on_collision_exit(other) log.info("salió") end` |
+| `on_trigger(other)` | Se llama al entrar en un disparador. | `function on_trigger(other) log.info("disparador") end` |
+| `on_trigger_exit(other)` | Se llama al salir de un disparador. | `function on_trigger_exit(other) log.info("salió del disparador") end` |
+| `on_message(message, data)` | Se llama al recibir `entity:send(message, data)`. | `function on_message(message, data) if message == "abrir" then ... end end` |
 
 ## Seguridad
 
@@ -559,8 +561,8 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 | `entity.position` | Posición de la entidad (tabla `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
 | `entity.rotation` | Rotación de la entidad (tabla `{x, y, z}` en grados). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
 | `entity.scale` | Escala de la entidad (tabla `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
-| `entity:get_script(ruta)` | Obtiene la referencia al script de otra entidad (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
-| `entidad:send(mensaje, dato)` | Envía un mensaje desacoplado a otra entidad. | `entidad:send("abrir", "Palanca")` |
+| `entity:get_script(path)` | Obtiene la referencia al script de otra entidad (según isolation/reach). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | Envía un mensaje desacoplado a otra entidad. | `entity:send("abrir", "Palanca")` |
 
 ## Física (`physics`)
 
@@ -576,7 +578,7 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 | Función | Descripción | Ejemplo |
 |---|---|---|
 | `audio.play(ruta[, volumen])` | Reproduce una vez (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
-| `audio.play_loop(ruta[, volumen])` | Reproduce en bucle (2D). | `audio.play_loop("assets/audio/tema.ogg", 0.8)` |
+| `audio.play_loop(ruta[, volumen])` | Reproduce en bucle (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
 | `audio.play_at(ruta, posición[, opciones])` | Reproduce en una posición fija del mundo (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
 | `audio.play_on(ruta, entidad[, opciones])` | Reproduce una vez ligado a una entidad (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
 | `audio.loop_on(ruta, entidad[, opciones])` | Reproduce en bucle ligado a una entidad (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
@@ -608,7 +610,7 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 
 ## Variables declarativas de UI (se declaran sin prefijo `ui.` en la cabecera del script)
 
-Estas variables se declaran en el nivel superior del archivo `.lua` (fuera de funciones) **sin** el prefijo `ui.`, por ejemplo `background_color = { r = 0.14, ... }`. Dentro de funciones se leen y escriben con el prefijo `ui.`, por ejemplo `ui.background_color`. Se sincronizan con el Inspector. Ver también la sección `Variables declarativas reservadas de UI` más abajo para claves adicionales.
+Estas variables se declaran en el nivel superior del archivo `.lua` (fuera de funciones) **sin** el prefijo `ui.`, por ejemplo `background_color = { r = 0.14, ... }`. Dentro de funciones se leen y escriben con el prefijo `ui.`, por ejemplo `ui.background_color`. Se sincronizan con el Inspector.
 
 | Variable (cabecera) | Acceso en funciones | Descripción |
 |---|---|---|
@@ -631,7 +633,7 @@ Estas variables se declaran en el nivel superior del archivo `.lua` (fuera de fu
 | `dock` | `ui.dock` | Borde de acoplamiento (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
 | `tab_stop` | `ui.tab_stop` | Si el elemento puede recibir foco con Tab. |
 | `tab_index` | `ui.tab_index` | Orden de navegación con Tab. |
-| `presence` | `ui.presence` | Presencia del elemento UI (`"Incidental"` HUD o `"Diegetic"` mundo 3D). |
+| `presence` | `ui.presence` | Presencia del elemento (`"Incidental"` HUD o `"Diegetic"` mundo 3D). |
 | `text_key` | `ui.text_key` | Clave de texto localizable. |
 | `texture` | `ui.texture` | Ruta de textura. |
 | `tint_color` | `ui.tint_color` | Color de tinte (r, g, b, a). |
@@ -742,9 +744,7 @@ end
 | `entity.transform2d.size` | Tamaño 2D (x, y). | `entity.transform2d.size.y = 40` |
 | `entity.transform2d.rotation` | Rotación en grados (número). | `entity.transform2d.rotation = 45` |
 
-## Variables declarativas reservadas de UI
-
-> Estas variables se declaran como globales en la cabecera de un script UI (sin el prefijo `ui.`) y el motor las lee automáticamente para construir el elemento. Están documentadas completamente en el capítulo **Referencia de Funciones Lua** (`## Variables declarativas de UI`). |
+> Las variables declarativas de UI (`visible`, `background_color`, `text`, etc.) se declaran sin el prefijo `entity.ui.` en la cabecera de un script UI y están documentadas en el capítulo **Referencia de Funciones Lua** (`## Variables declarativas de UI`).
 
 
 
@@ -814,6 +814,7 @@ MiJuegoExportado/
 ## 3. Distribución y Soporte para Mods
 
 - **Sin dependencias externas:** el jugador final solo necesita hacer doble clic sobre `MiJuego.exe` en cualquier PC compatible con Vulkan 1.3 (sin instaladores adicionales).
+- **Compresión automática de texturas:** las texturas se pre-comprimen a BC1 (opacas, 8× menos VRAM) o BC3 (con transparencia, 4× menos VRAM) y se empaquetan como `.ztex` dentro de `game.zpak`, por lo que el juego exportado arranca al instante y usa mucha menos memoria de vídeo.
 - **Amigable con los mods:** al mantener `scenes/` y `assets/` en carpetas estándar junto al ejecutable, la comunidad puede modificar niveles, texturas o scripts Lua fácilmente si decides permitirlo.
 - **Título de ventana:** al exportar, el título de la ventana del ejecutable independiente toma automáticamente el nombre de la escena inicial (en lugar del nombre interno del proyecto de desarrollo).
 - **Interacciones nativas en `gn-runtime`:** todas las interacciones de ratón, la UI 2D/3D y la captura de cursor funcionan de forma nativa en el runtime exportado.

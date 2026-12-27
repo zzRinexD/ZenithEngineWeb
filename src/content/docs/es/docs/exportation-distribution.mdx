@@ -63,6 +63,7 @@ MiJuegoExportado/
 ## 3. Distribución y Soporte para Mods
 
 - **Sin dependencias externas:** el jugador final solo necesita hacer doble clic sobre `MiJuego.exe` en cualquier PC compatible con Vulkan 1.3 (sin instaladores adicionales).
+- **Compresión automática de texturas:** las texturas se pre-comprimen a BC1 (opacas, 8× menos VRAM) o BC3 (con transparencia, 4× menos VRAM) y se empaquetan como `.ztex` dentro de `game.zpak`, por lo que el juego exportado arranca al instante y usa mucha menos memoria de vídeo.
 - **Amigable con los mods:** al mantener `scenes/` y `assets/` en carpetas estándar junto al ejecutable, la comunidad puede modificar niveles, texturas o scripts Lua fácilmente si decides permitirlo.
 - **Título de ventana:** al exportar, el título de la ventana del ejecutable independiente toma automáticamente el nombre de la escena inicial (en lugar del nombre interno del proyecto de desarrollo).
 - **Interacciones nativas en `gn-runtime`:** todas las interacciones de ratón, la UI 2D/3D y la captura de cursor funcionan de forma nativa en el runtime exportado.

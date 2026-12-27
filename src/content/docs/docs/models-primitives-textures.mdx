@@ -27,6 +27,7 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
   - **Tiling (U/V):** repetition count on each axis.
   - **Offset (U/V):** displacement of the UV coordinates.
   - **UV rotation:** rotation in degrees.
+- **Automatic GPU compression:** on export the engine compresses textures to native GPU block formats — **BC1 for opaque textures (8× VRAM savings)** and **BC3 for textures with transparency (4× VRAM savings)**. Mipmaps are pre-generated and the result is packed as `.ztex` inside `game.zpak`, so the runtime loads them directly into VRAM with no decompression and instant startup.
 
 ## 4. Visual optimization
 
