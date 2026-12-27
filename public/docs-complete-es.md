@@ -86,6 +86,7 @@ El panel inferior alterna entre **Explorador** y **Consola**; cambia automática
   - Mientras el botón derecho está pulsado, arrastra con el ratón para rotar la cámara.
 
 - **Gizmos interactivos:** en los objetos 3D del mundo y en las entidades UI 2D de la pantalla, los gizmos permiten mover, rotar y escalar. Haz clic sobre un gizmo para actuar sobre el objeto correspondiente.
+- **Espacio Local / Global:** el Inspector expone un conmutador Local/Global para editar entidades hijas en espacio local o mundial; los gizmos 3D operan en el mismo espacio.
 
 ## Modo Play y prueba instantánea
 
@@ -675,6 +676,12 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `entity.position` | Posición (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.position = { x = 0, y = 5, z = 0 }` o `entity.position.y = 5` |
 | `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
 | `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
+| `entity.world_position` | Posición en espacio mundial (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.world_position = { x = 0, y = 5, z = 0 }` o `entity.world_position.y = 5` |
+| `entity.world_rotation` | Rotación en espacio mundial en grados (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` o `entity.world_rotation.y = 90` |
+| `entity.world_scale` | Escala en espacio mundial (solo lectura). | `local s = entity.world_scale` |
+| `entity.forward` | Vector director frontal normalizado (solo lectura). | `local f = entity.forward` |
+| `entity.right` | Vector director derecho normalizado (solo lectura). | `local r = entity.right` |
+| `entity.up` | Vector director arriba normalizado (solo lectura). | `local u = entity.up` |
 | `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
 | `entity.collider.shape` | Forma de colisión (string). Valores válidos: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
 | `entity.collider.friction` | Coeficiente de fricción (número). | `entity.collider.friction = 0.5` |
