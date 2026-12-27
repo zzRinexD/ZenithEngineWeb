@@ -4,10 +4,10 @@ En lugar de arrastrar décadas de herramientas heredadas, menús interminables o
 
 ## Pilares principales
 
-- **Arquitectura de Entidad Única (ECS):** Todo nace vacío en el mundo y adquiere identidad mediante componentes explícitos (Transform, Mesh, Physics, UI, Script), sin jerarquías rígidas ni sistemas paralelos.
+- **Escena y componentes (ECS encapsulado):** Todo nace vacío como entidad y adquiere identidad mediante componentes explícitos (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Las entidades pueden tener jerarquía padre-hijo (`Parent`/`Children`) y los nombres son únicos por escena. El motor envuelve `hecs` internamente sin exponer sus tipos en la API pública.
 - **Scripting en Lua 5.4:** Los scripts también son componentes. Para darle comportamiento a una entidad, agregas un componente Script y referencias el archivo `.lua` correspondiente. Desde ahí puedes escribir la lógica de tus escenas e interfaces de forma rápida y segura, con aislamiento bidireccional entre scripts (`isolation` y `reach`).
-- **Renderizado puro en Vulkan:** Gráficos 3D rápidos con sombras dinámicas multi-luz, modelos glTF/GLB y una tubería 2D SDF integrada, optimizado para funcionar fluido incluso en equipos modestos.
-- **Multiplataforma:** Pensado para ejecutarse en Windows y Linux, con exportación directa de juegos independientes para PC y soporte planificado para Android en futuras versiones.
+- **Renderizado puro en Vulkan 1.3:** Gráficos 3D con sombras dinámicas (hasta 8 luces, 4 proyectando sombra a la vez: direccional, punto, focal y área), modelos glTF/GLB y tubería 2D SDF integrada, optimizado para equipos modestos.
+- **Plataformas:** Windows x64 (versión 0.9-beta). Linux y Android están planificados para futuras versiones.
 
 
 
@@ -118,7 +118,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 ## 1. El principio de Entidad Única (ECS)
 
 - Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
-- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua). Se puede añadir un `Collider` a cualquier entidad para darle una forma de colisión: tiene forma, fricción, restitución, un indicador `is_trigger`, desplazamiento/rotación/escala locales y un margen `contact_offset` que deja espacio vacío alrededor del collider para evitar atascos y jitter en los contactos collider-collider.
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `MeshRenderer` (renderizado de malla + material), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua). Se puede añadir un `Collider` (forma de colisión) y un `Physics` (dinámica de cuerpo rígido) a cualquier entidad.
 - Sin componentes, la entidad existe pero no hace nada visible.
 
 ## 2. Jerarquía Padre-Hijo y Herencia
@@ -139,7 +139,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman, y las sombras funcionan simultáneamente en múltiples luces y en los 4 tipos activando `casts_shadow` en cada una.
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir (hasta 8) y sus contribuciones se suman; las sombras dinámicas funcionan simultáneamente, pero solo las **primeras 4 luces marcadas con `casts_shadow`** proyectan mapa de sombras (el resto iluminan sin sombra).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)
@@ -184,7 +184,7 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 
 - Usa tamaños de textura razonables: los mipmaps se generan automáticamente según el tamaño (niveles de mipmaps según dimensiones), lo que mantiene los FPS altos.
 - Reutiliza meshes y modelos idénticos (la carga por contenido deduplica).
-- Luces direccionales con sombras dinámicas para dar profundidad sin coste excesivo.
+- Luces dinámicas con sombras (hasta 8 luces, 4 proyectando sombra a la vez) para dar profundidad sin coste excesivo.
 
 
 
@@ -548,12 +548,13 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 
 ## Entidad (`entity`)
 
-| Función | Descripción | Ejemplo |
+| Función / propiedad | Descripción | Ejemplo |
 |---|---|---|
-| `entity.translate(dx, dy, dz)` | Traslada la entidad. | `entity.translate(0, 1, 0)` |
-| `entity.rotate(...)` | Rota la entidad. | `entity.rotate(0, 90, 0)` |
-| `entity.get_script(ruta)` | Obtiene la referencia a otro script (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
-| `entity.send(mensaje, dato)` | Envía un mensaje desacoplado. | `entidad:send("abrir", "Palanca")` |
+| `entity.position` | Posición de la entidad (tabla `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Rotación de la entidad (tabla `{x, y, z}` en grados). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Escala de la entidad (tabla `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(ruta)` | Obtiene la referencia al script de otra entidad (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
+| `entidad:send(mensaje, dato)` | Envía un mensaje desacoplado a otra entidad. | `entidad:send("abrir", "Palanca")` |
 
 ## Física (`physics`)
 
