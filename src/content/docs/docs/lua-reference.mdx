@@ -70,11 +70,11 @@ This chapter is the complete catalog of the functions and variables you can use 
 
 | Function | Description | Example |
 |---|---|---|
-| `input.is_key_down(key)` | Is the key held now? | `if input.is_key_down("space") then ... end` |
-| `input.is_key_just_pressed(key)` | Was the key pressed this frame? | `if input.is_key_just_pressed("e") then ... end` |
+| `input.is_key_down(key)` | Is the key held now? Valid keys: single letters/digits (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | Was the key pressed this frame? Same valid keys as `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
 | `input.get_axis("horizontal" \| "vertical")` | Movement axis (-1..1). | `local h = input.get_axis("horizontal")` |
 | `input.mouse_delta()` | Mouse displacement since last frame. | `local d = input.mouse_delta()` |
-| `input.is_mouse_button_down(button)` | Is the mouse button held? | `if input.is_mouse_button_down("left") then ... end` |
+| `input.is_mouse_button_down(button)` | Is the mouse button held? Valid buttons: `"left"` (default), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
 | `input.set_cursor_locked(locked)` | Locks the cursor to the center of the window (`true`, hidden by default) or releases it (`false`). Ideal for orbital or FPS cameras. In the editor, pausing with F6 or stopping with Esc releases the cursor automatically. | `input.set_cursor_locked(true)` |
 | `input.is_cursor_locked()` | Returns `true` if the cursor is currently captured. | `if input.is_cursor_locked() then ... end` |
 | `input.set_cursor_visible(visible)` | Shows (`true`) or hides (`false`) the system pointer explicitly. | `input.set_cursor_visible(false)` |
@@ -115,6 +115,8 @@ These variables are declared at the top level of the `.lua` file (outside functi
 | `text_key` | `ui.text_key` | Localizable text key. |
 | `texture` | `ui.texture` | Texture path. |
 | `tint_color` | `ui.tint_color` | Tint color (r, g, b, a). |
+
+> In the script header (outside functions) declare them without the `ui.` prefix: `background_color = { r = 0.14, ... }`. Inside event handlers (`on_hover_enter`, `on_click`, etc.) read/write them with the `ui.` prefix: `ui.background_color = { ... }`. From another entity use `entity.ui.background_color`.
 
 ## Log (`log`)
 

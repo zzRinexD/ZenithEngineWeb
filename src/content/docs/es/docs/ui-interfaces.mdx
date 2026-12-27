@@ -42,17 +42,19 @@ alignment        = "center"
 
 -- 3. Eventos de interacción
 function on_hover_enter()
-    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
-    background_color = { 0.14, 0.18, 0.28, 0.95 }
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
 end
 
 function on_click()
     log.info("¡Botón pulsado!")
 end
 ```
+
+> Dentro de los manejadores de eventos (`on_hover_enter`, `on_click`, etc.) usa el prefijo `ui.` (`ui.background_color = ...`). En la cabecera del script (fuera de funciones) se declaran sin prefijo (`background_color = { ... }`).
 
 > Ambos formatos son válidos: tablas indexadas `{ r, g, b, a }` y tablas nombradas `{ r = ..., g = ..., b = ..., a = ... }`; los canales omitidos toman su valor por defecto (`0`, o `1` para `a`).
 

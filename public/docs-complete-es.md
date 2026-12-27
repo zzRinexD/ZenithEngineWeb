@@ -472,17 +472,19 @@ alignment        = "center"
 
 -- 3. Eventos de interacción
 function on_hover_enter()
-    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
-    background_color = { 0.14, 0.18, 0.28, 0.95 }
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
 end
 
 function on_click()
     log.info("¡Botón pulsado!")
 end
 ```
+
+> Dentro de los manejadores de eventos (`on_hover_enter`, `on_click`, etc.) usa el prefijo `ui.` (`ui.background_color = ...`). En la cabecera del script (fuera de funciones) se declaran sin prefijo (`background_color = { ... }`).
 
 > Ambos formatos son válidos: tablas indexadas `{ r, g, b, a }` y tablas nombradas `{ r = ..., g = ..., b = ..., a = ... }`; los canales omitidos toman su valor por defecto (`0`, o `1` para `a`).
 
@@ -588,11 +590,11 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 
 | Función | Descripción | Ejemplo |
 |---|---|---|
-| `input.is_key_down(tecla)` | ¿Está la tecla pulsada ahora? | `if input.is_key_down("space") then ... end` |
-| `input.is_key_just_pressed(tecla)` | ¿Se pulsó la tecla este frame? | `if input.is_key_just_pressed("e") then ... end` |
+| `input.is_key_down(tecla)` | ¿Está la tecla pulsada ahora? Teclas válidas: letras/dígitos sueltos (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(tecla)` | ¿Se pulsó la tecla este frame? Mismas teclas válidas que `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
 | `input.get_axis("horizontal" \| "vertical")` | Eje de movimiento (-1..1). | `local h = input.get_axis("horizontal")` |
 | `input.mouse_delta()` | Desplazamiento del ratón desde el frame anterior. | `local d = input.mouse_delta()` |
-| `input.is_mouse_button_down(boton)` | ¿Está el botón del ratón pulsado? | `if input.is_mouse_button_down("left") then ... end` |
+| `input.is_mouse_button_down(boton)` | ¿Está el botón del ratón pulsado? Botones válidos: `"left"` (por defecto), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
 | `input.set_cursor_locked(locked)` | Captura y bloquea el cursor en el centro de la ventana (`true`, ocultándolo por defecto) o lo libera (`false`). Ideal para cámaras orbitales o FPS. En el editor, pausar con F6 o detener con Esc libera el cursor automáticamente. | `input.set_cursor_locked(true)` |
 | `input.is_cursor_locked()` | Devuelve `true` si el cursor está actualmente capturado. | `if input.is_cursor_locked() then ... end` |
 | `input.set_cursor_visible(visible)` | Muestra (`true`) u oculta (`false`) el puntero del sistema de forma explícita. | `input.set_cursor_visible(false)` |
@@ -634,6 +636,8 @@ Estas variables se declaran en el nivel superior del archivo `.lua` (fuera de fu
 | `texture` | `ui.texture` | Ruta de textura. |
 | `tint_color` | `ui.tint_color` | Color de tinte (r, g, b, a). |
 
+> En la cabecera del script (fuera de funciones) se declaran sin el prefijo `ui.`: `background_color = { r = 0.14, ... }`. Dentro de los manejadores de eventos (`on_hover_enter`, `on_click`, etc.) se leen y escriben con el prefijo `ui.`: `ui.background_color = { ... }`. Desde otra entidad se usa `entity.ui.background_color`.
+
 ## Log (`log`)
 
 | Función | Descripción | Ejemplo |
@@ -670,8 +674,21 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
 | `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
 | `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | Forma de colisión (string). Valores válidos: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | Coeficiente de fricción (número). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | Rebote (0 = no rebota, 1 = rebote perfecto). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | Si el collider es un disparador (detecta solapamiento sin bloquear). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | Desplazamiento local `{ x, y, z }` respecto al Transform de la entidad. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | Rotación local `[x, y, z]` en grados (Euler, orden YXZ). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | Multiplicador de escala local `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | Margen vacío alrededor del collider (metros). Por defecto 0.01. | `entity.collider.contact_offset = 0.1` |
 | `entity.light` | Sub-tabla del componente Light. Expone `color`, `intensity` y `range` (el alcance se aplica a luces de punto, focales y de área). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-tabla del componente Physics. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | Tipo de cuerpo (string). Valores válidos: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | Masa en kg (mínimo 0.01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | Si se aplica gravedad (booleano). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | Si otros cuerpos pueden empujarlo (booleano). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | Bloqueo de rotación por eje `[x, y, z]` (array de booleanos). | `entity.physics.freeze_rotation = { false, true, false }` |
 
 ## Tiempo (`time`)
 

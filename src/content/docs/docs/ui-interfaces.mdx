@@ -42,17 +42,19 @@ alignment        = "center"
 
 -- 3. Interaction events
 function on_hover_enter()
-    background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
 end
 
 function on_hover_exit()
-    background_color = { 0.14, 0.18, 0.28, 0.95 }
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
 end
 
 function on_click()
     log.info("Button pressed!")
 end
 ```
+
+> Inside event handlers (`on_hover_enter`, `on_click`, etc.) use the `ui.` prefix (`ui.background_color = ...`). In the script header (outside functions) declare them without prefix (`background_color = { ... }`).
 
 > Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
 

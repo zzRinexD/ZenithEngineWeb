@@ -17,8 +17,21 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `entity.rotation` | Rotación (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.rotation = { x = 0, y = 90, z = 0 }` o `entity.rotation.y = 90` |
 | `entity.scale` | Escala (lectura/escritura). Soporta tabla completa `{x, y, z}` y modificación por eje individual. | `entity.scale = { x = 2, y = 2, z = 2 }` o `entity.scale.x = 2` |
 | `entity.collider` | Sub-tabla del componente Collider (lectura/escritura). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | Forma de colisión (string). Valores válidos: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | Coeficiente de fricción (número). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | Rebote (0 = no rebota, 1 = rebote perfecto). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | Si el collider es un disparador (detecta solapamiento sin bloquear). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | Desplazamiento local `{ x, y, z }` respecto al Transform de la entidad. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | Rotación local `[x, y, z]` en grados (Euler, orden YXZ). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | Multiplicador de escala local `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | Margen vacío alrededor del collider (metros). Por defecto 0.01. | `entity.collider.contact_offset = 0.1` |
 | `entity.light` | Sub-tabla del componente Light. Expone `color`, `intensity` y `range` (el alcance se aplica a luces de punto, focales y de área). | `entity.light.intensity = 2.0` |
 | `entity.physics` | Sub-tabla del componente Physics. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | Tipo de cuerpo (string). Valores válidos: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | Masa en kg (mínimo 0.01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | Si se aplica gravedad (booleano). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | Si otros cuerpos pueden empujarlo (booleano). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | Bloqueo de rotación por eje `[x, y, z]` (array de booleanos). | `entity.physics.freeze_rotation = { false, true, false }` |
 
 ## Tiempo (`time`)
 
