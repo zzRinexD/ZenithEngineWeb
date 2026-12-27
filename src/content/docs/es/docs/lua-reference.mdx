@@ -34,12 +34,13 @@ Este capítulo es el catálogo completo de las funciones y variables que puedes 
 
 ## Entidad (`entity`)
 
-| Función | Descripción | Ejemplo |
+| Función / propiedad | Descripción | Ejemplo |
 |---|---|---|
-| `entity.translate(dx, dy, dz)` | Traslada la entidad. | `entity.translate(0, 1, 0)` |
-| `entity.rotate(...)` | Rota la entidad. | `entity.rotate(0, 90, 0)` |
-| `entity.get_script(ruta)` | Obtiene la referencia a otro script (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
-| `entity.send(mensaje, dato)` | Envía un mensaje desacoplado. | `entidad:send("abrir", "Palanca")` |
+| `entity.position` | Posición de la entidad (tabla `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Rotación de la entidad (tabla `{x, y, z}` en grados). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Escala de la entidad (tabla `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(ruta)` | Obtiene la referencia al script de otra entidad (según isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
+| `entidad:send(mensaje, dato)` | Envía un mensaje desacoplado a otra entidad. | `entidad:send("abrir", "Palanca")` |
 
 ## Física (`physics`)
 

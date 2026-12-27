@@ -8,7 +8,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 ## 1. The principle of Single-Entity (ECS)
 
 - Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `Mesh` (rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` can be added to any entity to give it a collision shape: it has shape, friction, restitution, an `is_trigger` flag, local offset/rotation/scale and a `contact_offset` margin that leaves empty space around the collider to avoid collider-collider sticking and contact jitter.
+- The identity components are: `Transform` (local position, rotation and scale), `MeshRenderer` (mesh + material rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` (collision shape) and `Physics` (rigid body dynamics) can be added to any entity.
 - Without components, the entity exists but does nothing visible.
 
 ## 2. Parent-Child Hierarchy and Inheritance
@@ -29,7 +29,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 ## 4. Lighting and scene cameras
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up, and shadows work simultaneously on multiple lights across all four kinds by enabling `casts_shadow` on each.
+- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
 - Active cameras (`Camera`) define what the player sees when starting the game.
 
 ## 5. Scene files (.zen)

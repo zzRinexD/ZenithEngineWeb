@@ -9,7 +9,7 @@ Instead of dragging along decades of inherited tooling, endless menus, or gigaby
 
 ## Core pillars
 
-- **Single-Entity Architecture (ECS):** Everything starts empty in the world and gains identity through explicit components (Transform, Mesh, Physics, UI, Script), with no rigid hierarchies or parallel systems.
+- **Scene and components (ECS encapsulated):** Everything starts empty as an entity and gains identity through explicit components (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entities can have parent-child hierarchy (`Parent`/`Children`) and names are unique per scene. The engine wraps `hecs` internally without exposing its types in the public API.
 - **Lua 5.4 scripting:** Scripts are components too. To give an entity behavior, you add a Script component and point it to the corresponding `.lua` file. From there you can write the logic for your scenes and interfaces quickly and safely, with bidirectional script isolation (`isolation` and `reach`).
-- **Pure Vulkan rendering:** Fast 3D graphics with dynamic multi-light shadows, glTF/GLB models, and an integrated 2D SDF pipeline, optimized to run smoothly even on modest hardware.
-- **Cross-platform:** Designed to run on Windows and Linux, with direct export of standalone PC games and planned Android support in future versions.
+- **Pure Vulkan 1.3 rendering:** Fast 3D graphics with dynamic shadows (up to 8 lights, 4 casting shadows at once: directional, point, spot and area), glTF/GLB models, and an integrated 2D SDF pipeline, optimized to run smoothly even on modest hardware.
+- **Platforms:** Windows x64 (version 0.9-beta). Linux and Android are planned for future versions.

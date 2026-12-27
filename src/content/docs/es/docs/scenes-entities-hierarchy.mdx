@@ -8,7 +8,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 ## 1. El principio de Entidad Única (ECS)
 
 - Toda entidad nace vacía en la escena: no existe una clase distinta de "enemigo", "luz" o "elemento de UI". La diferencia está en los componentes que tiene.
-- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `Mesh` (renderizado), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua). Se puede añadir un `Collider` a cualquier entidad para darle una forma de colisión: tiene forma, fricción, restitución, un indicador `is_trigger`, desplazamiento/rotación/escala locales y un margen `contact_offset` que deja espacio vacío alrededor del collider para evitar atascos y jitter en los contactos collider-collider.
+- Los componentes de identidad son: `Transform` (posición, rotación y escala locales), `MeshRenderer` (renderizado de malla + material), `Light` (luz direccional, de punto, focal o de área), `Camera` (cámara de la escena), `UI` (entidad 2D) y `Script` (lógica en Lua). Se puede añadir un `Collider` (forma de colisión) y un `Physics` (dinámica de cuerpo rígido) a cualquier entidad.
 - Sin componentes, la entidad existe pero no hace nada visible.
 
 ## 2. Jerarquía Padre-Hijo y Herencia
@@ -29,7 +29,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman, y las sombras funcionan simultáneamente en múltiples luces y en los 4 tipos activando `casts_shadow` en cada una.
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir (hasta 8) y sus contribuciones se suman; las sombras dinámicas funcionan simultáneamente, pero solo las **primeras 4 luces marcadas con `casts_shadow`** proyectan mapa de sombras (el resto iluminan sin sombra).
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)

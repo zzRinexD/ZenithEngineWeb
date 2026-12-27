@@ -19,11 +19,11 @@ This chapter is the complete catalog of the functions and variables you can use 
 | `on_blur()` | Called when the entity loses focus (UI). | `function on_blur() log.info("blur") end` |
 | `update(dt)` | Called once per frame. Use for movement, input and game logic. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
 | `fixed_update(dt)` | Called per fixed physics step (1/60 s). Use for physics and stable movement. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
-| `on_collision(otra)` | Called when a solid contact begins. | `function on_collision(otra) log.info("hit") end` |
-| `on_collision_exit(otra)` | Called when a solid contact ends. | `function on_collision_exit(otra) log.info("left") end` |
-| `on_trigger(otra)` | Called when entering a trigger. | `function on_trigger(otra) log.info("trigger") end` |
-| `on_trigger_exit(otra)` | Called when leaving a trigger. | `function on_trigger_exit(otra) log.info("left trigger") end` |
-| `on_message(mensaje, dato)` | Called when receiving `entidad:send(mensaje, dato)`. | `function on_message(m, d) if m == "abrir" then ... end end` |
+| `on_collision(other)` | Called when a solid contact begins. | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | Called when a solid contact ends. | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | Called when entering a trigger. | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | Called when leaving a trigger. | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | Called when receiving `entity:send(message, data)`. | `function on_message(message, data) if message == "open" then ... end end` |
 
 ## Security
 
@@ -34,12 +34,13 @@ This chapter is the complete catalog of the functions and variables you can use 
 
 ## Entity (`entity`)
 
-| Function | Description | Example |
+| Function / property | Description | Example |
 |---|---|---|
-| `entity.translate(dx, dy, dz)` | Translates the entity. | `entity.translate(0, 1, 0)` |
-| `entity.rotate(...)` | Rotates the entity. | `entity.rotate(0, 90, 0)` |
-| `entity.get_script(ruta)` | Gets a reference to another script (subject to isolation/reach). | `local s = entidad:get_script("jugador.lua")` |
-| `entity.send(mensaje, dato)` | Sends a decoupled message. | `entidad:send("abrir", "Palanca")` |
+| `entity.position` | Position of the entity (table `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Rotation of the entity (table `{x, y, z}` in degrees). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Scale of the entity (table `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | Gets a reference to another script (subject to isolation/reach). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | Sends a decoupled message to another entity. | `entity:send("open", "Lever")` |
 
 ## Physics (`physics`)
 
@@ -55,14 +56,14 @@ This chapter is the complete catalog of the functions and variables you can use 
 | Function | Description | Example |
 |---|---|---|
 | `audio.play(path[, volume])` | Plays once (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
-| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/tema.ogg", 0.8)` |
+| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
 | `audio.play_at(path, position[, options])` | Plays at a fixed world position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
 | `audio.play_on(path, entity[, options])` | Plays once tied to an entity (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
 | `audio.loop_on(path, entity[, options])` | Loops tied to an entity (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
-| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(canal_id)` |
-| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(canal_id)` |
-| `audio.stop(id)` | Stops a channel. | `audio.stop(canal_id)` |
-| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(canal_id, 0.3)` |
+| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(channel_id)` |
+| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(channel_id)` |
+| `audio.stop(id)` | Stops a channel. | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
 | `audio.stop_all()` | Stops all channels. | `audio.stop_all()` |
 
 ## Input (`input`)
@@ -83,15 +84,15 @@ This chapter is the complete catalog of the functions and variables you can use 
 
 | Function | Description | Example |
 |---|---|---|
-| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local puerta = world.find("PuertaPrincipal")` |
+| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
 
 ## Log (`log`)
 
 | Function | Description | Example |
 |---|---|---|
-| `log.info(text)` | Informational message. | `log.info("Hola")` |
-| `log.warn(text)` | Warning. | `log.warn("Cuidado")` |
-| `log.error(text)` | Error. | `log.error("Fallo")` |
+| `log.info(text)` | Informational message. | `log.info("Hello")` |
+| `log.warn(text)` | Warning. | `log.warn("Caution")` |
+| `log.error(text)` | Error. | `log.error("Failure")` |
 
 ## Game (`game`)
 

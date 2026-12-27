@@ -21,9 +21,9 @@ The `isolation(level)` function is normally declared inside `start()` in the rec
 | Level | Name | What it allows external scripts | Recommended use |
 |---|---|---|---|
 | 0 (default) | Hermetic | Nothing: nobody can read its variables, send it messages or call its functions. | Critical internal logic, player controllers, UI buttons that must not be altered. |
-| 1 | Read-only | Allows reading its public variables from outside (`other.vida`), but blocks any write. | Sensors, score markers, status bars that other scripts only need to query. |
-| 2 | Messaging | Allows reading its variables and receiving decoupled orders via `entidad:send(mensaje, dato)` into `on_message`. | Doors, enemies, UI panels or systems that react to events without exposing their internal variables. |
-| 3 | Public invocation | Allows everything above plus calling public functions of the script directly (`otro:activar()`), while keeping direct variable writes blocked. | Audio managers, switches, systems with a controlled method API. |
+| 1 | Read-only | Allows reading its public variables from outside (`other.life`), but blocks any write. | Sensors, score markers, status bars that other scripts only need to query. |
+| 2 | Messaging | Allows reading its variables and receiving decoupled orders via `entity:send(message, data)` into `on_message`. | Doors, enemies, UI panels or systems that react to events without exposing their internal variables. |
+| 3 | Public invocation | Allows everything above plus calling public functions of the script directly (`other:activate()`), while keeping direct variable writes blocked. | Audio managers, switches, systems with a controlled method API. |
 | 4 | Open (read/write) | Full access: direct read and write of variables, messaging and function calls. | Debug tools, rapid prototyping or fully trusted auxiliary components. |
 
 > If a script does not call `isolation(...)`, its default level is always `0` (Hermetic).
@@ -57,20 +57,20 @@ This table shows what happens when a script with `reach` tries to interact with 
 A music manager that lets other scripts stop it, but without letting anyone modify its internal volume by accident:
 
 ```lua
--- File: gestor_musica.lua (attached to the "Musica" entity)
+-- File: music_manager.lua (attached to the "Music" entity)
 isolation(3) -- Allows reading variables, receiving messages and calling public functions
 
-volumen_actual = 0.8
-local canal_id = nil
+volume = 0.8
+local channel_id = nil
 
 function start()
-    canal_id = audio.play_loop("assets/audio/tema.ogg", volumen_actual)
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
 end
 
-function detener_musica()
-    if canal_id ~= nil then
-        audio.stop(canal_id)
-        canal_id = nil
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
     end
 end
 ```
@@ -78,16 +78,16 @@ end
 A UI button asks to stop the music cleanly and in a controlled way:
 
 ```lua
--- File: boton_silenciar.lua (attached to a UI Entity)
+-- File: mute_button.lua (attached to a UI Entity)
 isolation(0) -- Nobody external can alter this button
 reach(1)     -- Can interact with the world respecting permissions
 
 function on_click()
-    local entidad = world.find("Musica")
-    if entidad ~= nil then
-        local musica = entidad:get_script("gestor_musica.lua")
-        if musica ~= nil then
-            musica:detener_musica() -- Allowed because gestor_musica has isolation(3)
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
         end
     end
 end
@@ -95,28 +95,28 @@ end
 
 ### Example B: total decoupling through messages (`isolation(2)`)
 
-When you don't want the emitter to even know the name of the destination's `.lua` file, use `send(mensaje, dato)` with `isolation(2)`:
+When you don't want the emitter to even know the name of the destination's `.lua` file, use `send(message, data)` with `isolation(2)`:
 
 ```lua
--- File: puerta.lua (Receiver)
+-- File: door.lua (Receiver)
 isolation(2) -- Only accepts reading and messages
 
-function on_message(mensaje, dato)
-    if mensaje == "abrir" then
+function on_message(message, data)
+    if message == "open" then
         entity.position.y = entity.position.y + 3.0
-        log.info("Puerta abierta por: " .. tostring(dato))
+        log.info("Door opened by: " .. tostring(data))
     end
 end
 ```
 
 ```lua
--- File: palanca.lua (Emitter)
+-- File: lever.lua (Emitter)
 reach(1)
 
-function on_trigger(otra_entidad)
-    local puerta = world.find("PuertaPrincipal")
-    if puerta ~= nil then
-        puerta:send("abrir", "PalancaNorte")
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
     end
 end
 ```
