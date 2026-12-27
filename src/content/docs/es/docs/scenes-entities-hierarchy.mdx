@@ -17,6 +17,9 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 - Al emparentar un hijo en un padre, sus transformaciones se interpretan en el espacio del padre: los hijos siguen automáticamente el movimiento, rotación y escala de su padre.
 - La jerarquía rechaza ciclos y auto-parentesco; `remove_parent` desliga el hijo, y `despawn` destruye recursivamente a la entidad y a sus descendientes.
 - Las carpetas (entidades vacías) sirven para organizar niveles grandes y mantener el árbol legible.
+- Los nombres de entidad son estrictamente únicos en cada escena: crear o renombrar una entidad con un nombre existente se rechaza.
+- `Ctrl + D` duplica la entidad (o carpeta) seleccionada manteniendo su padre/carpeta original, con nombrado inteligente: `Plano` → `Plano 2` → `Plano 3`, y `Jugador` → `Jugador (2)` → `Jugador (3)`.
+- Hacer clic derecho sobre una carpeta ofrece Renombrar y Crear prefab directamente dentro de ella.
 
 ## 3. Los tres espacios de coordenadas
 
@@ -26,7 +29,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman; solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`, actualmente solo las direccionales).
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman, y las sombras funcionan simultáneamente en múltiples luces y en los 4 tipos activando `casts_shadow` en cada una.
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)

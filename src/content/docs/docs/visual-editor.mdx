@@ -15,6 +15,23 @@ GameDitor distributes the window fixed into five zones: the menu bar on top, the
 - **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
 - **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
 
+## Viewport display toggles (D139–D140)
+
+The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
+
+- **Collisions** — show/hide collider gizmos.
+- **UI** — show/hide UI entities.
+- **Logical entities** — show/hide non-renderable (logic-only) entities.
+- **Lighting** — toggle scene lighting.
+- **Grid** — show/hide the work grid.
+
+## Integrated console (D141)
+
+The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
+
+- **Errors / Logs:** cards with filters (All, Warnings, Errors, Info), a search box, an expandable stack traceback and an **Open in editor** button that jumps straight to the offending line in the `.lua` file.
+- **Terminal:** a real system terminal (PowerShell / bash) with direct access to the `zenith` CLI executable.
+
 ## Navigation and manipulation in the Viewport
 
 - **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:

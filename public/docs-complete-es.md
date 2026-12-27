@@ -59,6 +59,23 @@ GameDitor distribuye fijamente la ventana en cinco zonas: la barra de menú arri
 - **Componentes / Inspector (derecha):** propiedades editables de la entidad seleccionada (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), con el historial completo de Deshacer/Rehacer (`Ctrl+Z` / `Ctrl+Y`).
 - **Viewport (centro):** la ventana de trabajo en vivo, con interruptores superiores para alternar rejilla, colisiones y previsualización de UI.
 
+## Interruptores de visualización del Viewport (D139–D140)
+
+La barra superior del Viewport expone interruptores de visibilidad que se persisten en `game.zenproj`:
+
+- **Colisiones** — muestra/oculta los gizmos de collider.
+- **UI** — muestra/oculta las entidades UI.
+- **Entidades lógicas** — muestra/oculta las entidades no renderizables (solo lógica).
+- **Iluminación** — activa/desactiva la iluminación de la escena.
+- **Cuadrícula** — muestra/oculta la cuadrícula de trabajo.
+
+## Consola integrada (D141)
+
+El panel inferior alterna entre **Explorador** y **Consola**; cambia automáticamente a Consola al entrar en Modo Play (F5). La Consola tiene dos pestañas:
+
+- **Errores / Logs:** tarjetas con filtros (Todos, Avisos, Errores, Información), buscador, stack traceback desplegable y botón **Abrir en el editor** que salta directo a la línea del error en el archivo `.lua`.
+- **Terminal:** terminal real del sistema operativo (PowerShell / bash) con acceso directo al ejecutable CLI `zenith`.
+
 ## Navegación y manipulación en el Viewport
 
 - **Cámara libre:** mantén `Clic Derecho` sobre el Viewport (sin soltarlo) para capturar la cámara. Con las teclas puedes moverte y cambiar el punto de vista:
@@ -108,6 +125,9 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 - Al emparentar un hijo en un padre, sus transformaciones se interpretan en el espacio del padre: los hijos siguen automáticamente el movimiento, rotación y escala de su padre.
 - La jerarquía rechaza ciclos y auto-parentesco; `remove_parent` desliga el hijo, y `despawn` destruye recursivamente a la entidad y a sus descendientes.
 - Las carpetas (entidades vacías) sirven para organizar niveles grandes y mantener el árbol legible.
+- Los nombres de entidad son estrictamente únicos en cada escena: crear o renombrar una entidad con un nombre existente se rechaza.
+- `Ctrl + D` duplica la entidad (o carpeta) seleccionada manteniendo su padre/carpeta original, con nombrado inteligente: `Plano` → `Plano 2` → `Plano 3`, y `Jugador` → `Jugador (2)` → `Jugador (3)`.
+- Hacer clic derecho sobre una carpeta ofrece Renombrar y Crear prefab directamente dentro de ella.
 
 ## 3. Los tres espacios de coordenadas
 
@@ -117,7 +137,7 @@ Un mundo de Zenith Engine no es un conjunto de objetos sueltos: cada cosa que ap
 
 ## 4. Iluminación y cámaras de escena
 
-- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman; solo una luz puede proyectar sombra (la primera marcada en el orden de `World::directional_lights`, actualmente solo las direccionales).
+- Las luces vienen en cuatro tipos, seleccionables por entidad: **direccional** (luz infinita tipo sol, sin atenuación, dirección -Z en espacio local), **de punto** (emite en todas las direcciones desde su posición, con un alcance), **focal** (cono alrededor del -Z local, con ángulos interior y exterior en grados más un alcance) y **de área** (emisor cuadrado de lado `size` en el plano XY local, con alcance). Cada luz tiene color, intensidad y un indicador `casts_shadow`. Varias luces pueden coexistir y sus contribuciones se suman, y las sombras funcionan simultáneamente en múltiples luces y en los 4 tipos activando `casts_shadow` en cada una.
 - Cámaras (`Camera`) activas definen qué ve el jugador al iniciar el juego.
 
 ## 5. Archivos de Escena (.zen)
@@ -152,6 +172,11 @@ Después de organizar entidades y jerarquía, el siguiente paso es dar forma vis
 - Aplica imágenes (`.png`, `.jpg`) al material de una malla (su componente `Texture`).
 - Las texturas embebidas en un `.glb` también se cargan.
 - La gestión de texturas es por contenido (hash): si 100 objetos usan la misma textura, la textura se carga una sola vez en VRAM.
+- **Mapeo UV avanzado (D146):** el Inspector expone controles UV por textura:
+  - **Modo de mapeo:** `Repeat` o `Clamp`.
+  - **Repetición (U/V):** número de repeticiones en cada eje.
+  - **Desplazamiento (U/V):** desplazamiento de las coordenadas UV.
+  - **Rotación UV:** rotación en grados.
 
 ## 4. Optimización visual
 
@@ -451,7 +476,7 @@ function on_hover_exit()
 end
 
 function on_click()
-    log.info(\"¡Botón pulsado!\")
+    log.info("¡Botón pulsado!")
 end
 ```
 
@@ -618,11 +643,28 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `time.delta` | Delta del frame en segundos. | `entity.position.x = entity.position.x + 5 * time.delta` |
 | `time.elapsed` | Tiempo acumulado desde el inicio del Modo Play. | `log.info(tostring(time.elapsed))` |
 
+## Textura (`entity.texture`)
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `entity.texture.wrap_mode` | Modo de mapeo de la textura (string). Valores válidos: `"repeat"` y `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | Repetición UV (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | Desplazamiento UV (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | Rotación UV en grados (número). | `entity.texture.uv_rotation = 45` |
+
+Desplazamiento UV animado en `update(dt)`:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
 ## UI 2D (`entity.ui`)
 
 | Variable / propiedad | Descripción | Ejemplo |
 |---|---|---|
-| `entity.ui.presence` | Presencia del elemento UI (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.presence` | Presencia del elemento UI (string). Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `entity.ui.presence = "Incidental"` |
 | `entity.ui.text` | Texto mostrado (string). | `entity.ui.text = "Hola"` |
 | `entity.ui.text_key` | Clave de texto localizable (string). | `entity.ui.text_key = "menu.start"` |
 | `entity.ui.texture` | Ruta de la textura (string). | `entity.ui.texture = "assets/ui/boton.png"` |
@@ -652,7 +694,7 @@ Estas variables se declaran como globales en la cabecera de un script UI y el mo
 
 | Variable | Descripción | Ejemplo |
 |---|---|---|
-| `presence` | Presencia del elemento UI. | `presence = "visible"` |
+| `presence` | Presencia del elemento UI. Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `presence = "Incidental"` |
 | `text` | Texto mostrado. | `text = "Hola"` |
 | `text_key` | Clave de texto localizable. | `text_key = "menu.start"` |
 | `texture` | Ruta de la textura. | `texture = "assets/ui/boton.png"` |
@@ -680,11 +722,41 @@ Una vez que tu juego funciona en el Modo Play del editor, convertirlo en un ejec
 
 ## 1. Cómo exportar tu proyecto
 
-1. Abre tu proyecto en el editor visual (GameDitor).
+1. Abre tu proyecto en el editor visual (`Zenith.exe`, GameDitor).
 2. En la barra superior, ve a **Archivo → Exportar…**.
 3. Elige una carpeta de destino limpia y confirma la exportación.
 
 **Exportación instantánea:** si tienes `gn-runtime.exe` junto al ejecutable del editor (incluido por defecto en las descargas oficiales), la exportación copia el runtime precompilado y empaqueta tus escenas y recursos en menos de un segundo, sin necesidad de tener Rust ni compiladores instalados en tu equipo.
+
+## 1.1 Configuración del juego (zen.config)
+
+Haz clic en el **icono de engranaje** del editor para abrir el panel de configuración del juego (`zen.config`):
+
+- **Nombre del ejecutable** (`.exe`).
+- **Título de la ventana**.
+- **Icono** (`.ico`).
+- **Modo de ventana:** `Windowed`, `Maximized`, `BorderlessFullscreen` o `Fullscreen`.
+- **Resolución** y **escena inicial**.
+
+## 1.2 Asistente de exportación
+
+El nuevo **Asistente de Exportación** permite:
+
+- **Seleccionar las escenas** a incluir en la exportación.
+- Elegir el modo de empaquetado:
+  - **Empaquetado binario** (`game.zpak`) — por defecto, empaqueta todo en un único binario.
+  - **Carpeta abierta** — mantiene `scenes/` y `assets/` como archivos sueltos (útil para mods).
+
+## 1.3 Herramienta CLI `zenith`
+
+Junto al editor se distribuye la herramienta de línea de comandos (`zenith`) para scripting y automatización:
+
+- `zenith create` — crea una nueva entidad.
+- `zenith move` — mueve una entidad.
+- `zenith rotate` — rota una entidad.
+- `zenith scale` — escala una entidad.
+- `zenith list` — lista las entidades de una escena.
+- `zenith inspect` — inspecciona una entidad o componente.
 
 ## 2. Estructura del juego exportado
 

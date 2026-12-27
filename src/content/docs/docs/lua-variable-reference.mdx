@@ -27,11 +27,28 @@ Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is n
 | `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
 | `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
 
+## Texture (`entity.texture`)
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `entity.texture.wrap_mode` | Texture mapping mode (string). Valid values: `"repeat"` and `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV rotation in degrees (number). | `entity.texture.uv_rotation = 45` |
+
+Animated UV scroll in `update(dt)`:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
 ## UI 2D (`entity.ui`)
 
 | Variable / property | Description | Example |
 |---|---|---|
-| `entity.ui.presence` | Presence of the UI element (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.presence` | Presence of the UI element (string). Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `entity.ui.presence = "Incidental"` |
 | `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
 | `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
 | `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
@@ -61,7 +78,7 @@ These variables are declared as globals in the header of a UI script and the eng
 
 | Variable | Description | Example |
 |---|---|---|
-| `presence` | Presence of the UI element. | `presence = "visible"` |
+| `presence` | Presence of the UI element. Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `presence = "Incidental"` |
 | `text` | Displayed text. | `text = "Hello"` |
 | `text_key` | Localizable text key. | `text_key = "menu.start"` |
 | `texture` | Texture path. | `texture = "assets/ui/button.png"` |

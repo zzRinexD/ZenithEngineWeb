@@ -27,11 +27,28 @@ Los vectores (`position`, `rotation`, `scale`) son tablas Lua `{x, y, z}`, no ha
 | `time.delta` | Delta del frame en segundos. | `entity.position.x = entity.position.x + 5 * time.delta` |
 | `time.elapsed` | Tiempo acumulado desde el inicio del Modo Play. | `log.info(tostring(time.elapsed))` |
 
+## Textura (`entity.texture`)
+
+| Variable / propiedad | Descripción | Ejemplo |
+|---|---|---|
+| `entity.texture.wrap_mode` | Modo de mapeo de la textura (string). Valores válidos: `"repeat"` y `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | Repetición UV (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | Desplazamiento UV (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | Rotación UV en grados (número). | `entity.texture.uv_rotation = 45` |
+
+Desplazamiento UV animado en `update(dt)`:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
 ## UI 2D (`entity.ui`)
 
 | Variable / propiedad | Descripción | Ejemplo |
 |---|---|---|
-| `entity.ui.presence` | Presencia del elemento UI (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.presence` | Presencia del elemento UI (string). Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `entity.ui.presence = "Incidental"` |
 | `entity.ui.text` | Texto mostrado (string). | `entity.ui.text = "Hola"` |
 | `entity.ui.text_key` | Clave de texto localizable (string). | `entity.ui.text_key = "menu.start"` |
 | `entity.ui.texture` | Ruta de la textura (string). | `entity.ui.texture = "assets/ui/boton.png"` |
@@ -61,7 +78,7 @@ Estas variables se declaran como globales en la cabecera de un script UI y el mo
 
 | Variable | Descripción | Ejemplo |
 |---|---|---|
-| `presence` | Presencia del elemento UI. | `presence = "visible"` |
+| `presence` | Presencia del elemento UI. Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `presence = "Incidental"` |
 | `text` | Texto mostrado. | `text = "Hola"` |
 | `text_key` | Clave de texto localizable. | `text_key = "menu.start"` |
 | `texture` | Ruta de la textura. | `texture = "assets/ui/boton.png"` |

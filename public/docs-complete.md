@@ -59,6 +59,23 @@ GameDitor distributes the window fixed into five zones: the menu bar on top, the
 - **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
 - **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
 
+## Viewport display toggles (D139–D140)
+
+The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
+
+- **Collisions** — show/hide collider gizmos.
+- **UI** — show/hide UI entities.
+- **Logical entities** — show/hide non-renderable (logic-only) entities.
+- **Lighting** — toggle scene lighting.
+- **Grid** — show/hide the work grid.
+
+## Integrated console (D141)
+
+The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
+
+- **Errors / Logs:** cards with filters (All, Warnings, Errors, Info), a search box, an expandable stack traceback and an **Open in editor** button that jumps straight to the offending line in the `.lua` file.
+- **Terminal:** a real system terminal (PowerShell / bash) with direct access to the `zenith` CLI executable.
+
 ## Navigation and manipulation in the Viewport
 
 - **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:
@@ -108,6 +125,9 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 - When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
 - The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
 - Folders (empty entities) help organize large scenes and keep the tree readable.
+- Entity names are strictly unique within a scene: creating or renaming an entity to an existing name is rejected.
+- `Ctrl + D` duplicates the selected entity (or folder) keeping its original parent/folder, with smart naming: `Plane` → `Plane 2` → `Plane 3`, and `Player` → `Player (2)` → `Player (3)`.
+- Right-clicking a folder offers Rename and Create prefab directly inside it.
 
 ## 3. The three coordinate spaces
 
@@ -117,7 +137,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 ## 4. Lighting and scene cameras
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up; only one light can cast a shadow (the first marked in `World::directional_lights` order, currently directional lights only).
+- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up, and shadows work simultaneously on multiple lights across all four kinds by enabling `casts_shadow` on each.
 - Active cameras (`Camera`) define what the player sees when starting the game.
 
 ## 5. Scene files (.zen)
@@ -152,6 +172,11 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
 - Apply images (`.png`, `.jpg`) to the material of a mesh (its `Texture` component).
 - Textures embedded in a `.glb` are also loaded.
 - Texture management is by content (hash): if 100 objects share the same texture, it is loaded only once into VRAM.
+- **Advanced UV mapping (D146):** the Inspector exposes per-texture UV controls:
+  - **Mapping mode:** `Repeat` or `Clamp`.
+  - **Tiling (U/V):** repetition count on each axis.
+  - **Offset (U/V):** displacement of the UV coordinates.
+  - **UV rotation:** rotation in degrees.
 
 ## 4. Visual optimization
 
@@ -451,7 +476,7 @@ function on_hover_exit()
 end
 
 function on_click()
-    log.info(\"Button pressed!\")
+    log.info("Button pressed!")
 end
 ```
 
@@ -618,11 +643,28 @@ Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is n
 | `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
 | `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
 
+## Texture (`entity.texture`)
+
+| Variable / property | Description | Example |
+|---|---|---|
+| `entity.texture.wrap_mode` | Texture mapping mode (string). Valid values: `"repeat"` and `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV rotation in degrees (number). | `entity.texture.uv_rotation = 45` |
+
+Animated UV scroll in `update(dt)`:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
 ## UI 2D (`entity.ui`)
 
 | Variable / property | Description | Example |
 |---|---|---|
-| `entity.ui.presence` | Presence of the UI element (string). | `entity.ui.presence = "visible"` |
+| `entity.ui.presence` | Presence of the UI element (string). Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `entity.ui.presence = "Incidental"` |
 | `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
 | `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
 | `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
@@ -652,7 +694,7 @@ These variables are declared as globals in the header of a UI script and the eng
 
 | Variable | Description | Example |
 |---|---|---|
-| `presence` | Presence of the UI element. | `presence = "visible"` |
+| `presence` | Presence of the UI element. Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `presence = "Incidental"` |
 | `text` | Displayed text. | `text = "Hello"` |
 | `text_key` | Localizable text key. | `text_key = "menu.start"` |
 | `texture` | Texture path. | `texture = "assets/ui/button.png"` |
@@ -680,11 +722,41 @@ Once your game works in Play mode in the editor, turning it into a standalone ex
 
 ## 1. How to export your project
 
-1. Open your project in the visual editor (GameDitor).
+1. Open your project in the visual editor (`Zenith.exe`, GameDitor).
 2. In the top bar, go to **File → Export…**.
 3. Choose a clean destination folder and confirm the export.
 
 **Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+
+## 1.1 Game configuration (zen.config)
+
+Click the **gear icon** in the editor to open the game configuration panel (`zen.config`):
+
+- **Executable name** (`.exe`).
+- **Window title**.
+- **Icon** (`.ico`).
+- **Window mode:** `Windowed`, `Maximized`, `BorderlessFullscreen` or `Fullscreen`.
+- **Resolution** and **starting scene**.
+
+## 1.2 Export wizard
+
+The new **Export wizard** lets you:
+
+- **Select scenes** to include in the export.
+- Choose the packaging mode:
+  - **Binary package** (`game.zpak`) — default, packs everything into a single binary.
+  - **Open folder** — keeps `scenes/` and `assets/` as loose files (useful for mods).
+
+## 1.3 CLI tool `zenith`
+
+A command-line tool (`zenith`) ships alongside the editor for scripting and automation:
+
+- `zenith create` — create a new entity.
+- `zenith move` — move an entity.
+- `zenith rotate` — rotate an entity.
+- `zenith scale` — scale an entity.
+- `zenith list` — list entities in a scene.
+- `zenith inspect` — inspect an entity or component.
 
 ## 2. Structure of the exported game
 

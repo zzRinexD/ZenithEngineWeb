@@ -7,11 +7,41 @@ Once your game works in Play mode in the editor, turning it into a standalone ex
 
 ## 1. How to export your project
 
-1. Open your project in the visual editor (GameDitor).
+1. Open your project in the visual editor (`Zenith.exe`, GameDitor).
 2. In the top bar, go to **File → Export…**.
 3. Choose a clean destination folder and confirm the export.
 
 **Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+
+## 1.1 Game configuration (zen.config)
+
+Click the **gear icon** in the editor to open the game configuration panel (`zen.config`):
+
+- **Executable name** (`.exe`).
+- **Window title**.
+- **Icon** (`.ico`).
+- **Window mode:** `Windowed`, `Maximized`, `BorderlessFullscreen` or `Fullscreen`.
+- **Resolution** and **starting scene**.
+
+## 1.2 Export wizard
+
+The new **Export wizard** lets you:
+
+- **Select scenes** to include in the export.
+- Choose the packaging mode:
+  - **Binary package** (`game.zpak`) — default, packs everything into a single binary.
+  - **Open folder** — keeps `scenes/` and `assets/` as loose files (useful for mods).
+
+## 1.3 CLI tool `zenith`
+
+A command-line tool (`zenith`) ships alongside the editor for scripting and automation:
+
+- `zenith create` — create a new entity.
+- `zenith move` — move an entity.
+- `zenith rotate` — rotate an entity.
+- `zenith scale` — scale an entity.
+- `zenith list` — list entities in a scene.
+- `zenith inspect` — inspect an entity or component.
 
 ## 2. Structure of the exported game
 

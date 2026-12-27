@@ -17,6 +17,9 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 - When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
 - The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
 - Folders (empty entities) help organize large scenes and keep the tree readable.
+- Entity names are strictly unique within a scene: creating or renaming an entity to an existing name is rejected.
+- `Ctrl + D` duplicates the selected entity (or folder) keeping its original parent/folder, with smart naming: `Plane` → `Plane 2` → `Plane 3`, and `Player` → `Player (2)` → `Player (3)`.
+- Right-clicking a folder offers Rename and Create prefab directly inside it.
 
 ## 3. The three coordinate spaces
 
@@ -26,7 +29,7 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 ## 4. Lighting and scene cameras
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up; only one light can cast a shadow (the first marked in `World::directional_lights` order, currently directional lights only).
+- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist and their contributions add up, and shadows work simultaneously on multiple lights across all four kinds by enabling `casts_shadow` on each.
 - Active cameras (`Camera`) define what the player sees when starting the game.
 
 ## 5. Scene files (.zen)
