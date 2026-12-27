@@ -91,6 +91,8 @@ The bottom panel alternates between **Explorer** and **Console**; it switches to
 
 - **F5 (Play):** starts physics, audio and Lua scripts instantly inside the editor. Press `F6` to pause.
 - **Esc (Stop):** stops the play and restores the scene exactly as it was before pressing Play.
+- **Cursor control in the Viewport:** when a script calls `input.set_cursor_locked(true)`, click inside the Viewport to capture the cursor and control the game camera; press `Esc` to release it without stopping the simulation. When the game does not lock the cursor, it stays free to interact with the UI, and you can still hold right-drag inside the Viewport to inspect the scene with the free camera while the game runs.
+- **GPU auto-save (Edit mode):** in Edit mode the Viewport enters automatic GPU savings when idle and refreshes instantly on any change in the Inspector, the Hierarchy or via the `zenith` CLI.
 
 ## Integrated Lua code editor
 

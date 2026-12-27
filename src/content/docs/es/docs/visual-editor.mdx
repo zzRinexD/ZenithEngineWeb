@@ -47,6 +47,8 @@ El panel inferior alterna entre **Explorador** y **Consola**; cambia automática
 
 - **F5 (Play):** arranca la simulación física, el audio y los scripts Lua al instante dentro del editor. Pulsa `F6` para pausar.
 - **Esc (Stop):** detiene la partida y restaura la escena exactamente como estaba antes de pulsar Play.
+- **Control del cursor en el Viewport:** cuando un script llama a `input.set_cursor_locked(true)`, haz clic dentro del Viewport para capturar el cursor y controlar la cámara del juego, y pulsa `Esc` para soltarlo sin detener la simulación. Cuando el juego no bloquea el cursor, queda libre para interactuar con la UI, y puedes mantener clic derecho arrastrado en el Viewport para inspeccionar la escena con la cámara libre mientras el juego corre.
+- **Ahorro automático de GPU (Modo Edición):** en Modo Edición el Viewport entra en ahorro automático de GPU en reposo y se refresca al instante ante cualquier cambio en el Inspector, la Jerarquía o vía la CLI `zenith`.
 
 ## El Editor de Código Lua integrado
 
