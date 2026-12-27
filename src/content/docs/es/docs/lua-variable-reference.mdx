@@ -72,24 +72,4 @@ end
 | `entity.transform2d.size` | Tamaño 2D (x, y). | `entity.transform2d.size.y = 40` |
 | `entity.transform2d.rotation` | Rotación en grados (número). | `entity.transform2d.rotation = 45` |
 
-## Variables declarativas reservadas de UI
-
-Estas variables se declaran como globales en la cabecera de un script UI y el motor las lee automáticamente para construir el elemento:
-
-| Variable | Descripción | Ejemplo |
-|---|---|---|
-| `presence` | Presencia del elemento UI. Valores válidos: `"Incidental"` (HUD) y `"Diegetic"` (mundo 3D). | `presence = "Incidental"` |
-| `text` | Texto mostrado. | `text = "Hola"` |
-| `text_key` | Clave de texto localizable. | `text_key = "menu.start"` |
-| `texture` | Ruta de la textura. | `texture = "assets/ui/boton.png"` |
-| `alignment` | Alineación del texto. | `alignment = "center"` |
-| `layer` | Capa de renderizado. | `layer = 2` |
-| `visible` | Visibilidad. | `visible = true` |
-| `enabled` | Habilitado. | `enabled = false` |
-| `background_color` | Color de fondo (r, g, b, a). | `background_color = { r=1, g=0, b=0, a=1 }` |
-| `border_color` | Color del borde (r, g, b, a). | `border_color = { r=0, g=0, b=0, a=1 }` |
-| `tint_color` | Color de tinte (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
-| `color` | Color principal (r, g, b, a). | `color = { r=1, g=1, b=1, a=1 }` |
-| `border_width` | Ancho del borde. | `border_width = 2.0` |
-| `corner_radius` | Radio de las esquinas. | `corner_radius = 4.0` |
-| `font_size` | Tamaño de fuente. | `font_size = 16.0` |
+> Las variables declarativas de UI (`visible`, `background_color`, `text`, etc.) se declaran sin el prefijo `entity.ui.` en la cabecera de un script UI y están documentadas en el capítulo **Referencia de Funciones Lua** (`## Variables declarativas de UI`).

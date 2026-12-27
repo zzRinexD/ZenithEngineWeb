@@ -727,14 +727,7 @@ end
 
 ## Reserved declarative UI variables
 
-> These variables are declared as globals in the header of a UI script (without the `ui.` prefix) and the engine reads them automatically to build the element. They are listed above in the `UI declarative variables` section; the entries below are the additional keys not covered there.
-
-| Variable | Description | Example |
-|---|---|---|
-| `presence` | Presence of the UI element. Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `presence = "Incidental"` |
-| `text_key` | Localizable text key. | `text_key = "menu.start"` |
-| `texture` | Texture path. | `texture = "assets/ui/button.png"` |
-| `tint_color` | Tint color (r, g, b, a). | `tint_color = { r=1, g=1, b=1, a=1 }` |
+> These variables are declared as globals in the header of a UI script (without the `ui.` prefix) and the engine reads them automatically to build the element. They are fully documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`). |
 
 
 
