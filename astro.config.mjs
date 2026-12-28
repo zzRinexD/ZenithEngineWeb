@@ -30,6 +30,10 @@ export default defineConfig({
 					tag: 'link',
 					attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
 				},
+				{
+					tag: 'script',
+					attrs: { src: '/lang-persist.js' },
+				},
 			],
 			// El inglés es el idioma raíz (sin prefijo); el resto vive en /<código>/docs/...
 			locales: {
