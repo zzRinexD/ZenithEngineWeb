@@ -1,0 +1,94 @@
+---
+title: Lua 变量参考
+description: 'Zenith Engine 中 Lua 可读写的变量与属性的完整目录。'
+---
+
+本章是 Zenith Engine 的 Lua 脚本可读写变量与属性的完整目录。每条目说明其含义并给出最小使用例。
+
+## 实体 (`entity`)
+
+向量 (`position`、`rotation`、`scale`) 是 Lua 表 `{x, y, z}`；不存在全局 `Vec3` 类型。你可以赋值整个表或单独修改各轴。
+
+| 变量 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `entity.name` | 实体名称 (读/写)。 | `entity.name = "Player"` |
+| `entity.id` | 唯一标识符。 | `local id = entity.id` |
+| `entity.position` | 位置 (读/写)。支持完整表 `{x, y, z}` 与按轴修改。 | `entity.position = { x = 0, y = 5, z = 0 }` 或 `entity.position.y = 5` |
+| `entity.rotation` | 旋转 (读/写)。支持完整表 `{x, y, z}` 与按轴修改。 | `entity.rotation = { x = 0, y = 90, z = 0 }` 或 `entity.rotation.y = 90` |
+| `entity.scale` | 缩放 (读/写)。支持完整表 `{x, y, z}` 与按轴修改。 | `entity.scale = { x = 2, y = 2, z = 2 }` 或 `entity.scale.x = 2` |
+| `entity.world_position` | 世界空间位置 (读/写)。支持完整表 `{x, y, z}` 与按轴修改。 | `entity.world_position = { x = 0, y = 5, z = 0 }` 或 `entity.world_position.y = 5` |
+| `entity.world_rotation` | 世界空间旋转 (度，读/写)。支持完整表 `{x, y, z}` 与按轴修改。 | `entity.world_rotation = { x = 0, y = 90, z = 0 }` 或 `entity.world_rotation.y = 90` |
+| `entity.world_scale` | 世界空间缩放 (只读)。 | `local s = entity.world_scale` |
+| `entity.forward` | 归一化的 forward 方向向量 (只读)。 | `local f = entity.forward` |
+| `entity.right` | 归一化的 right 方向向量 (只读)。 | `local r = entity.right` |
+| `entity.up` | 归一化的 up 方向向量 (只读)。 | `local u = entity.up` |
+| `entity.collider` | Collider 组件的子表 (读/写)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | 碰撞形状 (字符串)。有效值：`"box"`、`"sphere"`、`"capsule"`、`"mesh"`、`"plane"`。 | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | 摩擦系数 (数值)。 | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | 弹性 (0 = 无反弹，1 = 完美反弹)。 | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | 碰撞体是否为 trigger (检测重叠而不阻挡)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | 相对于实体 Transform 的局部偏移 `{ x, y, z }`。 | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | 局部旋转 `[x, y, z]` (度，Euler，YXZ 顺序)。 | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | 局部缩放乘数 `{ x, y, z }`。 | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | 碰撞体周围的空边距 (米)。默认 0.01。 | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Light 组件的子表。暴露 `color`、`intensity` 与 `range` (range 适用于 point、spot、area 灯)。 | `entity.light.intensity = 2.0` |
+| `entity.physics` | Physics 组件的子表。 | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | 体类型 (字符串)。有效值：`"dynamic"`、`"static"`、`"kinematic"`。 | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | 质量 (kg，最小 0.01)。 | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | 是否应用重力 (布尔)。 | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | 其他物体能否推动它 (布尔)。 | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | 按轴 `[x, y, z]` 锁定旋转 (布尔数组)。 | `entity.physics.freeze_rotation = { false, true, false }` |
+
+## 时间 (`time`)
+
+| 变量 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `time.delta` | 帧间隔 (秒)。 | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Play 模式开始以来的累计时间。 | `log.info(tostring(time.elapsed))` |
+
+## 纹理 (`entity.texture`)
+
+| 变量 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `entity.texture.wrap_mode` | 纹理映射模式 (字符串)。有效值：`"repeat"` 与 `"clamp"`。 | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV 平铺 (x, y)。 | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV 偏移 (x, y)。 | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV 旋转 (度，数值)。 | `entity.texture.uv_rotation = 45` |
+
+`update(dt)` 中的动画 UV 滚动：
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
+## UI 2D (`entity.ui`)
+
+| 变量 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `entity.ui.presence` | UI 元素的存在感 (字符串)。有效值：`"Incidental"` (HUD) 与 `"Diegetic"` (3D 世界)。 | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | 显示文本 (字符串)。 | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | 可本地化文本键 (字符串)。 | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | 纹理路径 (字符串)。 | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | 文本对齐 (字符串)。 | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | 渲染层 (数值)。 | `entity.ui.layer = 2` |
+| `entity.ui.visible` | 可见性 (布尔)。 | `entity.ui.visible = true` |
+| `entity.ui.enabled` | 启用 (布尔)。 | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | 背景色 (r, g, b, a)。 | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | 边框色 (r, g, b, a)。 | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | 着色 (r, g, b, a)。 | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | 主色 (r, g, b, a)。 | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | 边框宽度 (数值)。 | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | 圆角半径 (数值)。 | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | 字号 (数值)。 | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| 变量 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `entity.transform2d.position` | 2D 位置 (x, y)。 | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D 尺寸 (x, y)。 | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | 度数旋转 (数值)。 | `entity.transform2d.rotation = 45` |
+
+> UI 声明式变量 (`visible`、`background_color`、`text` 等) 在 UI 脚本头部不带 `entity.ui.` 前缀声明，记录在 **Lua 函数参考** 章节 (`## Variables declarativas de UI`)。

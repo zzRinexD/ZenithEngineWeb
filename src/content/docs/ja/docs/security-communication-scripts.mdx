@@ -1,0 +1,128 @@
+---
+title: スクリプト間のセキュリティと通信
+description: 'isolation と reach: Lua スクリプト間の制御された通信。'
+---
+
+多くのゲームエンジンでは、どのスクリプトもシーン内の任意のオブジェクトを見つけ、その内部変数を無制限に変更できます。最初は便利に見えますが、中〜大規模プロジェクトでは静かなバグ、隠れた依存、保守困難なコードを引き起こします。Zenith Engine は最小権限の原則に基づく双方向セキュリティモデルで根本から解決します: すべてのスクリプトは完全に隔離されたブラックボックスとして開始し、明示的に認可した通信のみを許可します。
+
+## 1. ダブルキー モデル
+
+Script A (送信側) が Script B (受信側) と相互作用するには、2 つの独立した条件が満たされる必要があります:
+
+1. **出力権限 (`reach`、送信側):** Script A が自分自身の外を見て/作用することを認可されている必要があります。
+2. **入力権限 (`isolation`、受信側):** Script B がその操作に必要なレベルでドアを開ける必要があります。
+
+どちらか一方が権限を付与しない場合、操作は安全に拒否され、ゲームの実行は壊れません。
+
+## 2. 入力権限: `isolation(0..4)`
+
+`isolation(level)` 関数は通常、受信側スクリプトの `start()` 内で宣言され、他のスクリプトがそれに対して何をできるかを決定します:
+
+| レベル | 名前 | 外部スクリプトに許可すること | 推奨用途 |
+|---|---|---|---|
+| 0 (デフォルト) | ハーメティック | 何も許可しない: 誰もその変数を読めず、メッセージを送れず、関数を呼べない。 | 重要な内部ロジック、プレイヤーコントローラー、変更してはいけない UI ボタン。 |
+| 1 | 読み取り専用 | 外部から公開変数を読むことを許可 (`other.life`) するが、書き込みはすべてブロック。 | 他のスクリプトが照会するだけのセンサー、スコアマーカー、ステータスバー。 |
+| 2 | メッセージング | 変数の読み取りと、`on_message` で `entity:send(message, data)` を介した非結合命令の受信を許可。 | イベントに反応するが内部変数を公開しない扉、敵、UI パネル、システム。 |
+| 3 | 公開呼び出し | 上記すべてに加え、スクリプトの公開関数を直接呼び出すことを許可 (`other:activate()`)、ただし直接の変数書き込みはブロック。 | オーディオマネージャー、スイッチ、制御されたメソッド API を持つシステム。 |
+| 4 | オープン (読み書き) | フルアクセス: 変数の直接読み書き、メッセージング、関数呼び出し。 | デバッグツール、高速プロトタイピング、完全に信頼できる補助コンポーネント。 |
+
+> スクリプトが `isolation(...)` を呼ばない場合、そのデフォルトレベルは常に `0` (ハーメティック) です。
+
+## 3. 出力権限: `reach(0..2)`
+
+`reach(level)` 関数は送信側スクリプトで宣言され、シーンの残りに対する到達範囲を定義します:
+
+| レベル | 名前 | 他のエンティティへの振る舞い | 推奨用途 |
+|---|---|---|---|
+| 0 (デフォルト) | ローカル | 自身のエンティティのみ操作可能。外部スクリプトへのアクセス試行は拒否。 | 自律スクリプト (コイン回転、動くプラットフォーム、視覚効果)。 |
+| 1 | リスペクトフル | エンティティを検索 (`world.find`)、スクリプトを読み、メッセージを送り、関数を呼び出せる (各宛先の `isolation` を常に尊重)。 | ほとんどのゲームスクリプト (プレイヤー、武器、UI ボタン、トリガー)。 |
+| 2 | ソブリン | 宛先スクリプトの `isolation` 制限を無視し、シーン内の任意のエンティティにフルアクセス。 | マスターゲームコントローラー、カットシーン、デバッグツール。 |
+
+## 4. 互換性テーブル (送信側 vs. 受信側)
+
+このテーブルは、`reach` を持つスクリプトが相手の `isolation` に応じて別のスクリプトと相互作用しようとしたときに何が起こるかを示します:
+
+| 送信側が要求するアクション | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + 任意の `iso` |
+|---|---|---|---|---|---|---|---|
+| 参照を取得 (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 公開変数を読む | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| メッセージを送る (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| 公開関数を呼ぶ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 変数を直接書く | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## 5. 実践例
+
+### 例 A: 関数による安全な通信 (`isolation(3)` + `reach(1)`)
+
+他のスクリプトに止めさせたいが、誰も内部ボリュームを誤って変更できない音楽マネージャー:
+
+```lua
+-- File: music_manager.lua (attached to the "Music" entity)
+isolation(3) -- Allows reading variables, receiving messages and calling public functions
+
+volume = 0.8
+local channel_id = nil
+
+function start()
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
+end
+
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
+    end
+end
+```
+
+UI ボタンがクリーンで制御された方法で音楽停止を要求します:
+
+```lua
+-- File: mute_button.lua (attached to a UI Entity)
+isolation(0) -- Nobody external can alter this button
+reach(1)     -- Can interact with the world respecting permissions
+
+function on_click()
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
+        end
+    end
+end
+```
+
+### 例 B: メッセージによる完全な非結合 (`isolation(2)`)
+
+送信側が宛先の `.lua` ファイル名さえ知りたくない場合、`isolation(2)` で `send(message, data)` を使います:
+
+```lua
+-- File: door.lua (Receiver)
+isolation(2) -- Only accepts reading and messages
+
+function on_message(message, data)
+    if message == "open" then
+        entity.position.y = entity.position.y + 3.0
+        log.info("Door opened by: " .. tostring(data))
+    end
+end
+```
+
+```lua
+-- File: lever.lua (Emitter)
+reach(1)
+
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
+    end
+end
+```
+
+## 6. ベストプラクティス
+
+- 常に `isolation(0)` と `reach(0)` から始めてください: 実際の相互作用が必要な場合のみレベルを上げます。
+- `isolation(4)` より `isolation(2)` または `isolation(3)` を優先してください: 直接書き込み (`isolation(4)`) ではなくメッセージや関数を公開することで、内部状態の変更をスクリプト自身が検証することを保証します。
+- `reach(2)` はグローバルシステムのために予約してください: レベルマネージャー、カットシーン、デバッグツールでのみ使用します。

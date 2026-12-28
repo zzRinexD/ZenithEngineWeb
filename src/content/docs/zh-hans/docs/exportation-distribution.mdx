@@ -1,0 +1,69 @@
+---
+title: 导出与分发
+description: '如何将游戏导出为独立可执行文件。'
+---
+
+一旦游戏在编辑器的 Play 模式下运行，将其转为用于分发的独立可执行文件只需几秒。
+
+## 1. 如何导出项目
+
+1. 在可视化编辑器 (`Zenith.exe`、GameDitor) 中打开项目。
+2. 在顶部栏进入 **File → Export…**。
+3. 选择一个干净的目标文件夹并确认导出。
+
+**即时导出：** 若编辑器可执行文件旁有 `gn-runtime.exe` (官方下载默认包含)，导出会复制预编译的 runtime，并在不到一秒内打包你的场景与资源，无需在机器上安装 Rust 或编译器。
+
+## 1.1 游戏配置 (zen.config)
+
+点击编辑器中的 **齿轮图标** 打开游戏配置面板 (`zen.config`)：
+
+- **可执行文件名** (`.exe`)。
+- **窗口标题**。
+- **图标** (`.ico`)。
+- **窗口模式：** `Windowed`、`Maximized`、`BorderlessFullscreen` 或 `Fullscreen`。
+- **分辨率** 与 **起始场景**。
+
+## 1.2 导出向导
+
+新的 **导出向导** 允许你：
+
+- **选择要包含在导出中的场景**。
+- 选择打包模式：
+  - **二进制包** (`game.zpak`) — 默认，将所有内容打包为单个二进制。
+  - **开放文件夹** — 保持 `scenes/` 与 `assets/` 为松散文件 (适合 mod)。
+
+## 1.3 CLI 工具 `zenith`
+
+随编辑器提供命令行工具 (`zenith`) 用于脚本与自动化：
+
+- `zenith create` — 创建新实体。
+- `zenith move` — 移动实体。
+- `zenith rotate` — 旋转实体。
+- `zenith scale` — 缩放实体。
+- `zenith list` — 列出场景中的实体。
+- `zenith inspect` — 检查实体或组件。
+
+## 2. 导出游戏的结构
+
+在目标文件夹中生成干净的结构，可压缩为 `.zip` 并分享：
+
+```text
+MyGameExported/
+├─ MyGame.exe          # Standalone executable based on gn-runtime
+├─ game.zenproj        # Game configuration (window title, starting scene)
+├─ scenes/
+│  └─ main.zen         # Game scenes
+└─ assets/
+   ├─ models/          # 3D models (.glb / .gltf)
+   ├─ textures/        # Textures (.png / .jpg)
+   ├─ audio/           # Sounds and music
+   └─ scripts/         # Lua scripts of the game
+```
+
+## 3. 分发与 Mod 支持
+
+- **无外部依赖：** 最终用户只需在任何 Vulkan 1.3 兼容 PC 上双击 `MyGame.exe` (无需额外安装程序)。
+- **自动纹理压缩：** 纹理会被预压缩为 BC1 (不透明，VRAM 节省 8×) 或 BC3 (透明，VRAM 节省 4×)，并打包为 `game.zpak` 内的 `.ztex`，因此导出的游戏即时启动并使用更少的显存。
+- **Mod 友好：** 在可执行文件旁以标准文件夹保留 `scenes/` 与 `assets/`，允许社区在你选择允许时轻松修改关卡、纹理或 Lua 脚本。
+- **窗口标题：** 导出时，可执行文件的窗口标题会自动采用起始场景的名称 (而不是开发项目的内部名称)。
+- **`gn-runtime` 中的原生交互：** 所有鼠标交互、2D/3D UI 与光标捕获在导出的 runtime 中原生工作。

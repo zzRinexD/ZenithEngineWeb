@@ -1,0 +1,32 @@
+---
+title: 2D 與空間 3D 音頻
+description: '按需聲音：全域 2D 與綁定到實體的空間 3D。'
+---
+
+遊戲的聲音通過在事件發生時從 Lua 觸發聲音來構建：音樂、音效以及綁定到實體的空間 3D 聲音。
+
+## 1. 按需音頻的哲學
+
+- 在 Zenith Engine 中沒有雜亂層級的音頻實體：聲音是 `assets/audio/` (`.wav`、`.ogg`、`.mp3`) 中的資源，在事件發生時直接從 Lua 觸發。
+- 引擎管理混音器、RAM 中的採樣緩存和監聽器；你無需在場景中放置「揚聲器」。採樣從磁盤讀取一次並複用，沒有輸出設備時引擎以靜默模式運行 (不 panic)。
+- 監聽器跟隨場景的活動 `Camera` (位置與朝向)，沿相機右軸相距 0.18 m 的兩隻耳朵。
+
+## 2. 2D 音頻 (音樂與全域音效)
+
+- **一次性播放：** `audio.play(path, volume)` 用於按鈕、提示或無位置的音效。
+- **循環背景音樂：** `audio.play_loop(path, volume)` 用於持續循環。
+- `volume` 可選 (默認 1.0)，並被限制在 0..1。
+
+## 3. 空間 3D 音頻 (位置與實體綁定)
+
+- **距離衰減：** 線性，監聽器處音量 1，最大距離處 0 (默認 25 m)。
+- **固定位置：** `audio.play_at(path, position, options)` 在世界座標觸發聲音。
+- **綁定到實體：** `audio.play_on(path, entity, options)` (一次性) 和 `audio.loop_on(path, entity, options)` (循環)，適合引擎、火把或腳步聲。聲音會跟隨實體移動。
+- `options` 是可選表，包含 `volume` (0..1) 和 `max_dist` (最大可聽距離)。
+
+## 4. 按通道控制
+
+- 每次播放傳回一個不透明的 `id` (在 Play 模式內有效)，用於控制通道。
+- `audio.pause(id)`、`audio.resume(id)` (保持位置)、`audio.set_volume(id, volume)` 和 `audio.stop(id)`。
+- `audio.stop_all()` 一次性停止所有通道。
+- 在 Play 模式的全域暫停 (`F6`) 期間，音頻也會暫停，並在 play 恢復時恢復。

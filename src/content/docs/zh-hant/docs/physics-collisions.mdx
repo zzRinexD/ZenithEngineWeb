@@ -1,0 +1,33 @@
+---
+title: 3D 物理與碰撞
+description: '重量、重力、實體感與 Rapier 3D 接觸檢測。'
+---
+
+一旦世界被實體、模型和紋理填充，下一步就是給它們重量、重力、實體感與接觸檢測。
+
+## 1. Zenith Engine 中物理的工作方式
+
+- 模擬以 **1/60 秒的固定步長** 推進，由 **Rapier 3D** 驅動，重力指向下 (9.81 m/s²)。
+- 物理與碰撞體分爲兩個不同的組件：`Collider` (碰撞形狀) 和 `Physics` (剛體動力學)。
+- `Collider` 定義形狀；`Physics` 組件定義它如何移動。
+
+## 2. Collider 組件 (碰撞形狀)
+
+- **快速解析形狀：** `Box` (單位立方體)、`Sphere` (單位球)、`Capsule` (直徑 0.5、高度 1.0)、`Mesh` (實體的 mesh、trimesh 或 convex hull) 和 `Plane` (有限 quad)。
+- 真實尺寸來自單位形狀乘以 `Transform` 的縮放。
+- **關鍵屬性：** `offset` (區域偏移)、`rotation`、`scale` (乘數)、`friction`、`restitution` (彈性) 和 `is_trigger` (不可見的檢測區域)。
+- **Trigger：** 檢測重疊而不阻擋移動；適合檢查點、陷阱或目標。
+
+## 3. Physics 組件 (剛體)
+
+- **三種體類型：**
+  - `Dynamic`：受重力和力的影響。
+  - `Kinematic`：由代碼移動，推動其他物體但不受推動。
+  - `Static`：不可動 (地板與牆壁)。
+- **物理參數：** `mass` (最小 0.01)、`use_gravity`、`pushable` (若爲 false，`Dynamic` 不會被其他物體推動；僅通過重力或腳本移動) 和 `freeze_rotation` (按軸 X/Y/Z 鎖定，對防止膠囊角色側翻至關重要)。
+
+## 4. Lua 中的接觸事件
+
+- `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)` 和 `on_trigger_exit(other)`。
+  - `other` 參數是包含另一實體 **名稱的字符串**，而非完整的實體對象。它沒有 `.name` 也沒有 `:send()`。若需訪問另一實體，請使用 `world.find(other)`。
+- 施加力與衝量：`physics.set_velocity`、`physics.apply_impulse`、`physics.apply_force`、`physics.get_velocity`。

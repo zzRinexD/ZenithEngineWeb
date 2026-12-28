@@ -1,13 +1,13 @@
-Zenith Engine is an open-source, lightweight, high-performance 3D game engine built from scratch in Rust and Vulkan with a clear goal: let you make games without fighting the engine. It is open-source software under the **MIT License**: 100% free, with no royalties, for both personal and commercial projects.
+Zenith Engine は、明確な目標 — エンジンと戦わずにゲームを作れるようにする — をもって Rust と Vulkan でゼロから構築された、オープンソースの軽量・高性能 3D ゲームエンジンです。**MIT ライセンス**のオープンソースソフトウェア: 個人・商用プロジェクトとも 100% 無料、ロイヤリティなし。
 
-Instead of dragging along decades of inherited tooling, endless menus, or gigabytes of unnecessary dependencies, Zenith Engine bets on a clean, direct, and predictable architecture where every piece has a clear purpose.
+何十年もの継承されたツール、終わりのないメニュー、不要な依存のギガバイトを引きずる代わりに、Zenith Engine はすべての部品が明確な目的を持つ、クリーンで直接的、予測可能なアーキテクチャに賭けています。
 
-## Core pillars
+## コアピラー
 
-- **Scene and components (ECS encapsulated):** Everything starts empty as an entity and gains identity through explicit components (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entities can have parent-child hierarchy (`Parent`/`Children`) and names are unique per scene. The engine wraps `hecs` internally without exposing its types in the public API.
-- **Lua 5.4 scripting:** Scripts are components too. To give an entity behavior, you add a Script component and point it to the corresponding `.lua` file. From there you can write the logic for your scenes and interfaces quickly and safely, with bidirectional script isolation (`isolation` and `reach`).
-- **Pure Vulkan 1.3 rendering:** Fast 3D graphics with dynamic shadows (up to 8 lights, 4 casting shadows at once: directional, point, spot and area), glTF/GLB models, and an integrated 2D SDF pipeline, optimized to run smoothly even on modest hardware.
-- **Platforms:** Windows x64 (version 0.9-beta). Linux and Android are planned for future versions.
+- **シーンとコンポーネント (カプセル化された ECS):** すべては空のエンティティとして始まり、明示的なコンポーネント (`Transform`、`MeshRenderer`、`Light`、`Camera`、`UI`、`Script`、`Collider`、`Physics`) を通じてアイデンティティを得ます。エンティティは親子階層 (`Parent`/`Children`) を持つことができ、名前はシーン内で一意です。エンジンは `hecs` を内部でラップし、その型を公開 API に露出しません。
+- **Lua 5.4 スクリプティング:** スクリプトもコンポーネントです。エンティティに振る舞いを与えるには、Script コンポーネントを追加し、対応する `.lua` ファイルを指します。そこから、双方向スクリプト隔離 (`isolation` と `reach`) を備えた、シーンとインターフェースのロジックを迅速かつ安全に書けます。
+- **純粋な Vulkan 1.3 レンダリング:** ダイナミックシャドウ (最大 8 ライト、同時に 4 つが影を落とす: directional、point、spot、area)、glTF/GLB モデル、統合 2D SDF パイプラインを備えた高速 3D グラフィックス。控えめなハードウェアでも滑らかに動くよう最適化されています。
+- **プラットフォーム:** Windows x64 (バージョン 0.9-beta)。Linux と Android は将来のバージョンで予定されています。
 
 
 
@@ -17,27 +17,27 @@ Instead of dragging along decades of inherited tooling, endless menus, or gigaby
 
 
 
-## Installation
+## インストール
 
-Zenith Engine ships as a ready-to-use package. You don't need to install any development tools or compile anything: just download, extract, and run. It is open-source software under the **MIT License** (100% free, no royalties, for personal and commercial projects).
+Zenith Engine はすぐ使えるパッケージとして提供されます。開発ツールをインストールしたりコンパイルしたりする必要はありません: ダウンロードして、展開して、実行するだけです。**MIT ライセンス**のオープンソースソフトウェア (個人・商用プロジェクトとも 100% 無料、ロイヤリティなし)。
 
-### Step by step
+### ステップバイステップ
 
-1. **Download the package.** Go to [zenithengine.vercel.app](https://zenithengine.vercel.app) (or to the GitHub releases page) and click the **Download** button. A `.zip` file with everything you need will be downloaded.
-2. **Find the file.** Open the folder where the `.zip` was saved (usually the Downloads folder).
-3. **Extract the contents.** Right-click the `.zip` file and choose the extract option (for example, "Extract here" or "Extract to..."). A new folder will be created with the package contents.
-4. **Open the new folder.** Enter the folder that was created when extracting.
-5. **Run Zenith Engine.** Inside that folder you'll find the `Zenith.exe` file. Double-click it to open the engine.
-6. **Done.** Zenith Engine will open and you can start creating.
+1. **パッケージをダウンロード。** [zenithengine.vercel.app](https://zenithengine.vercel.app) (または GitHub のリリースページ) にアクセスし、**ダウンロード** ボタンをクリックします。必要なものがすべて入った `.zip` ファイルがダウンロードされます。
+2. **ファイルを見つける。** `.zip` が保存されたフォルダ (通常はダウンロードフォルダ) を開きます。
+3. **内容を展開。** `.zip` ファイルを右クリックし、展開オプション (例: 「ここに展開」または「展開先...」) を選びます。パッケージ内容を含む新しいフォルダが作成されます。
+4. **新しいフォルダを開く。** 展開時に作成されたフォルダに入ります。
+5. **Zenith Engine を実行。** そのフォルダ内に `Zenith.exe` ファイルがあります。ダブルクリックしてエンジンを開きます。
+6. **完了。** Zenith Engine が開き、作成を始められます。
 
-> If Windows shows a security warning when running, choose "More info" → "Run anyway".
+> 実行時に Windows がセキュリティ警告を表示した場合は、「詳細情報」→「実行」を選んでください。
 
-## Minimum requirements
+## 最小要件
 
-- **GPU compatible with Vulkan 1.3** (with an up-to-date driver).
-- **Windows x64** (version 0.9-beta).
+- **Vulkan 1.3 互換 GPU** (最新ドライバ)。
+- **Windows x64** (バージョン 0.9-beta)。
 
-> The package is self-contained: no additional runtimes or external dependencies are required.
+> パッケージは自己完結型です: 追加のランタイムや外部依存は不要です。
 
 
 
@@ -47,64 +47,64 @@ Zenith Engine ships as a ready-to-use package. You don't need to install any dev
 
 
 
-Before we talk about Lua code or physics, it's worth orienting yourself inside the editor window. Here's how the interface is organized, how to move the camera and what each piece does, so you can work without getting lost.
+Lua コードや物理の話に入る前に、エディタウィンドウ内でオリエンテーションを取っておく価値があります。インターフェースがどう構成されているか、カメラをどう動かすか、各パーツが何をするかをここに示し、迷わず作業できるようにします。
 
-## Anatomy of the interface (4 panels + status bar)
+## インターフェースの構成 (4 パネル + ステータスバー)
 
-GameDitor distributes the window fixed into five zones: the menu bar on top, the Hierarchy on the left, the Components/Inspector on the right, the Viewport in the center and the Explorer only below the Viewport. At the bottom there is also a status bar.
+GameDitor はウィンドウを固定で 5 つのゾーンに分けます: 上部のメニューバー、左の階層、右のコンポーネント/Inspector、中央の Viewport、Viewport の下だけの Explorer。下部にはステータスバーもあります。
 
-- **Menu bar (top):** application commands (File, etc.).
-- **Hierarchy (left):** the tree of active entities in the current scene. Lets you follow parent-child relations, create entities (empty, folder, camera, UI entity, Cube, Sphere, Capsule, Plane and Light) and rename or delete them.
-- **Explorer (bottom, under the Viewport):** real file browser for your project's folders (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) and quick creation of primitive prefabs (Cube, Sphere, Capsule, Plane).
-- **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
-- **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
+- **メニューバー (上):** アプリケーションコマンド (ファイルなど)。
+- **階層 (左):** 現在のシーンのアクティブなエンティティのツリー。親子関係の追跡、エンティティの作成 (空、フォルダ、カメラ、UI エンティティ、Cube、Sphere、Capsule、Plane、Light)、リネームや削除ができます。
+- **Explorer (下、Viewport の下):** プロジェクトフォルダの実ファイルブラウザ (`scenes/`、`assets/models/`、`textures/`、`audio/`、`scripts/`) と、プリミティブ prefab (Cube、Sphere、Capsule、Plane) のクイック作成。
+- **コンポーネント / Inspector (右):** 選択したエンティティの編集可能プロパティ (Transform、Mesh、Texture、Collider、Physics、Light、Camera、UI、Script)。完全な Undo/Redo 履歴 (`Ctrl+Z` / `Ctrl+Y`) 付き。
+- **Viewport (中央):** グリッド、衝突、UI プレビューを切り替える上部トグル付きのライブ作業領域。
 
-## Viewport display toggles
+## Viewport 表示トグル
 
-The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
+Viewport の上部バーには `game.zenproj` に永続化される表示スイッチがあります:
 
-- **Collisions** — show/hide collider gizmos.
-- **UI** — show/hide UI entities.
-- **Logical entities** — show/hide non-renderable (logic-only) entities.
-- **Lighting** — toggle scene lighting.
-- **Grid** — show/hide the work grid.
+- **Collisions** — コライダーギズモの表示/非表示。
+- **UI** — UI エンティティの表示/非表示。
+- **Logical entities** — 非レンダリング (ロジックのみ) エンティティの表示/非表示。
+- **Lighting** — シーン照明の切り替え。
+- **Grid** — 作業グリッドの表示/非表示。
 
-## Integrated console
+## 統合コンソール
 
-The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
+下部パネルは **Explorer** と **Console** を切り替えます; Play モード (F5) に入ると自動的に Console に切り替わります。Console には 2 つのタブがあります:
 
-- **Errors / Logs:** cards with filters (All, Warnings, Errors, Info), a search box, an expandable stack traceback and an **Open in editor** button that jumps straight to the offending line in the `.lua` file.
-- **Terminal:** a real system terminal (PowerShell / bash) with direct access to the `zenith` CLI executable.
+- **Errors / Logs:** フィルタ (All、Warnings、Errors、Info) 付きカード、検索ボックス、展開可能なスタックトレースバック、`.lua` ファイルの問題行へ直接ジャンプする **Open in editor** ボタン。
+- **Terminal:** `zenith` CLI 実行ファイルに直接アクセスできる本物のシステムターミナル (PowerShell / bash)。
 
-## Navigation and manipulation in the Viewport
+## Viewport でのナビゲーションと操作
 
-- **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:
-  - `W` / `S`: forward / back.
-  - `A` / `D`: move left / right.
-  - `Space`: up; `Ctrl` or `C`: down.
-  - `Shift`: faster.
-  - While the right button is held, drag with the mouse to rotate the camera.
+- **フリーカメラ:** Viewport 上で `Right-click` を押し続け (放さない) てカメラをキャプチャします。キーで移動と視点変更ができます:
+  - `W` / `S`: 前進 / 後退。
+  - `A` / `D`: 左 / 右に移動。
+  - `Space`: 上; `Ctrl` または `C`: 下。
+  - `Shift`: 高速。
+  - 右ボタンを押したままマウスでドラッグしてカメラを回転。
+- **インタラクティブギズモ:** ワールド内の 3D オブジェクトと画面上の 2D UI エンティティで、ギズモにより移動、回転、スケールができます。ギズモをクリックして対応オブジェクトに作用します。
+- **Local / Global space:** Inspector は子エンティティをローカルまたはワールド空間で編集する Local/Global トグルを提供します; 3D ギズモは同じ空間で動作します。
 
-- **Interactive gizmos:** on 3D objects in the world and on 2D UI entities on screen, the gizmos let you move, rotate and scale. Click on a gizmo to act on the corresponding object.
-- **Local / Global space:** the Inspector exposes a Local/Global toggle to edit child entities in local or world space; the 3D gizmos operate in the same space.
+## Play モードと即時テスト
 
-## Play mode and instant testing
+- **F5 (Play):** エディタ内で物理、オーディオ、Lua スクリプトを即座に開始します。`F6` で一時停止。
+- **Esc (Stop):** Play を停止し、Play を押す前とまったく同じ状態にシーンを復元します。
+- **Viewport のカーソル制御:** スクリプトが `input.set_cursor_locked(true)` を呼ぶと、Viewport 内をクリックしてカーソルをキャプチャしゲームカメラを制御できます; `Esc` でシミュレーションを止めずに解放できます。ゲームがカーソルをロックしない場合、UI とやり取りできるよう自由なままになり、ゲーム実行中も Viewport 内で右ドラッグを保持してフリーカメラでシーンを検査できます。
+- **GPU 自動保存 (Edit モード):** Edit モードでは、Viewport はアイドル時に自動 GPU 節約に入り、Inspector、階層、`zenith` CLI での変更時に即座にリフレッシュします。
 
-- **F5 (Play):** starts physics, audio and Lua scripts instantly inside the editor. Press `F6` to pause.
-- **Esc (Stop):** stops the play and restores the scene exactly as it was before pressing Play.
-- **Cursor control in the Viewport:** when a script calls `input.set_cursor_locked(true)`, click inside the Viewport to capture the cursor and control the game camera; press `Esc` to release it without stopping the simulation. When the game does not lock the cursor, it stays free to interact with the UI, and you can still hold right-drag inside the Viewport to inspect the scene with the free camera while the game runs.
-- **GPU auto-save (Edit mode):** in Edit mode the Viewport enters automatic GPU savings when idle and refreshes instantly on any change in the Inspector, the Hierarchy or via the `zenith` CLI.
+## 統合 Lua コードエディタ
 
-## Integrated Lua code editor
+プロジェクト内の各 `.lua` ファイル (例: `scripts/` または `assets/scripts/` フォルダ) は、Viewport の隣の中央領域に独自のタブで開きます。
 
-Each `.lua` file in the project (for example, the ones in the `scripts/` or `assets/scripts/` folders) opens in its own tab in the central area, alongside the Viewport.
+- **コードタブ:** `.lua` を開く (Explorer でダブルクリック、または階層メニュー経由) と、ファイル名と未保存変更がある場合のドット付きタブが表示されます。タブは閉じるボタンで閉じます。
+- **埋め込みエディタ:** テキストはキーボードで編集 (Tab は 4 スペースを挿入、Enter はブロックのインデントを保持)、構文ハイライトが Lua トークン (関数、テーブル、数値など) を色付けします。
+- **保存:** `Ctrl+S` でドキュメントをプロジェクトパスに保存し、ディスク上のファイルが更新されます。
+- **Inspector との同期 (Lua → Inspector/Viewport):** 統合コードエディタで書いた変更は、ファイル保存 (`Ctrl+S`) 時にのみ Inspector とエンティティのトランスフォームに適用され、入力中の誤変更を防ぎます。
+- **Inspector との同期 (Inspector/2D ギズモ → Lua):** Inspector での変数変更や 2D ギズモのドラッグは、`.lua` ファイルを更新し即座に自動保存します。
+- **UI トランスフォーム:** `.lua` が 2D UI エンティティのトランスフォーム (位置、サイズ、回転) を定義している場合、Viewport や Inspector でトランスフォームを変更するとそれらのリテラルが自動的に書き換えられます。
 
-- **Code tabs:** opening a `.lua` (double-click in the Explorer or via the Hierarchy menu) shows a tab with the file name and a dot if it has unsaved changes. The tab closes with its close button.
-- **Embedded editor:** text is edited with the keyboard (Tab inserts four spaces, Enter keeps the block indentation) and syntax highlighting colors Lua tokens (functions, tables, numbers, etc.).
-- **Save:** `Ctrl+S` saves the document to its project path, so the file on disk is updated.
-- **Sync with the Inspector (Lua → Inspector/Viewport):** changes written in the integrated code editor only apply to the Inspector and to the entity's transform when saving the file (`Ctrl+S`), avoiding accidental changes while you type.
-- **Sync with the Inspector (Inspector/2D Gizmo → Lua):** modifying a variable in the Inspector or dragging a 2D Gizmo updates the `.lua` file and saves it automatically instantly.
-- **UI transforms:** if a `.lua` defines transforms (position, size and rotation) for 2D UI entities, those literals are rewritten automatically when you change the transform in the Viewport or the Inspector.
 
 
 
@@ -113,41 +113,41 @@ Each `.lua` file in the project (for example, the ones in the `scripts/` or `ass
 
 
 
+Zenith Engine の世界はバラバラなオブジェクトの集合ではありません: 見えるものはすべてエンティティであり、各エンティティは本質的にコンポーネントを追加する空のコンテナです。
 
-A world in Zenith Engine is not a set of loose objects: every thing you see is an entity, and every entity is basically an empty container to which you add components.
+## 1. Single-Entity 原則 (ECS)
 
-## 1. The principle of Single-Entity (ECS)
+- すべてのエンティティはシーン内で空の状態から始まります: 「敵」「ライト」「UI 要素」といった別クラスは存在しません。違いは持っているコンポーネントにあります。
+- 識別コンポーネント: `Transform` (ローカル位置、回転、スケール)、`MeshRenderer` (mesh + マテリアルのレンダリング)、`Light` (directional、point、spot、area ライト)、`Camera` (シーンカメラ)、`UI` (2D エンティティ)、`Script` (Lua ロジック)。任意のエンティティに `Collider` (衝突形状) と `Physics` (剛体ダイナミクス) を追加できます。
+- コンポーネントがないと、エンティティは存在しますが何も見えません。
 
-- Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `MeshRenderer` (mesh + material rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` (collision shape) and `Physics` (rigid body dynamics) can be added to any entity.
-- Without components, the entity exists but does nothing visible.
+## 2. 親子階層と継承
 
-## 2. Parent-Child Hierarchy and Inheritance
+- 関係は `Parent`/`Children` で管理されます; エディタではエンティティをドラッグするか、階層パネルから階層を作成して作ります。
+- 子が親に親子付けされると、そのトランスフォームは親の空間で解釈されます: 子は親の移動、回転、スケールに自動的に追従します。
+- 階層はサイクルと自己親子付けを拒否します; `remove_parent` は子を切り離し、`despawn` はエンティティとその子孫を再帰的に破棄します。
+- フォルダ (空のエンティティ) は大きなシーンの整理とツリーの可読性維持に役立ちます。
+- エンティティ名はシーン内で厳密に一意です: 既存の名前でエンティティを作成またはリネームすることは拒否されます。
+- `Ctrl + D` は元の親/フォルダを保って選択したエンティティ (またはフォルダ) を複製し、スマートな命名を行います: `Plane` → `Plane 2` → `Plane 3`、`Player` → `Player (2)` → `Player (3)`。
+- フォルダを右クリックすると、その中で直接「名前変更」と「Prefab 作成」ができます。
 
-- Relations are managed with `Parent`/`Children`; in the editor they are created by dragging entities or creating hierarchy from the Hierarchy panel.
-- When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
-- The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
-- Folders (empty entities) help organize large scenes and keep the tree readable.
-- Entity names are strictly unique within a scene: creating or renaming an entity to an existing name is rejected.
-- `Ctrl + D` duplicates the selected entity (or folder) keeping its original parent/folder, with smart naming: `Plane` → `Plane 2` → `Plane 3`, and `Player` → `Player (2)` → `Player (3)`.
-- Right-clicking a folder offers Rename and Create prefab directly inside it.
+## 3. 3 つの座標空間
 
-## 3. The three coordinate spaces
+- **ローカル:** エンティティ自身のトランスフォーム (`Transform`)。
+- **親/グローバル:** 親との合成 (`Global = parent × local`、トポロジカル順、必要に応じて親の逆補正)。
+- 要するに: 親の変更はそれに従う子に伝播するため、階層はシーンを一つの塊として動かします。
 
-- **Local:** the entity's own transform (`Transform`).
-- **Parental/global:** the composition with the parent (`Global = parent × local`, in topological order, with a parent-inverse correction when needed).
-- In short: changes in a parent propagate to the children that follow it, so the hierarchy moves the scene as one piece.
+## 4. 照明とシーンカメラ
 
-## 4. Lighting and scene cameras
+- ライトはエンティティごとに選択可能な 4 種類: **directional** (太陽のような無限光、減衰なし、ローカル空間で -Z 方向)、**point** (位置から全方向に放射、範囲あり)、**spot** (ローカル空間で -Z 周りのコーン、度単位の内角/外角 + 範囲)、**area** (ローカル XY 平面の辺 `size` の正方形エミッタ、範囲あり)。各ライトは色、強度、`casts_shadow` フラグを持ちます。複数のライトが共存でき (最大 8)、その寄与は加算されます; ダイナミックシャドウは同時に機能しますが、**`casts_shadow` が付いた最初の 4 ライト** だけが shadow map を落とします (残りは影なしで照射)。
+- アクティブなカメラ (`Camera`) はゲーム開始時にプレイヤーが見るものを定義します。
+- **一人称/三人称カメラの実用ヒント:** `Camera` (または空の pivot エンティティ) をプレイヤーエンティティの **直接の子** として配置してください。プレイヤーの位置と回転を自動的に継承し、追従スクリプトなしで一人称/三人称カメラが得られます。子のローカルオフセット (例: 目の高さ `0, 1.6, 0`) を調整して視点を微調整してください。
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
-- Active cameras (`Camera`) define what the player sees when starting the game.
-- **Practical tip for first/third person cameras:** place the `Camera` (or an empty pivot entity) as a **direct child** of the player entity. It will automatically inherit the player's position and rotation, so you get a first- or third-person camera without writing any follow script. Adjust the child's local offset (for example `0, 1.6, 0` for eye height) to fine-tune the view.
+## 5. シーンファイル (.zen)
 
-## 5. Scene files (.zen)
+- シーンは `scenes/` 内に読みやすいテキスト (JSON) として保存されるため、任意のテキストエディタでファイルを編集できます。
+- 1 つのプロジェクトに複数のシーンを含めることができ、ファイルごとに 1 シーンです。
 
-- Scenes are saved as readable text (JSON) inside `scenes/`, so you can edit the file with any text editor.
-- A single project can contain several scenes, one per file.
 
 
 
@@ -156,38 +156,38 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 
 
+エンティティと階層を整理した後、次のステップは 3D 世界に視覚的な形を与えることです。
 
-After organizing entities and hierarchy, the next step is to give your 3D world visual form.
+## 1. 組み込みプリミティブ
 
-## 1. Built-in primitives
+- **Cube、Sphere、Capsule、Plane:** コードからエンジンが生成する幾何形状; レベルを数秒でプロトタイプするのに最適です。
+- これらは「階層」から作成され、`MeshRenderer` コンポーネントに割り当てられます。
 
-- **Cube, Sphere, Capsule and Plane:** geometric shapes generated by the engine from code; ideal for prototyping levels in seconds.
-- They are created from the Hierarchy and assigned to the `MeshRenderer` component.
+## 2. 3D モデルのインポート (glTF / GLB)
 
-## 2. 3D model import (glTF / GLB)
+- `.glb` または `.gltf` ファイルを `assets/models/` に配置します。
+- モデルをエンティティの `MeshRenderer` コンポーネントに割り当てます。
+- モデルは複数のプリミティブ (mesh) を含むことができます; すべてがエンティティ内でインスタンス化されます。
+- glTF の慣例: 右手系、`Y` 上向き、UV 原点は左上。
 
-- Place `.glb` or `.gltf` files in `assets/models/`.
-- Assign the model to the `MeshRenderer` component of an entity.
-- A model can contain several primitives (meshes); all are instantiated in the entity.
-- glTF conventions: right-handed, `Y` up, UV origin at the top-left.
+## 3. テクスチャと VRAM 管理 (Texture)
 
-## 3. Textures and VRAM management (Texture)
+- 画像 (`.png`、`.jpg`) を mesh のマテリアル (その `Texture` コンポーネント) に適用します。
+- `.glb` に埋め込まれたテクスチャも読み込まれます。
+- テクスチャ管理は内容 (ハッシュ) ベースです: 100 個のオブジェクトが同じテクスチャを共有する場合、VRAM には一度だけ読み込まれます。
+- **高度な UV マッピング:** Inspector はテクスチャごとの UV コントロールを公開します:
+  - **マッピングモード:** `Repeat` または `Clamp`。
+  - **Tiling (U/V):** 各軸の繰り返し回数。
+  - **Offset (U/V):** UV 座標の変位。
+  - **UV 回転:** 度単位の回転。
+- **自動 GPU 圧縮:** エクスポート時にエンジンはテクスチャをネイティブ GPU ブロック形式に圧縮します — **不透明テクスチャは BC1 (VRAM 8× 節約)**、**透明テクスチャは BC3 (VRAM 4× 節約)**。Mipmap は事前生成され、結果は `game.zpak` 内に `.ztex` としてパックされるため、runtime は展開なしで VRAM に直接読み込み、即座に起動します。
 
-- Apply images (`.png`, `.jpg`) to the material of a mesh (its `Texture` component).
-- Textures embedded in a `.glb` are also loaded.
-- Texture management is by content (hash): if 100 objects share the same texture, it is loaded only once into VRAM.
-- **Advanced UV mapping:** the Inspector exposes per-texture UV controls:
-  - **Mapping mode:** `Repeat` or `Clamp`.
-  - **Tiling (U/V):** repetition count on each axis.
-  - **Offset (U/V):** displacement of the UV coordinates.
-  - **UV rotation:** rotation in degrees.
-- **Automatic GPU compression:** on export the engine compresses textures to native GPU block formats — **BC1 for opaque textures (8× VRAM savings)** and **BC3 for textures with transparency (4× VRAM savings)**. Mipmaps are pre-generated and the result is packed as `.ztex` inside `game.zpak`, so the runtime loads them directly into VRAM with no decompression and instant startup.
+## 4. 視覚的最適化
 
-## 4. Visual optimization
+- 妥当なテクスチャサイズを使用してください: mipmap はサイズから自動生成され (次元ごとの mip レベル)、FPS を高く保ちます。
+- 同一の mesh とモデルを再利用してください (内容キーによる読み込みが重複を排除します)。
+- シャドウ付きダイナミックライト (最大 8 ライト、同時に 4 つが影を落とす) で、過度なコストなしに奥行きを出します。
 
-- Use reasonable texture sizes: mipmaps are generated automatically from the size (mip levels per dimension), which keeps FPS high.
-- Reuse identical meshes and models (content-keyed loading deduplicates).
-- Dynamic lights with shadows (up to 8 lights, 4 casting shadows at once) for depth without excessive cost.
 
 
 
@@ -196,35 +196,35 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
 
 
 
+世界がエンティティ、モデル、テクスチャで埋まったら、次のステップはそれらに重さ、重力、剛性、接触検出を与えることです。
 
-Once the world is populated with entities, models and textures, the next step is to give them weight, gravity, solidity and contact detection.
+## 1. Zenith Engine での物理の仕組み
 
-## 1. How physics works in Zenith Engine
+- シミュレーションは **1/60 秒の固定ステップ**で進行し、**Rapier 3D** に駆動され、重力は下向き (9.81 m/s²) です。
+- 物理とコライダーは 2 つの異なるコンポーネントに分かれます: `Collider` (衝突形状) と `Physics` (剛体のダイナミクス)。
+- `Collider` が形状を定義し、`Physics` コンポーネントがその動き方を定義します。
 
-- The simulation advances at a **fixed step of 1/60 s**, driven by **Rapier 3D**, with gravity pointing down (9.81 m/s²).
-- Physics and colliders are split into two distinct components: `Collider` (the collision shape) and `Physics` (the rigid-body dynamics).
-- The `Collider` defines the shape; the `Physics` component defines how it moves.
+## 2. Collider コンポーネント (衝突形状)
 
-## 2. The Collider component (collision shapes)
+- **高速な解析形状:** `Box` (単位立方体)、`Sphere` (単位球)、`Capsule` (直径 0.5、高さ 1.0)、`Mesh` (エンティティの mesh、trimesh または convex hull)、`Plane` (有限 quad)。
+- 実際のサイズは、単位形状に `Transform` のスケールを掛けたものになります。
+- **主要プロパティ:** `offset` (ローカル変位)、`rotation`、`scale` (乗数)、`friction`、`restitution` (反発)、`is_trigger` (不可視の検出ゾーン)。
+- **Trigger:** 移動をブロックせず重なりを検出; チェックポイント、罠、ゴールに最適です。
 
-- **Fast analytic shapes:** `Box` (unit cube), `Sphere` (unit sphere), `Capsule` (0.5 diameter and 1.0 height), `Mesh` (entity mesh, trimesh or convex hull) and `Plane` (finite quad).
-- The real size comes from multiplying the unit shape by the `Transform` scale.
-- **Key properties:** `offset` (local displacement), `rotation`, `scale` (multiplier), `friction`, `restitution` (bounciness) and `is_trigger` (invisible detection zone).
-- **Trigger:** detects overlap without blocking movement; ideal for checkpoints, traps or goals.
+## 3. Physics コンポーネント (剛体)
 
-## 3. The Physics component (rigid bodies)
+- **3 つのボディタイプ:**
+  - `Dynamic`: 重力と力の影響を受ける。
+  - `Kinematic`: コードで動かされ、他を押すが押されない。
+  - `Static`: 不動 (床と壁)。
+- **物理パラメータ:** `mass` (最小 0.01)、`use_gravity`、`pushable` (false の場合、`Dynamic` は他に押されない; 重力またはスクリプトでのみ動く)、`freeze_rotation` (軸 X/Y/Z ごとのロック、カプセルキャラクターが横倒れしないようにするのに不可欠)。
 
-- **Three body types:**
-  - `Dynamic`: affected by gravity and forces.
-  - `Kinematic`: moved by code, pushes others without receiving.
-  - `Static`: immovable (floors and walls).
-- **Physical parameters:** `mass` (minimum 0.01), `use_gravity`, `pushable` (if false, a `Dynamic` is not pushed by others; it only moves by gravity or scripts) and `freeze_rotation` (lock per axis X/Y/Z, vital so the capsule character does not fall sideways).
+## 4. Lua での接触イベント
 
-## 4. Contact events in Lua
+- `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`。
+  - `other` 引数は他のエンティティの **名前を含む文字列** であり、完全なエンティティオブジェクトではありません。`.name` も `:send()` も持ちません。他のエンティティにアクセスする必要がある場合は `world.find(other)` を使ってください。
+- 力とインパルスを適用: `physics.set_velocity`、`physics.apply_impulse`、`physics.apply_force`、`physics.get_velocity`。
 
-- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` and `on_trigger_exit(other)`.
-  - The `other` argument is a **string** with the name of the other entity, not a full entity object. It does not have `.name` or `:send()`. Use `world.find(other)` if you need to access the other entity.
-- Apply forces and impulses: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
 
 
@@ -233,34 +233,34 @@ Once the world is populated with entities, models and textures, the next step is
 
 
 
+ゲームのサウンドは、イベント発生時に Lua からサウンドをトリガーすることで構築されます: 音楽、効果音、エンティティに紐づく空間 3D サウンドです。
 
-The sound of the game is built by triggering sounds from Lua when events happen: music, effects and spatial 3D sound tied to entities.
+## 1. オンデマンドオーディオの哲学
 
-## 1. The on-demand audio philosophy
+- Zenith Engine には階層を散らかすオーディオエンティティはありません: サウンドは `assets/audio/` (`.wav`、`.ogg`、`.mp3`) のリソースで、イベント発生時に Lua から直接トリガーされます。
+- エンジンはミキサー、RAM 内のサンプルキャッシュ、リスナーを管理します; シーンに「スピーカー」を配置する必要はありません。サンプルはディスクから一度だけ読み込まれて再利用され、出力デバイスがない場合はエンジンはサイレントモードで動作します (panic なし)。
+- リスナーはシーンのアクティブな `Camera` (位置と向き) に追従し、カメラの右軸に沿って 0.18 m 離れた 2 つの耳を持ちます。
 
-- In Zenith Engine there are no audio entities cluttering the Hierarchy: sounds are resources in `assets/audio/` (`.wav`, `.ogg`, `.mp3`) that are triggered directly from Lua when events happen.
-- The engine manages a mixer, a sample cache in RAM and a listener; you don't need to place "speakers" in the scene. Samples are read once from disk and reused, and without an output device the engine runs in silent mode (no panic).
-- The listener follows the active `Camera` of the scene (position and orientation), with two ears 0.18 m apart along the camera's right axis.
+## 2. 2D オーディオ (音楽とグローバル効果音)
 
-## 2. 2D Audio (Music and Global Effects)
+- **ワンショット再生:** ボタン、警告、位置のない効果音用の `audio.play(path, volume)`。
+- **ループする BGM:** 連続ループ用の `audio.play_loop(path, volume)`。
+- `volume` はオプション (デフォルト 1.0) で、0..1 にクランプされます。
 
-- **One-shot playback:** `audio.play(path, volume)` for buttons, alerts or positionless effects.
-- **Looping background music:** `audio.play_loop(path, volume)` for continuous looping.
-- `volume` is optional (defaults to 1.0) and is clamped to 0..1.
+## 3. 空間 3D オーディオ (位置ベース、エンティティ紐づけ)
 
-## 3. Spatial 3D Audio (Positional and Tied to Entities)
+- **距離減衰:** 線形で、リスナーで音量 1、最大距離で 0 (デフォルト 25 m)。
+- **固定位置:** `audio.play_at(path, position, options)` がワールド座標でサウンドを発火します。
+- **エンティティ紐づけ:** `audio.play_on(path, entity, options)` (ワンショット) と `audio.loop_on(path, entity, options)` (ループ)。エンジン、たいまつ、足音に最適。サウンドはエンティティの移動に追従します。
+- `options` は `volume` (0..1) と `max_dist` (最大可聴距離) を持つオプションのテーブルです。
 
-- **Distance attenuation:** linear, with volume 1 at the listener and 0 at the maximum distance (default 25 m).
-- **Fixed position:** `audio.play_at(path, position, options)` fires a sound at world coordinates.
-- **Tied to an entity:** `audio.play_on(path, entity, options)` (one-shot) and `audio.loop_on(path, entity, options)` (looping), ideal for engines, torches or footsteps. The sound follows the entity as it moves.
-- `options` is an optional table with `volume` (0..1) and `max_dist` (maximum audible distance).
+## 4. チャンネルごとの制御
 
-## 4. Per-channel control
+- 各再生は不透明な `id` (Play モード内で有効) を返し、チャンネル制御に使います。
+- `audio.pause(id)`、`audio.resume(id)` (位置を保持)、`audio.set_volume(id, volume)`、`audio.stop(id)`。
+- `audio.stop_all()` ですべてのチャンネルを一度に停止します。
+- Play モードのグローバル一時停止 (`F6`) 中もオーディオは一時停止し、play 再開時に再開します。
 
-- Each playback returns an opaque `id` (valid within Play mode) used to control the channel.
-- `audio.pause(id)`, `audio.resume(id)` (keeps position), `audio.set_volume(id, volume)` and `audio.stop(id)`.
-- `audio.stop_all()` stops all channels at once.
-- During the global pause of Play mode (`F6`), audio is also paused and resumes when play resumes.
 
 
 
@@ -269,32 +269,32 @@ The sound of the game is built by triggering sounds from Lua when events happen:
 
 
 
+エンティティの各 `Script` コンポーネントは、独立した仮想マシンで独自の Lua 5.4 コードを実行します。こうすることで、ある `.lua` ファイルが別のファイルと偶発的に衝突することはなく、それぞれ独自の環境と状態を持ちます。
 
-Each `Script` component of an entity runs its own Lua 5.4 code in an independent virtual machine. This way, one `.lua` file cannot accidentally collide with another, and each has its own environment and state.
+## 1. 実行アーキテクチャ
 
-## 1. Execution architecture
+- 各 `Script` は **独自の Lua 5.4 仮想マシン** を持ちます: `.lua` ファイル間の偶発的な衝突はゼロです。
+- スクリプトは **Play モード** (F5) でのみ実行されます: Esc (Stop) を押すとシーンが復元され、マシンが破棄されます。
 
-- Each `Script` has its **own Lua 5.4 virtual machine**: zero accidental collisions between `.lua` files.
-- Scripts run only in **Play mode** (F5): pressing Esc (Stop) restores the scene and destroys the machines.
+## 2. 実行フロー (ライフサイクル)
 
-## 2. Execution flow (Lifecycle)
+- **`start()`**: Play モード開始時に一度だけ呼ばれます。状態の初期化に最適です。
+- **`update(dt)`**: フレームごとに一度呼ばれます。移動、入力、ゲームロジックに使います。
+- **`fixed_update(dt)`**: 物理の固定ステップ (1/60 秒) ごとに呼ばれます。物理と安定した動きに使います。
+- **イベント:** `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`、`on_message(message, data)`、さらに UI イベント (`on_click` など)。
 
-- **`start()`**: called once when Play mode starts. Ideal for initializing state.
-- **`update(dt)`**: called once per frame. Use for movement, input and game logic.
-- **`fixed_update(dt)`**: called per fixed physics step (1/60 s). Use for physics and stable movement.
-- **Events:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus UI events (`on_click`, etc.).
+## 3. Inspector の公開変数
 
-## 3. Public variables in the Inspector
+- スクリプトの公開変数 (トップレベルの数値、ブール、文字列フィールド) は自動検出され、Inspector に表示されます。
+- コードに触れずにエディタから調整できます: 例 `velocidad = 5.0` や `activo = true`。
+- 変更は Play モード中にライブで適用され、Undo/Redo 履歴に記録されます。
 
-- The public variables of a script (top-level number, boolean and string fields) are detected automatically and shown in the Inspector.
-- They can be tuned from the editor without touching the code: for example `velocidad = 5.0` or `activo = true`.
-- Changes apply live during Play mode and are recorded in the undo/redo history.
+## 4. エンティティ自身の制御
 
-## 4. Controlling the entity itself
+- 各スクリプトは `entity` (自身のエンティティ) とそのコンポーネントにアクセスできます: `entity.position`、`entity.rotation`、`entity.scale`、`entity.collider`、`entity.light`、`entity.physics`。
+- `physics`、`input`、`audio`、`world`、`time`、`log`、`game` などの名前空間にもアクセスできます。
+- 変数と関数の完全なカタログは **変数リファレンス** と **関数リファレンス** の章を参照してください。
 
-- Each script has access to `entity` (its entity) and its components: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
-- Also to namespaces such as `physics`, `input`, `audio`, `world`, `time`, `log` and `game`.
-- For the full catalog of variables and functions, see the **Variable Reference** and **Function Reference** chapters.
 
 
 
@@ -303,59 +303,58 @@ Each `Script` component of an entity runs its own Lua 5.4 code in an independent
 
 
 
+多くのゲームエンジンでは、どのスクリプトもシーン内の任意のオブジェクトを見つけ、その内部変数を無制限に変更できます。最初は便利に見えますが、中〜大規模プロジェクトでは静かなバグ、隠れた依存、保守困難なコードを引き起こします。Zenith Engine は最小権限の原則に基づく双方向セキュリティモデルで根本から解決します: すべてのスクリプトは完全に隔離されたブラックボックスとして開始し、明示的に認可した通信のみを許可します。
 
-In many game engines, any script can look up any object in the scene and modify its internal variables without restrictions. At first it seems convenient, but in medium and large projects it causes silent bugs, hidden dependencies and hard-to-maintain code. Zenith Engine solves this at the root with a bidirectional security model based on the principle of least privilege: every script starts completely isolated as a black box and only allows the communication you explicitly authorize.
+## 1. ダブルキー モデル
 
-## 1. The double-key model
+Script A (送信側) が Script B (受信側) と相互作用するには、2 つの独立した条件が満たされる必要があります:
 
-For a Script A (emitter) to interact with a Script B (receiver), two independent conditions must hold:
+1. **出力権限 (`reach`、送信側):** Script A が自分自身の外を見て/作用することを認可されている必要があります。
+2. **入力権限 (`isolation`、受信側):** Script B がその操作に必要なレベルでドアを開ける必要があります。
 
-1. **Output permission (`reach` in the emitter):** Script A must be authorized to look at or act outside itself.
-2. **Input permission (`isolation` in the receiver):** Script B must open its door to the level required for that operation.
+どちらか一方が権限を付与しない場合、操作は安全に拒否され、ゲームの実行は壊れません。
 
-If either side does not grant permission, the operation is rejected safely without breaking the game's execution.
+## 2. 入力権限: `isolation(0..4)`
 
-## 2. Input permissions: `isolation(0..4)`
+`isolation(level)` 関数は通常、受信側スクリプトの `start()` 内で宣言され、他のスクリプトがそれに対して何をできるかを決定します:
 
-The `isolation(level)` function is normally declared inside `start()` in the receiver script and determines what other scripts can do with it:
-
-| Level | Name | What it allows external scripts | Recommended use |
+| レベル | 名前 | 外部スクリプトに許可すること | 推奨用途 |
 |---|---|---|---|
-| 0 (default) | Hermetic | Nothing: nobody can read its variables, send it messages or call its functions. | Critical internal logic, player controllers, UI buttons that must not be altered. |
-| 1 | Read-only | Allows reading its public variables from outside (`other.life`), but blocks any write. | Sensors, score markers, status bars that other scripts only need to query. |
-| 2 | Messaging | Allows reading its variables and receiving decoupled orders via `entity:send(message, data)` into `on_message`. | Doors, enemies, UI panels or systems that react to events without exposing their internal variables. |
-| 3 | Public invocation | Allows everything above plus calling public functions of the script directly (`other:activate()`), while keeping direct variable writes blocked. | Audio managers, switches, systems with a controlled method API. |
-| 4 | Open (read/write) | Full access: direct read and write of variables, messaging and function calls. | Debug tools, rapid prototyping or fully trusted auxiliary components. |
+| 0 (デフォルト) | ハーメティック | 何も許可しない: 誰もその変数を読めず、メッセージを送れず、関数を呼べない。 | 重要な内部ロジック、プレイヤーコントローラー、変更してはいけない UI ボタン。 |
+| 1 | 読み取り専用 | 外部から公開変数を読むことを許可 (`other.life`) するが、書き込みはすべてブロック。 | 他のスクリプトが照会するだけのセンサー、スコアマーカー、ステータスバー。 |
+| 2 | メッセージング | 変数の読み取りと、`on_message` で `entity:send(message, data)` を介した非結合命令の受信を許可。 | イベントに反応するが内部変数を公開しない扉、敵、UI パネル、システム。 |
+| 3 | 公開呼び出し | 上記すべてに加え、スクリプトの公開関数を直接呼び出すことを許可 (`other:activate()`)、ただし直接の変数書き込みはブロック。 | オーディオマネージャー、スイッチ、制御されたメソッド API を持つシステム。 |
+| 4 | オープン (読み書き) | フルアクセス: 変数の直接読み書き、メッセージング、関数呼び出し。 | デバッグツール、高速プロトタイピング、完全に信頼できる補助コンポーネント。 |
 
-> If a script does not call `isolation(...)`, its default level is always `0` (Hermetic).
+> スクリプトが `isolation(...)` を呼ばない場合、そのデフォルトレベルは常に `0` (ハーメティック) です。
 
-## 3. Output permissions: `reach(0..2)`
+## 3. 出力権限: `reach(0..2)`
 
-The `reach(level)` function is declared in the emitter script and defines its reach toward the rest of the scene:
+`reach(level)` 関数は送信側スクリプトで宣言され、シーンの残りに対する到達範囲を定義します:
 
-| Level | Name | Behavior toward other entities | Recommended use |
+| レベル | 名前 | 他のエンティティへの振る舞い | 推奨用途 |
 |---|---|---|---|
-| 0 (default) | Local | Can only operate on its own entity. Any attempt to access external scripts is denied. | Autonomous scripts (coin rotation, moving platforms, visual effects). |
-| 1 | Respectful | Can find entities (`world.find`), read scripts, send messages and call functions, always respecting each destination's `isolation`. | The vast majority of game scripts (player, weapons, UI buttons, triggers). |
-| 2 | Sovereign | Ignores the `isolation` restrictions of destination scripts, with full access to any entity in the scene. | Master game controllers, cinematics or debug tools. |
+| 0 (デフォルト) | ローカル | 自身のエンティティのみ操作可能。外部スクリプトへのアクセス試行は拒否。 | 自律スクリプト (コイン回転、動くプラットフォーム、視覚効果)。 |
+| 1 | リスペクトフル | エンティティを検索 (`world.find`)、スクリプトを読み、メッセージを送り、関数を呼び出せる (各宛先の `isolation` を常に尊重)。 | ほとんどのゲームスクリプト (プレイヤー、武器、UI ボタン、トリガー)。 |
+| 2 | ソブリン | 宛先スクリプトの `isolation` 制限を無視し、シーン内の任意のエンティティにフルアクセス。 | マスターゲームコントローラー、カットシーン、デバッグツール。 |
 
-## 4. Compatibility table (emitter vs. receiver)
+## 4. 互換性テーブル (送信側 vs. 受信側)
 
-This table shows what happens when a script with `reach` tries to interact with another script depending on its `isolation`:
+このテーブルは、`reach` を持つスクリプトが相手の `isolation` に応じて別のスクリプトと相互作用しようとしたときに何が起こるかを示します:
 
-| Action requested by the emitter | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + any `iso` |
+| 送信側が要求するアクション | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + 任意の `iso` |
 |---|---|---|---|---|---|---|---|
-| Get reference (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Read public variable | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Send message (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Call public function | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
-| Write variable directly | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| 参照を取得 (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 公開変数を読む | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| メッセージを送る (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| 公開関数を呼ぶ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 変数を直接書く | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
 
-## 5. Practical examples
+## 5. 実践例
 
-### Example A: safe communication through functions (`isolation(3)` + `reach(1)`)
+### 例 A: 関数による安全な通信 (`isolation(3)` + `reach(1)`)
 
-A music manager that lets other scripts stop it, but without letting anyone modify its internal volume by accident:
+他のスクリプトに止めさせたいが、誰も内部ボリュームを誤って変更できない音楽マネージャー:
 
 ```lua
 -- File: music_manager.lua (attached to the "Music" entity)
@@ -376,7 +375,7 @@ function stop_music()
 end
 ```
 
-A UI button asks to stop the music cleanly and in a controlled way:
+UI ボタンがクリーンで制御された方法で音楽停止を要求します:
 
 ```lua
 -- File: mute_button.lua (attached to a UI Entity)
@@ -394,9 +393,9 @@ function on_click()
 end
 ```
 
-### Example B: total decoupling through messages (`isolation(2)`)
+### 例 B: メッセージによる完全な非結合 (`isolation(2)`)
 
-When you don't want the emitter to even know the name of the destination's `.lua` file, use `send(message, data)` with `isolation(2)`:
+送信側が宛先の `.lua` ファイル名さえ知りたくない場合、`isolation(2)` で `send(message, data)` を使います:
 
 ```lua
 -- File: door.lua (Receiver)
@@ -422,13 +421,11 @@ function on_trigger(other_entity)
 end
 ```
 
-## 6. Best practices
+## 6. ベストプラクティス
 
-- Always start with `isolation(0)` and `reach(0)`: only raise the level when a real interaction needs it.
-- Prefer `isolation(2)` or `isolation(3)` over `isolation(4)`: exposing messages or functions instead of direct writes (`isolation(4)`) guarantees that the script itself validates any change to its internal state.
-- Reserve `reach(2)` for global systems: use it only in level managers, cinematics or debug tools.
-
-
+- 常に `isolation(0)` と `reach(0)` から始めてください: 実際の相互作用が必要な場合のみレベルを上げます。
+- `isolation(4)` より `isolation(2)` または `isolation(3)` を優先してください: 直接書き込み (`isolation(4)`) ではなくメッセージや関数を公開することで、内部状態の変更をスクリプト自身が検証することを保証します。
+- `reach(2)` はグローバルシステムのために予約してください: レベルマネージャー、カットシーン、デバッグツールでのみ使用します。
 
 
 
@@ -436,18 +433,20 @@ end
 
 
 
-In Zenith Engine, user interfaces follow exactly the same philosophy as the rest of the engine: there are no rigid types or prefabricated widgets like "Button", "Health bar" or "Panel" hiding magic code underneath. Instead, an interface is built by combining UI Entities (UI + Transform2D) with a Lua Script where you declare its visual appearance, its responsive anchoring and its behavior on clicks, keys or focus.
 
-## 1. How to create your first UI element
 
-1. In the Hierarchy panel, click create entity and select **UI Entity** (or add the UI and Transform2D components to an empty entity).
-   - Note: a UI entity is strictly 2D and cannot be mixed with 3D components like Mesh, Collider or Physics.
-2. In the Inspector (or directly dragging the 2D Gizmo in the Viewport), adjust its position (X, Y), size (Width, Height) and rotation.
-3. Attach a Script component with a `.lua` file where you define its visual properties and events.
+Zenith Engine では、ユーザーインターフェースはエンジンの他の部分と同じ哲学に従います: 「ボタン」「体力バー」「パネル」といった、魔法のようなコードを内部に隠した堅い型や既製ウィジェットはありません。代わりに、UI Entities (UI + Transform2D) と、ビジュアルの外観、レスポンシブなアンカー、クリック/キー/フォーカス時の挙動を宣言する Lua スクリプトを組み合わせてインターフェースを構築します。
 
-## 2. Complete example: build an interactive button from scratch
+## 1. 最初の UI 要素の作り方
 
-For a rectangle to behave like a button that changes color on hover and runs an action on click, just declare its properties and events in Lua:
+1. 階層パネルでエンティティを作成をクリックし、**UI Entity** を選択します (または空のエンティティに UI と Transform2D コンポーネントを追加します)。
+   - 注: UI エンティティは厳密に 2D であり、Mesh、Collider、Physics などの 3D コンポーネントと混在できません。
+2. Inspector (または Viewport で 2D Gizmo を直接ドラッグ) で位置 (X, Y)、サイズ (Width, Height)、回転を調整します。
+3. ビジュアルプロパティとイベントを定義する `.lua` ファイルを持つ Script コンポーネントをアタッチします。
+
+## 2. 完全な例: ゼロからインタラクティブなボタンを構築
+
+ホバーで色が変わり、クリックでアクションを実行する矩形を作るには、Lua でプロパティとイベントを宣言するだけです:
 
 ```lua
 isolation(0)
@@ -487,38 +486,36 @@ function on_click()
 end
 ```
 
-> Inside event handlers (`on_hover_enter`, `on_click`, etc.) use the `ui.` prefix (`ui.background_color = ...`). In the script header (outside functions) declare them without prefix (`background_color = { ... }`).
+> イベントハンドラ内 (`on_hover_enter`、`on_click` など) では `ui.` プレフィックスを使ってください (`ui.background_color = ...`)。スクリプトのヘッダ (関数外) ではプレフィックスなしで宣言します (`background_color = { ... }`)。
 
-> Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
+> インデックス付きテーブル `{ r, g, b, a }` と名前付きテーブル `{ r = ..., g = ..., b = ..., a = ... }` の両方が有効です; 欠けているチャンネルはデフォルト `0` (または `a` は `1`) になります。
 
-## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
+## 3. プレゼンス: Incidental (HUD) vs Diegetic (3D 世界)
 
-In the UI component you can choose how and where the interface exists:
+UI コンポーネントでは、インターフェースがどのようにどこに存在するかを選べます:
 
-- **Incidental (default):** interface projected directly on screen (HUD, menus, health markers, inventory).
-  - Stays active and interactive even when pausing the 3D world with `F6`.
-  - Has top priority when receiving mouse clicks.
-- **Diegetic:** interface projected as a real plane inside the 3D world (XY, XZ or ZY), ideal for computer screens, signs, control panels or indicators on objects.
-  - Can be a child of a 3D entity to follow its position in the world.
-  - Is occluded by walls and 3D objects, responds to clicks via 3D raycasting and freezes together with the world when pausing with `F6`.
+- **Incidental (デフォルト):** 画面に直接投影されるインターフェース (HUD、メニュー、ライフマーカー、インベントリ)。
+  - `F6` で 3D 世界を一時停止してもアクティブでインタラクティブなままです。
+  - マウスクリックの受信に最高優先度を持ちます。
+- **Diegetic:** 3D 世界内部の実際の平面として投影されるインターフェース (XY、XZ、ZY)。コンピュータ画面、看板、制御パネル、オブジェクト上のインジケータに最適です。
+  - 3D エンティティの子にして、世界での位置に追従できます。
+  - 壁や 3D オブジェクトで遮蔽され、3D レイキャスティングでクリックに応答し、`F6` で一時停止すると世界と一緒に凍結します。
 
-## 4. Layers, Hierarchy and Clipping (`clip_children`)
+## 4. レイヤー、階層、クリッピング (`clip_children`)
 
-- **Layers (`layer`):** defines the macro draw and interaction order (1..∞). An element with `layer = 2` is always drawn on top and captures clicks before one with `layer = 1`. At equal layer, the one lower in the Hierarchy wins.
-- **Containers and clipping (`clip_children = true`):** if you make a UI entity a child of another and enable `clip_children = true` on the parent, everything overflowing the parent rectangle is clipped both visually and for clicks (ideal for scrollable lists).
+- **レイヤー (`layer`):** 描画とインタラクションのマクロ順序 (1..∞) を定義します。`layer = 2` の要素は常に上に描画され、`layer = 1` の要素より先にクリックをキャプチャします。同じレイヤーでは、階層で下にある方が勝ちます。
+- **コンテナとクリッピング (`clip_children = true`):** UI エンティティを別の子にし、親で `clip_children = true` を有効にすると、親の矩形からはみ出すものは視覚的にもクリック的にもクリップされます (スクロール可能なリストに最適)。
 
-## 5. Responsive design (`anchor` and `dock`) and keyboard
+## 5. レスポンシブデザイン (`anchor` と `dock`) とキーボード
 
-- **Anchors (`anchor`):** keep the element pinned to a relative point of the window or container when resolution changes (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
-- **Docking (`dock`):** automatically adjusts the element to an edge (`"top"`, `"bottom"`, `"left"`, `"right"`) or fills the whole container (`"fill"`).
-- **Keyboard navigation:** enable `tab_stop = true` and assign `tab_index` to traverse your controls with Tab / Shift+Tab (firing `on_focus()` and `on_blur()`) and activate them with Enter or Space (firing `on_click()`).
+- **アンカー (`anchor`):** 解像度が変わっても要素をウィンドウ/コンテナの相対ポイントに固定 (`"top_left"`、`"top_center"`、`"top_right"`、`"center"`、`"bottom_left"`、`"bottom_right"` など)。
+- **ドッキング (`dock`):** 要素を自動的に端に合わせる (`"top"`、`"bottom"`、`"left"`、`"right"`) か、コンテナ全体を埋める (`"fill"`)。
+- **キーボードナビゲーション:** `tab_stop = true` を有効にし、`tab_index` を割り当てて Tab / Shift+Tab でコントロールを巡回 (`on_focus()` と `on_blur()` を発火)、Enter または Space でアクティブ化 (`on_click()` を発火) します。
 
-## 6. Quick controls in the Viewport
+## 6. Viewport のクイックコントロール
 
-- **Global "Show UI" toggle:** in the top bar of the Viewport you can hide or show the whole UI preview while editing the 3D scene.
-- **Individual visibility (Show in Viewport):** each UI component has its own checkbox to hide it in the editor without affecting its appearance during the game.
-
-
+- **グローバル「Show UI」トグル:** Viewport の上部バーで、3D シーン編集中に UI 全体のプレビューを非表示/表示できます。
+- **個別表示 (Show in Viewport):** 各 UI コンポーネントに独自のチェックボックスがあり、ゲーム中の見た目に影響せずエディタで非表示にできます。
 
 
 
@@ -526,134 +523,136 @@ In the UI component you can choose how and where the interface exists:
 
 
 
-This chapter is the complete catalog of the functions and variables you can use from Zenith Engine Lua scripts. Each entry states what it does and a minimal usage example.
 
-## Lifecycle
 
-| Function | Description | Example |
+この章は Zenith Engine の Lua スクリプトから利用できる関数と変数の完全カタログです。各エントリはそれが何をするかと最小限の使用例を示します。
+
+## ライフサイクル
+
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `start()` | Called once when Play mode starts. Ideal for initializing state. | `function start() isolation(2) end` |
-| `on_hover_enter()` | Called when the cursor enters the entity (UI). | `function on_hover_enter() log.info("hover enter") end` |
-| `on_hover_exit()` | Called when the cursor leaves the entity (UI). | `function on_hover_exit() log.info("hover exit") end` |
-| `on_pressed()` | Called when the entity is pressed (UI). | `function on_pressed() log.info("pressed") end` |
-| `on_released()` | Called when the entity is released (UI). | `function on_released() log.info("released") end` |
-| `on_click()` | Called when the entity is clicked (UI). | `function on_click() log.info("click") end` |
-| `on_focus()` | Called when the entity receives focus (UI). | `function on_focus() log.info("focus") end` |
-| `on_blur()` | Called when the entity loses focus (UI). | `function on_blur() log.info("blur") end` |
-| `update(dt)` | Called once per frame. Use for movement, input and game logic. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
-| `fixed_update(dt)` | Called per fixed physics step (1/60 s). Use for physics and stable movement. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
-| `on_collision(other)` | Called when a solid contact begins. | `function on_collision(other) log.info("hit") end` |
-| `on_collision_exit(other)` | Called when a solid contact ends. | `function on_collision_exit(other) log.info("left") end` |
-| `on_trigger(other)` | Called when entering a trigger. | `function on_trigger(other) log.info("trigger") end` |
-| `on_trigger_exit(other)` | Called when leaving a trigger. | `function on_trigger_exit(other) log.info("left trigger") end` |
-| `on_message(message, data)` | Called when receiving `entity:send(message, data)`. | `function on_message(message, data) if message == "open" then ... end end` |
+| `start()` | Play モード開始時に一度だけ呼ばれます。状態の初期化に最適です。 | `function start() isolation(2) end` |
+| `on_hover_enter()` | カーソルがエンティティに入るとき (UI)。 | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | カーソルがエンティティから出るとき (UI)。 | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | エンティティが押されたとき (UI)。 | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | エンティティが離されたとき (UI)。 | `function on_released() log.info("released") end` |
+| `on_click()` | エンティティがクリックされたとき (UI)。 | `function on_click() log.info("click") end` |
+| `on_focus()` | エンティティがフォーカスを得たとき (UI)。 | `function on_focus() log.info("focus") end` |
+| `on_blur()` | エンティティがフォーカスを失ったとき (UI)。 | `function on_blur() log.info("blur") end` |
+| `update(dt)` | フレームごとに一度呼ばれます。移動、入力、ゲームロジックに使います。 | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | 物理の固定ステップ (1/60 秒) ごとに呼ばれます。物理と安定した動きに使います。 | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | 固体接触が始まったとき。 | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | 固体接触が終わったとき。 | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | トリガーに入ったとき。 | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | トリガーを出たとき。 | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | `entity:send(message, data)` を受信したとき。 | `function on_message(message, data) if message == "open" then ... end end` |
 
-## Security
+## セキュリティ
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `isolation(0..4)` | Sets the input level: 0 hermetic (default), 4 open. | `isolation(2)` |
-| `reach(0..2)` | Sets the output level: 0 does not interact, 1 respects the destination's isolation, 2 ignores it. | `reach(1)` |
+| `isolation(0..4)` | 入力レベルを設定: 0 ハーメティック (デフォルト)、4 オープン。 | `isolation(2)` |
+| `reach(0..2)` | 出力レベルを設定: 0 は相互作用しない、1 は宛先の isolation を尊重、2 は無視。 | `reach(1)` |
 
-## Entity (`entity`)
+## エンティティ (`entity`)
 
-| Function / property | Description | Example |
+| 関数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `entity.position` | Position of the entity (table `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
-| `entity.rotation` | Rotation of the entity (table `{x, y, z}` in degrees). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
-| `entity.scale` | Scale of the entity (table `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
-| `entity:get_script(path)` | Gets a reference to another script (subject to isolation/reach). | `local s = entity:get_script("player.lua")` |
-| `entity:send(message, data)` | Sends a decoupled message to another entity. | `entity:send("open", "Lever")` |
+| `entity.position` | エンティティの位置 (テーブル `{x, y, z}`)。 | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | エンティティの回転 (度単位のテーブル `{x, y, z}`)。 | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | エンティティのスケール (テーブル `{x, y, z}`)。 | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | 他のスクリプトへの参照を取得 (isolation/reach に従う)。 | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | 他のエンティティに非結合メッセージを送信。 | `entity:send("open", "Lever")` |
 
-## Physics (`physics`)
+## 物理 (`physics`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `physics.set_velocity(x, y, z)` | Sets the linear velocity. | `physics.set_velocity(0, 5, 0)` |
-| `physics.get_velocity()` | Returns the current velocity. | `local v = physics.get_velocity()` |
-| `physics.apply_impulse(x, y, z)` | Applies an instant impulse. | `physics.apply_impulse(0, 10, 0)` |
-| `physics.apply_force(x, y, z)` | Applies a continuous force. | `physics.apply_force(0, 0, 10)` |
+| `physics.set_velocity(x, y, z)` | 線形速度を設定。 | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | 現在の速度を返す。 | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | 即時インパルスを適用。 | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | 継続的な力を適用。 | `physics.apply_force(0, 0, 10)` |
 
-## Audio (`audio`)
+## オーディオ (`audio`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `audio.play(path[, volume])` | Plays once (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
-| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
-| `audio.play_at(path, position[, options])` | Plays at a fixed world position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
-| `audio.play_on(path, entity[, options])` | Plays once tied to an entity (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
-| `audio.loop_on(path, entity[, options])` | Loops tied to an entity (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
-| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(channel_id)` |
-| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(channel_id)` |
-| `audio.stop(id)` | Stops a channel. | `audio.stop(channel_id)` |
-| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
-| `audio.stop_all()` | Stops all channels. | `audio.stop_all()` |
+| `audio.play(path[, volume])` | 一度再生 (2D)。 | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | ループ (2D)。 | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | 固定ワールド位置で再生 (3D)。 | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | エンティティに紐づけて一度再生 (3D)。 | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | エンティティに紐づけてループ (3D)。 | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | チャンネルを一時停止 (位置を保持)。 | `audio.pause(channel_id)` |
+| `audio.resume(id)` | 一時停止したチャンネルを再開。 | `audio.resume(channel_id)` |
+| `audio.stop(id)` | チャンネルを停止。 | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | ライブで音量を変更 (0..1)。 | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | すべてのチャンネルを停止。 | `audio.stop_all()` |
 
-## Input (`input`)
+## 入力 (`input`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `input.is_key_down(key)` | Is the key held now? Valid keys: single letters/digits (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
-| `input.is_key_just_pressed(key)` | Was the key pressed this frame? Same valid keys as `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
-| `input.get_axis("horizontal" \| "vertical")` | Movement axis (-1..1). | `local h = input.get_axis("horizontal")` |
-| `input.mouse_delta()` | Mouse displacement since last frame. | `local d = input.mouse_delta()` |
-| `input.is_mouse_button_down(button)` | Is the mouse button held? Valid buttons: `"left"` (default), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
-| `input.set_cursor_locked(locked)` | Locks the cursor to the center of the window (`true`, hidden by default) or releases it (`false`). Ideal for orbital or FPS cameras. In the editor, pausing with F6 or stopping with Esc releases the cursor automatically. | `input.set_cursor_locked(true)` |
-| `input.is_cursor_locked()` | Returns `true` if the cursor is currently captured. | `if input.is_cursor_locked() then ... end` |
-| `input.set_cursor_visible(visible)` | Shows (`true`) or hides (`false`) the system pointer explicitly. | `input.set_cursor_visible(false)` |
-| `input.is_cursor_visible()` | Returns `true` if the system pointer is visible. | `local vis = input.is_cursor_visible()` |
+| `input.is_key_down(key)` | キーが今押されているか? 有効なキー: 単一の文字/数字 (`"w"`、`"a"`、`"1"`)、`"space"`、`"shift"`、`"control"`/`"ctrl"`、`"up"`/`"arrowup"`、`"down"`/`"arrowdown"`、`"left"`/`"arrowleft"`、`"right"`/`"arrowright"`、`"enter"`/`"return"`、`"escape"`/`"esc"`、`"tab"`、`"backspace"`。 | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | このフレームでキーが押されたか? `is_key_down` と同じ有効キー。 | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | 移動軸 (-1..1)。 | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | 前フレームからのマウス移動量。 | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | マウスボタンが押されているか? 有効なボタン: `"left"` (デフォルト)、`"right"`、`"middle"`。 | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | カーソルをウィンドウ中央にロック (`true`、デフォルト非表示) または解放 (`false`)。オービタル/FPS カメラに最適。エディタでは F6 で一時停止または Esc で停止するとカーソルは自動解放されます。 | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | カーソルが現在キャプチャされている場合 `true` を返す。 | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | システムポインタを明示的に表示 (`true`) または非表示 (`false`)。 | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | システムポインタが表示されている場合 `true` を返す。 | `local vis = input.is_cursor_visible()` |
 
-## World (`world`)
+## ワールド (`world`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
+| `world.find(name)` | 名前でエンティティを検索; エンティティまたは `nil` を返す。 | `local door = world.find("MainDoor")` |
 
-## UI declarative variables (declared without `ui.` prefix in the script header)
+## UI 宣言的変数 (スクリプトヘッダで `ui.` プレフィックスなしで宣言)
 
-These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector.
+これらの変数は `.lua` ファイルのトップレベル (関数外) で **`ui.` プレフィックスなし**で宣言されます。例: `background_color = { r = 0.14, ... }`。関数内では `ui.` プレフィックスで読み書きされます。例: `ui.background_color`。Inspector と同期されます。
 
-| Variable (header) | Accessed in functions | Description |
+| 変数 (ヘッダ) | 関数内でのアクセス | 説明 |
 |---|---|---|
-| `visible` | `ui.visible` | Show/hide the element. |
-| `enabled` | `ui.enabled` | Whether the element receives input. |
-| `position` | `ui.position` | Position `{ x, y }` in pixels. |
-| `size` | `ui.size` | Size `{ width, height }` in pixels. |
-| `rotation` | `ui.rotation` | Rotation in degrees. |
-| `layer` | `ui.layer` | Draw/interaction order (1..∞). |
-| `clip_children` | `ui.clip_children` | Clip overflow of child elements. |
-| `background_color` | `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
-| `border_color` | `ui.border_color` | Border RGBA. |
-| `border_width` | `ui.border_width` | Border thickness in pixels. |
-| `corner_radius` | `ui.corner_radius` | Corner rounding radius in pixels. |
-| `text` | `ui.text` | Text content. |
-| `font_size` | `ui.font_size` | Font size in pixels. |
-| `color` | `ui.color` | Text color RGBA. |
-| `alignment` | `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). |
-| `anchor` | `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. |
-| `dock` | `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
-| `tab_stop` | `ui.tab_stop` | Whether the element can receive Tab focus. |
-| `tab_index` | `ui.tab_index` | Tab navigation order. |
-| `presence` | `ui.presence` | Presence of the UI element (`"Incidental"` HUD or `"Diegetic"` 3D world). |
-| `text_key` | `ui.text_key` | Localizable text key. |
-| `texture` | `ui.texture` | Texture path. |
-| `tint_color` | `ui.tint_color` | Tint color (r, g, b, a). |
+| `visible` | `ui.visible` | 要素の表示/非表示。 |
+| `enabled` | `ui.enabled` | 要素が入力を受け取るか。 |
+| `position` | `ui.position` | ピクセル単位の位置 `{ x, y }`。 |
+| `size` | `ui.size` | ピクセル単位のサイズ `{ width, height }`。 |
+| `rotation` | `ui.rotation` | 度単位の回転。 |
+| `layer` | `ui.layer` | 描画/インタラクション順序 (1..∞)。 |
+| `clip_children` | `ui.clip_children` | 子要素のはみ出しをクリップ。 |
+| `background_color` | `ui.background_color` | 背景 RGBA `{ r, g, b, a }` または `{ r = ..., g = ..., b = ..., a = ... }`、0..1。 |
+| `border_color` | `ui.border_color` | 枠 RGBA。 |
+| `border_width` | `ui.border_width` | 枠の太さ (ピクセル)。 |
+| `corner_radius` | `ui.corner_radius` | 角の丸み半径 (ピクセル)。 |
+| `text` | `ui.text` | テキスト内容。 |
+| `font_size` | `ui.font_size` | フォントサイズ (ピクセル)。 |
+| `color` | `ui.color` | テキスト色 RGBA。 |
+| `alignment` | `ui.alignment` | テキスト配置 (`"center"`、`"left"`、`"right"`)。 |
+| `anchor` | `ui.anchor` | アンカーポイント名 (`"top_left"`、`"center"`、...) またはテーブル `{ x, y }`。 |
+| `dock` | `ui.dock` | ドッキング辺 (`"none"`、`"top"`、`"bottom"`、`"left"`、`"right"`、`"fill"`)。 |
+| `tab_stop` | `ui.tab_stop` | Tab でフォーカスを受け取れるか。 |
+| `tab_index` | `ui.tab_index` | Tab ナビゲーション順序。 |
+| `presence` | `ui.presence` | UI 要素のプレゼンス (`"Incidental"` HUD または `"Diegetic"` 3D 世界)。 |
+| `text_key` | `ui.text_key` | ローカライズ可能なテキストキー。 |
+| `texture` | `ui.texture` | テクスチャパス。 |
+| `tint_color` | `ui.tint_color` | ティント色 (r, g, b, a)。 |
 
-> In the script header (outside functions) declare them without the `ui.` prefix: `background_color = { r = 0.14, ... }`. Inside event handlers (`on_hover_enter`, `on_click`, etc.) read/write them with the `ui.` prefix: `ui.background_color = { ... }`. From another entity use `entity.ui.background_color`.
+> スクリプトヘッダ (関数外) では `ui.` プレフィックスなしで宣言: `background_color = { r = 0.14, ... }`。イベントハンドラ内 (`on_hover_enter`、`on_click` など) では `ui.` プレフィックスで読み書き: `ui.background_color = { ... }`。他のエンティティからは `entity.ui.background_color` を使います。
 
 ## Log (`log`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `log.info(text)` | Informational message. | `log.info("Hello")` |
-| `log.warn(text)` | Warning. | `log.warn("Caution")` |
-| `log.error(text)` | Error. | `log.error("Failure")` |
+| `log.info(text)` | 情報メッセージ。 | `log.info("Hello")` |
+| `log.warn(text)` | 警告。 | `log.warn("Caution")` |
+| `log.error(text)` | エラー。 | `log.error("Failure")` |
 
-## Game (`game`)
+## ゲーム (`game`)
 
-| Function | Description | Example |
+| 関数 | 説明 | 例 |
 |---|---|---|
-| `game.quit()` | Asks the editor to stop Play mode. | `game.quit()` |
+| `game.quit()` | エディタに Play モード停止を要求。 | `game.quit()` |
 
 
 
@@ -663,59 +662,59 @@ These variables are declared at the top level of the `.lua` file (outside functi
 
 
 
-This chapter is the complete catalog of the variables and properties you can read and modify from Zenith Engine Lua scripts. Each entry states what it is and a minimal usage example.
+この章は Zenith Engine の Lua スクリプトから読み書きできる変数とプロパティの完全カタログです。各エントリはそれが何であるかと最小限の使用例を示します。
 
-## Entity (`entity`)
+## エンティティ (`entity`)
 
-Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is no global `Vec3` type. You can assign the full table or modify each axis individually.
+ベクトル (`position`、`rotation`、`scale`) は Lua テーブル `{x, y, z}` です; グローバルな `Vec3` 型はありません。テーブル全体を代入するか、各軸を個別に変更できます。
 
-| Variable / property | Description | Example |
+| 変数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `entity.name` | Entity name (read/write). | `entity.name = "Player"` |
-| `entity.id` | Unique identifier. | `local id = entity.id` |
-| `entity.position` | Position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.position = { x = 0, y = 5, z = 0 }` or `entity.position.y = 5` |
-| `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
-| `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
-| `entity.world_position` | World-space position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_position = { x = 0, y = 5, z = 0 }` or `entity.world_position.y = 5` |
-| `entity.world_rotation` | World-space rotation in degrees (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` or `entity.world_rotation.y = 90` |
-| `entity.world_scale` | World-space scale (read-only). | `local s = entity.world_scale` |
-| `entity.forward` | Normalized forward direction vector (read-only). | `local f = entity.forward` |
-| `entity.right` | Normalized right direction vector (read-only). | `local r = entity.right` |
-| `entity.up` | Normalized up direction vector (read-only). | `local u = entity.up` |
-| `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
-| `entity.collider.shape` | Collision shape (string). Valid values: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
-| `entity.collider.friction` | Friction coefficient (number). | `entity.collider.friction = 0.5` |
-| `entity.collider.restitution` | Bounciness (0 = no bounce, 1 = perfect bounce). | `entity.collider.restitution = 0.3` |
-| `entity.collider.is_trigger` | Whether the collider is a trigger (detects overlap without blocking). | `entity.collider.is_trigger = true` |
-| `entity.collider.offset` | Local offset `{ x, y, z }` relative to the entity Transform. | `entity.collider.offset.x = 1.0` |
-| `entity.collider.rotation` | Local rotation `[x, y, z]` in degrees (Euler, YXZ order). | `entity.collider.rotation = { 0, 45, 0 }` |
-| `entity.collider.scale` | Local scale multiplier `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
-| `entity.collider.contact_offset` | Empty margin around the collider (meters). Default 0.01. | `entity.collider.contact_offset = 0.1` |
-| `entity.light` | Sub-table of the Light component. Exposes `color`, `intensity` and `range` (range applies to point, spot and area lights). | `entity.light.intensity = 2.0` |
-| `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
-| `entity.physics.body_type` | Body type (string). Valid values: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
-| `entity.physics.mass` | Mass in kg (minimum 0.01). | `entity.physics.mass = 5.0` |
-| `entity.physics.use_gravity` | Whether gravity applies (boolean). | `entity.physics.use_gravity = true` |
-| `entity.physics.pushable` | Whether other bodies can push this one (boolean). | `entity.physics.pushable = false` |
-| `entity.physics.freeze_rotation` | Lock rotation per axis `[x, y, z]` (boolean array). | `entity.physics.freeze_rotation = { false, true, false }` |
+| `entity.name` | エンティティ名 (読み書き)。 | `entity.name = "Player"` |
+| `entity.id` | 一意の識別子。 | `local id = entity.id` |
+| `entity.position` | 位置 (読み書き)。完全なテーブル `{x, y, z}` と軸ごとの変更をサポート。 | `entity.position = { x = 0, y = 5, z = 0 }` または `entity.position.y = 5` |
+| `entity.rotation` | 回転 (読み書き)。完全なテーブル `{x, y, z}` と軸ごとの変更をサポート。 | `entity.rotation = { x = 0, y = 90, z = 0 }` または `entity.rotation.y = 90` |
+| `entity.scale` | スケール (読み書き)。完全なテーブル `{x, y, z}` と軸ごとの変更をサポート。 | `entity.scale = { x = 2, y = 2, z = 2 }` または `entity.scale.x = 2` |
+| `entity.world_position` | ワールド空間の位置 (読み書き)。完全なテーブル `{x, y, z}` と軸ごとの変更をサポート。 | `entity.world_position = { x = 0, y = 5, z = 0 }` または `entity.world_position.y = 5` |
+| `entity.world_rotation` | ワールド空間の回転 (度、読み書き)。完全なテーブル `{x, y, z}` と軸ごとの変更をサポート。 | `entity.world_rotation = { x = 0, y = 90, z = 0 }` または `entity.world_rotation.y = 90` |
+| `entity.world_scale` | ワールド空間のスケール (読み取り専用)。 | `local s = entity.world_scale` |
+| `entity.forward` | 正規化された forward 方向ベクトル (読み取り専用)。 | `local f = entity.forward` |
+| `entity.right` | 正規化された right 方向ベクトル (読み取り専用)。 | `local r = entity.right` |
+| `entity.up` | 正規化された up 方向ベクトル (読み取り専用)。 | `local u = entity.up` |
+| `entity.collider` | Collider コンポーネントのサブテーブル (読み書き)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | 衝突形状 (文字列)。有効な値: `"box"`、`"sphere"`、`"capsule"`、`"mesh"`、`"plane"`。 | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | 摩擦係数 (数値)。 | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | 反発 (0 = 反発なし、1 = 完全反発)。 | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | コライダーがトリガーか (重なりをブロックせずに検出)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | エンティティの Transform に対するローカルオフセット `{ x, y, z }`。 | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | ローカル回転 `[x, y, z]` (度、Euler、YXZ 順)。 | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | ローカルスケール乗数 `{ x, y, z }`。 | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | コライダー周囲の空マージン (メートル)。デフォルト 0.01。 | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Light コンポーネントのサブテーブル。`color`、`intensity`、`range` を公開 (range は point、spot、area ライトに適用)。 | `entity.light.intensity = 2.0` |
+| `entity.physics` | Physics コンポーネントのサブテーブル。 | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | ボディタイプ (文字列)。有効な値: `"dynamic"`、`"static"`、`"kinematic"`。 | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | 質量 (kg、最小 0.01)。 | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | 重力が適用されるか (ブール)。 | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | 他のボディがこれを押せるか (ブール)。 | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | 軸ごとの回転ロック `[x, y, z]` (ブール配列)。 | `entity.physics.freeze_rotation = { false, true, false }` |
 
-## Time (`time`)
+## 時間 (`time`)
 
-| Variable / property | Description | Example |
+| 変数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
-| `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
+| `time.delta` | フレームのデルタ (秒)。 | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Play モード開始からの累積時間。 | `log.info(tostring(time.elapsed))` |
 
-## Texture (`entity.texture`)
+## テクスチャ (`entity.texture`)
 
-| Variable / property | Description | Example |
+| 変数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `entity.texture.wrap_mode` | Texture mapping mode (string). Valid values: `"repeat"` and `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
-| `entity.texture.uv_tiling` | UV tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
-| `entity.texture.uv_offset` | UV offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
-| `entity.texture.uv_rotation` | UV rotation in degrees (number). | `entity.texture.uv_rotation = 45` |
+| `entity.texture.wrap_mode` | テクスチャマッピングモード (文字列)。有効な値: `"repeat"` と `"clamp"`。 | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV タイリング (x, y)。 | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV オフセット (x, y)。 | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV 回転 (度、数値)。 | `entity.texture.uv_rotation = 45` |
 
-Animated UV scroll in `update(dt)`:
+`update(dt)` でのアニメーション UV スクロール:
 
 ```lua
 function update(dt)
@@ -725,35 +724,33 @@ end
 
 ## UI 2D (`entity.ui`)
 
-| Variable / property | Description | Example |
+| 変数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `entity.ui.presence` | Presence of the UI element (string). Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `entity.ui.presence = "Incidental"` |
-| `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
-| `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
-| `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
-| `entity.ui.alignment` | Text alignment (string). | `entity.ui.alignment = "center"` |
-| `entity.ui.layer` | Render layer (number). | `entity.ui.layer = 2` |
-| `entity.ui.visible` | Visibility (boolean). | `entity.ui.visible = true` |
-| `entity.ui.enabled` | Enabled (boolean). | `entity.ui.enabled = false` |
-| `entity.ui.background_color` | Background color (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
-| `entity.ui.border_color` | Border color (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
-| `entity.ui.tint_color` | Tint color (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
-| `entity.ui.color` | Main color (r, g, b, a). | `entity.ui.color.b = 1.0` |
-| `entity.ui.border_width` | Border width (number). | `entity.ui.border_width = 2.0` |
-| `entity.ui.corner_radius` | Corner radius (number). | `entity.ui.corner_radius = 4.0` |
-| `entity.ui.font_size` | Font size (number). | `entity.ui.font_size = 16.0` |
+| `entity.ui.presence` | UI 要素のプレゼンス (文字列)。有効な値: `"Incidental"` (HUD) と `"Diegetic"` (3D 世界)。 | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | 表示テキスト (文字列)。 | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | ローカライズ可能なテキストキー (文字列)。 | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | テクスチャパス (文字列)。 | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | テキスト配置 (文字列)。 | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | レンダーレイヤー (数値)。 | `entity.ui.layer = 2` |
+| `entity.ui.visible` | 可視性 (ブール)。 | `entity.ui.visible = true` |
+| `entity.ui.enabled` | 有効 (ブール)。 | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | 背景色 (r, g, b, a)。 | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | 枠色 (r, g, b, a)。 | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | ティント色 (r, g, b, a)。 | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | メイン色 (r, g, b, a)。 | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | 枠の太さ (数値)。 | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | 角の丸み半径 (数値)。 | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | フォントサイズ (数値)。 | `entity.ui.font_size = 16.0` |
 
 ## Transform 2D (`entity.transform2d`)
 
-| Variable / property | Description | Example |
+| 変数 / プロパティ | 説明 | 例 |
 |---|---|---|
-| `entity.transform2d.position` | 2D position (x, y). | `entity.transform2d.position.x = 100` |
-| `entity.transform2d.size` | 2D size (x, y). | `entity.transform2d.size.y = 40` |
-| `entity.transform2d.rotation` | Rotation in degrees (number). | `entity.transform2d.rotation = 45` |
+| `entity.transform2d.position` | 2D 位置 (x, y)。 | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D サイズ (x, y)。 | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | 度単位の回転 (数値)。 | `entity.transform2d.rotation = 45` |
 
-> The declarative UI variables (`visible`, `background_color`, `text`, etc.) are declared without the `entity.ui.` prefix in the header of a UI script and are documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`).
-
-
+> UI 宣言的変数 (`visible`、`background_color`、`text` など) は UI スクリプトのヘッダで `entity.ui.` プレフィックスなしに宣言され、**Lua 関数リファレンス** 章 (`## Variables declarativas de UI`) で文書化されています。
 
 
 
@@ -761,49 +758,51 @@ end
 
 
 
-Once your game works in Play mode in the editor, turning it into a standalone executable for distribution takes just a few seconds.
 
-## 1. How to export your project
 
-1. Open your project in the visual editor (`Zenith.exe`, GameDitor).
-2. In the top bar, go to **File → Export…**.
-3. Choose a clean destination folder and confirm the export.
+エディタの Play モードでゲームが動いたら、配布用のスタンドアロン実行ファイルに変えるのは数秒で済みます。
 
-**Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+## 1. プロジェクトのエクスポート方法
 
-## 1.1 Game configuration (zen.config)
+1. ビジュアルエディタ (`Zenith.exe`、GameDitor) でプロジェクトを開きます。
+2. 上部バーから **File → Export…** に進みます。
+3. クリーンな宛先フォルダを選び、エクスポートを確認します。
 
-Click the **gear icon** in the editor to open the game configuration panel (`zen.config`):
+**インスタントエクスポート:** エディタの実行ファイルの隣に `gn-runtime.exe` がある場合 (公式ダウンロードにデフォルトで含まれます)、エクスポートはプリコンパイル済み runtime をコピーし、シーンとアセットを 1 秒未満でパッケージ化します。マシンに Rust やコンパイラをインストールする必要はありません。
 
-- **Executable name** (`.exe`).
-- **Window title**.
-- **Icon** (`.ico`).
-- **Window mode:** `Windowed`, `Maximized`, `BorderlessFullscreen` or `Fullscreen`.
-- **Resolution** and **starting scene**.
+## 1.1 ゲーム設定 (zen.config)
 
-## 1.2 Export wizard
+エディタの **歯車アイコン** をクリックしてゲーム設定パネル (`zen.config`) を開きます:
 
-The new **Export wizard** lets you:
+- **実行ファイル名** (`.exe`)。
+- **ウィンドウタイトル**。
+- **アイコン** (`.ico`)。
+- **ウィンドウモード:** `Windowed`、`Maximized`、`BorderlessFullscreen`、`Fullscreen`。
+- **解像度** と **開始シーン**。
 
-- **Select scenes** to include in the export.
-- Choose the packaging mode:
-  - **Binary package** (`game.zpak`) — default, packs everything into a single binary.
-  - **Open folder** — keeps `scenes/` and `assets/` as loose files (useful for mods).
+## 1.2 エクスポートウィザード
 
-## 1.3 CLI tool `zenith`
+新しい **エクスポートウィザード** では:
 
-A command-line tool (`zenith`) ships alongside the editor for scripting and automation:
+- エクスポートに含める **シーンを選択** できます。
+- パッケージングモードを選べます:
+  - **バイナリパッケージ** (`game.zpak`) — デフォルト、すべてを 1 つのバイナリにパック。
+  - **オープンフォルダ** — `scenes/` と `assets/` をルーズファイルのまま保持 (mod に便利)。
 
-- `zenith create` — create a new entity.
-- `zenith move` — move an entity.
-- `zenith rotate` — rotate an entity.
-- `zenith scale` — scale an entity.
-- `zenith list` — list entities in a scene.
-- `zenith inspect` — inspect an entity or component.
+## 1.3 CLI ツール `zenith`
 
-## 2. Structure of the exported game
+スクリプティングと自動化用のコマンドラインツール (`zenith`) がエディタに同梱されています:
 
-In the destination folder a clean structure is generated, ready to compress into a `.zip` and share:
+- `zenith create` — 新しいエンティティを作成。
+- `zenith move` — エンティティを移動。
+- `zenith rotate` — エンティティを回転。
+- `zenith scale` — エンティティをスケール。
+- `zenith list` — シーン内のエンティティを一覧。
+- `zenith inspect` — エンティティまたはコンポーネントを検査。
+
+## 2. エクスポートされたゲームの構造
+
+宛先フォルダに、`.zip` に圧縮して共有できるクリーンな構造が生成されます:
 
 ```text
 MyGameExported/
@@ -818,10 +817,10 @@ MyGameExported/
    └─ scripts/         # Lua scripts of the game
 ```
 
-## 3. Distribution and Mod Support
+## 3. 配布と Mod サポート
 
-- **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
-- **Automatic texture compression:** textures are pre-compressed to BC1 (opaque, 8× VRAM savings) or BC3 (transparent, 4× VRAM savings) and packed as `.ztex` inside `game.zpak`, so the exported game starts instantly and uses far less video memory.
-- **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
-- **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
-- **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.
+- **外部依存なし:** エンドユーザーは Vulkan 1.3 互換 PC で `MyGame.exe` をダブルクリックするだけで済みます (追加インストーラ不要)。
+- **自動テクスチャ圧縮:** テクスチャは BC1 (不透明、VRAM 8× 節約) または BC3 (透明、VRAM 4× 節約) に事前圧縮され、`game.zpak` 内に `.ztex` としてパックされるため、エクスポートされたゲームは即座に起動し、ビデオメモリを大幅に節約します。
+- **Mod フレンドリー:** 実行ファイルの隣に標準フォルダとして `scenes/` と `assets/` を保持することで、許可すればコミュニティがレベル、テクスチャ、Lua スクリプトを簡単に改変できます。
+- **ウィンドウタイトル:** エクスポート時、実行ファイルのウィンドウタイトルは自動的に開始シーンの名前になります (開発プロジェクトの内部名の代わりに)。
+- **`gn-runtime` のネイティブ相互作用:** すべてのマウス相互作用、2D/3D UI、カーソルキャプチャがエクスポートされた runtime でネイティブに動作します。

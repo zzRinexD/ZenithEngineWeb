@@ -1,0 +1,133 @@
+---
+title: Lua 関数リファレンス
+description: 'Zenith Engine の Lua から利用できる関数と変数の完全カタログ。'
+---
+
+この章は Zenith Engine の Lua スクリプトから利用できる関数と変数の完全カタログです。各エントリはそれが何をするかと最小限の使用例を示します。
+
+## ライフサイクル
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `start()` | Play モード開始時に一度だけ呼ばれます。状態の初期化に最適です。 | `function start() isolation(2) end` |
+| `on_hover_enter()` | カーソルがエンティティに入るとき (UI)。 | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | カーソルがエンティティから出るとき (UI)。 | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | エンティティが押されたとき (UI)。 | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | エンティティが離されたとき (UI)。 | `function on_released() log.info("released") end` |
+| `on_click()` | エンティティがクリックされたとき (UI)。 | `function on_click() log.info("click") end` |
+| `on_focus()` | エンティティがフォーカスを得たとき (UI)。 | `function on_focus() log.info("focus") end` |
+| `on_blur()` | エンティティがフォーカスを失ったとき (UI)。 | `function on_blur() log.info("blur") end` |
+| `update(dt)` | フレームごとに一度呼ばれます。移動、入力、ゲームロジックに使います。 | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | 物理の固定ステップ (1/60 秒) ごとに呼ばれます。物理と安定した動きに使います。 | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | 固体接触が始まったとき。 | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | 固体接触が終わったとき。 | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | トリガーに入ったとき。 | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | トリガーを出たとき。 | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | `entity:send(message, data)` を受信したとき。 | `function on_message(message, data) if message == "open" then ... end end` |
+
+## セキュリティ
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `isolation(0..4)` | 入力レベルを設定: 0 ハーメティック (デフォルト)、4 オープン。 | `isolation(2)` |
+| `reach(0..2)` | 出力レベルを設定: 0 は相互作用しない、1 は宛先の isolation を尊重、2 は無視。 | `reach(1)` |
+
+## エンティティ (`entity`)
+
+| 関数 / プロパティ | 説明 | 例 |
+|---|---|---|
+| `entity.position` | エンティティの位置 (テーブル `{x, y, z}`)。 | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | エンティティの回転 (度単位のテーブル `{x, y, z}`)。 | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | エンティティのスケール (テーブル `{x, y, z}`)。 | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | 他のスクリプトへの参照を取得 (isolation/reach に従う)。 | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | 他のエンティティに非結合メッセージを送信。 | `entity:send("open", "Lever")` |
+
+## 物理 (`physics`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | 線形速度を設定。 | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | 現在の速度を返す。 | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | 即時インパルスを適用。 | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | 継続的な力を適用。 | `physics.apply_force(0, 0, 10)` |
+
+## オーディオ (`audio`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `audio.play(path[, volume])` | 一度再生 (2D)。 | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | ループ (2D)。 | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | 固定ワールド位置で再生 (3D)。 | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | エンティティに紐づけて一度再生 (3D)。 | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | エンティティに紐づけてループ (3D)。 | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | チャンネルを一時停止 (位置を保持)。 | `audio.pause(channel_id)` |
+| `audio.resume(id)` | 一時停止したチャンネルを再開。 | `audio.resume(channel_id)` |
+| `audio.stop(id)` | チャンネルを停止。 | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | ライブで音量を変更 (0..1)。 | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | すべてのチャンネルを停止。 | `audio.stop_all()` |
+
+## 入力 (`input`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `input.is_key_down(key)` | キーが今押されているか? 有効なキー: 単一の文字/数字 (`"w"`、`"a"`、`"1"`)、`"space"`、`"shift"`、`"control"`/`"ctrl"`、`"up"`/`"arrowup"`、`"down"`/`"arrowdown"`、`"left"`/`"arrowleft"`、`"right"`/`"arrowright"`、`"enter"`/`"return"`、`"escape"`/`"esc"`、`"tab"`、`"backspace"`。 | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | このフレームでキーが押されたか? `is_key_down` と同じ有効キー。 | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | 移動軸 (-1..1)。 | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | 前フレームからのマウス移動量。 | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | マウスボタンが押されているか? 有効なボタン: `"left"` (デフォルト)、`"right"`、`"middle"`。 | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | カーソルをウィンドウ中央にロック (`true`、デフォルト非表示) または解放 (`false`)。オービタル/FPS カメラに最適。エディタでは F6 で一時停止または Esc で停止するとカーソルは自動解放されます。 | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | カーソルが現在キャプチャされている場合 `true` を返す。 | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | システムポインタを明示的に表示 (`true`) または非表示 (`false`)。 | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | システムポインタが表示されている場合 `true` を返す。 | `local vis = input.is_cursor_visible()` |
+
+## ワールド (`world`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `world.find(name)` | 名前でエンティティを検索; エンティティまたは `nil` を返す。 | `local door = world.find("MainDoor")` |
+
+## UI 宣言的変数 (スクリプトヘッダで `ui.` プレフィックスなしで宣言)
+
+これらの変数は `.lua` ファイルのトップレベル (関数外) で **`ui.` プレフィックスなし**で宣言されます。例: `background_color = { r = 0.14, ... }`。関数内では `ui.` プレフィックスで読み書きされます。例: `ui.background_color`。Inspector と同期されます。
+
+| 変数 (ヘッダ) | 関数内でのアクセス | 説明 |
+|---|---|---|
+| `visible` | `ui.visible` | 要素の表示/非表示。 |
+| `enabled` | `ui.enabled` | 要素が入力を受け取るか。 |
+| `position` | `ui.position` | ピクセル単位の位置 `{ x, y }`。 |
+| `size` | `ui.size` | ピクセル単位のサイズ `{ width, height }`。 |
+| `rotation` | `ui.rotation` | 度単位の回転。 |
+| `layer` | `ui.layer` | 描画/インタラクション順序 (1..∞)。 |
+| `clip_children` | `ui.clip_children` | 子要素のはみ出しをクリップ。 |
+| `background_color` | `ui.background_color` | 背景 RGBA `{ r, g, b, a }` または `{ r = ..., g = ..., b = ..., a = ... }`、0..1。 |
+| `border_color` | `ui.border_color` | 枠 RGBA。 |
+| `border_width` | `ui.border_width` | 枠の太さ (ピクセル)。 |
+| `corner_radius` | `ui.corner_radius` | 角の丸み半径 (ピクセル)。 |
+| `text` | `ui.text` | テキスト内容。 |
+| `font_size` | `ui.font_size` | フォントサイズ (ピクセル)。 |
+| `color` | `ui.color` | テキスト色 RGBA。 |
+| `alignment` | `ui.alignment` | テキスト配置 (`"center"`、`"left"`、`"right"`)。 |
+| `anchor` | `ui.anchor` | アンカーポイント名 (`"top_left"`、`"center"`、...) またはテーブル `{ x, y }`。 |
+| `dock` | `ui.dock` | ドッキング辺 (`"none"`、`"top"`、`"bottom"`、`"left"`、`"right"`、`"fill"`)。 |
+| `tab_stop` | `ui.tab_stop` | Tab でフォーカスを受け取れるか。 |
+| `tab_index` | `ui.tab_index` | Tab ナビゲーション順序。 |
+| `presence` | `ui.presence` | UI 要素のプレゼンス (`"Incidental"` HUD または `"Diegetic"` 3D 世界)。 |
+| `text_key` | `ui.text_key` | ローカライズ可能なテキストキー。 |
+| `texture` | `ui.texture` | テクスチャパス。 |
+| `tint_color` | `ui.tint_color` | ティント色 (r, g, b, a)。 |
+
+> スクリプトヘッダ (関数外) では `ui.` プレフィックスなしで宣言: `background_color = { r = 0.14, ... }`。イベントハンドラ内 (`on_hover_enter`、`on_click` など) では `ui.` プレフィックスで読み書き: `ui.background_color = { ... }`。他のエンティティからは `entity.ui.background_color` を使います。
+
+## Log (`log`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `log.info(text)` | 情報メッセージ。 | `log.info("Hello")` |
+| `log.warn(text)` | 警告。 | `log.warn("Caution")` |
+| `log.error(text)` | エラー。 | `log.error("Failure")` |
+
+## ゲーム (`game`)
+
+| 関数 | 説明 | 例 |
+|---|---|---|
+| `game.quit()` | エディタに Play モード停止を要求。 | `game.quit()` |

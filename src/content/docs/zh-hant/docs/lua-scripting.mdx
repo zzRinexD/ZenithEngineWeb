@@ -1,0 +1,30 @@
+---
+title: Lua 腳本
+description: '每個 Script 擁有自己的 Lua 5.4 VM：生命週期、公開變數與實體控制。'
+---
+
+每個實體的 `Script` 組件都在獨立的虛擬機中執行自己的 Lua 5.4 代碼。這樣，一個 `.lua` 檔案不會意外與另一個衝突，且各自擁有自己的環境與狀態。
+
+## 1. 執行架構
+
+- 每個 `Script` 擁有 **自己的 Lua 5.4 虛擬機**：`.lua` 檔案之間零意外衝突。
+- 腳本僅在 **Play 模式** (F5) 下運行：按 Esc (Stop) 會恢復場景並銷燬機器。
+
+## 2. 執行流程 (生命週期)
+
+- **`start()`：** Play 模式開始時調用一次。適合初始化狀態。
+- **`update(dt)`：** 每幀調用一次。用於移動、輸入與遊戲邏輯。
+- **`fixed_update(dt)`：** 每個固定物理步 (1/60 秒) 調用。用於物理與穩定移動。
+- **事件：** `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`、`on_message(message, data)`，以及 UI 事件 (`on_click` 等)。
+
+## 3. Inspector 中的公開變數
+
+- 腳本的公開變數 (頂部的數值、布爾與字符串字段) 會被自動檢測並顯示在 Inspector 中。
+- 可以在不觸碰代碼的情況下從編輯器調節：例如 `velocidad = 5.0` 或 `activo = true`。
+- 更改在 Play 模式期間實時應用，並記錄在撤銷/重做歷史中。
+
+## 4. 控制實體自身
+
+- 每個腳本都可以訪問 `entity` (其實體) 及其組件：`entity.position`、`entity.rotation`、`entity.scale`、`entity.collider`、`entity.light`、`entity.physics`。
+- 還可以訪問 `physics`、`input`、`audio`、`world`、`time`、`log`、`game` 等命名空間。
+- 變數與函式的完整目錄請參見 **變數參考** 與 **函式參考** 章節。

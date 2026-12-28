@@ -1,0 +1,94 @@
+---
+title: Lua 변수 레퍼런스
+description: 'Zenith Engine의 Lua에서 읽고 쓸 수 있는 변수와 속성의 완전한 카탈로그.'
+---
+
+이 장은 Zenith Engine의 Lua 스크립트에서 읽고 쓸 수 있는 변수와 속성의 완전한 카탈로그입니다. 각 항목은 그것이 무엇인지와 최소 사용 예를 보여줍니다.
+
+## 엔티티 (`entity`)
+
+벡터 (`position`, `rotation`, `scale`)는 Lua 테이블 `{x, y, z}`입니다; 전역 `Vec3` 타입은 없습니다. 테이블 전체를 할당하거나 각 축을 개별적으로 변경할 수 있습니다.
+
+| 변수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `entity.name` | 엔티티 이름 (읽기/쓰기). | `entity.name = "Player"` |
+| `entity.id` | 고유 식별자. | `local id = entity.id` |
+| `entity.position` | 위치 (읽기/쓰기). 완전한 테이블 `{x, y, z}`와 축별 변경을 지원. | `entity.position = { x = 0, y = 5, z = 0 }` 또는 `entity.position.y = 5` |
+| `entity.rotation` | 회전 (읽기/쓰기). 완전한 테이블 `{x, y, z}`와 축별 변경을 지원. | `entity.rotation = { x = 0, y = 90, z = 0 }` 또는 `entity.rotation.y = 90` |
+| `entity.scale` | 스케일 (읽기/쓰기). 완전한 테이블 `{x, y, z}`와 축별 변경을 지원. | `entity.scale = { x = 2, y = 2, z = 2 }` 또는 `entity.scale.x = 2` |
+| `entity.world_position` | 월드 공간 위치 (읽기/쓰기). 완전한 테이블 `{x, y, z}`와 축별 변경을 지원. | `entity.world_position = { x = 0, y = 5, z = 0 }` 또는 `entity.world_position.y = 5` |
+| `entity.world_rotation` | 월드 공간 회전 (도, 읽기/쓰기). 완전한 테이블 `{x, y, z}`와 축별 변경을 지원. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` 또는 `entity.world_rotation.y = 90` |
+| `entity.world_scale` | 월드 공간 스케일 (읽기 전용). | `local s = entity.world_scale` |
+| `entity.forward` | 정규화된 forward 방향 벡터 (읽기 전용). | `local f = entity.forward` |
+| `entity.right` | 정규화된 right 방향 벡터 (읽기 전용). | `local r = entity.right` |
+| `entity.up` | 정규화된 up 방향 벡터 (읽기 전용). | `local u = entity.up` |
+| `entity.collider` | Collider 컴포넌트의 서브테이블 (읽기/쓰기). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | 충돌 형태 (문자열). 유효한 값: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | 마찰 계수 (숫자). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | 반발 (0 = 반발 없음, 1 = 완벽한 반발). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | 콜라이더가 트리거인지 (블로킹 없이 겹침 감지). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | 엔티티 Transform에 대한 로컬 오프셋 `{ x, y, z }`. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | 로컬 회전 `[x, y, z]` (도, Euler, YXZ 순서). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | 로컬 스케일 승수 `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | 콜라이더 주위의 빈 여백 (미터). 기본 0.01. | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Light 컴포넌트의 서브테이블. `color`, `intensity`, `range` 노출 (range는 point, spot, area 라이트에 적용). | `entity.light.intensity = 2.0` |
+| `entity.physics` | Physics 컴포넌트의 서브테이블. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | 바디 타입 (문자열). 유효한 값: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | 질량 (kg, 최소 0.01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | 중력이 적용되는지 (불리언). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | 다른 바디가 이를 밀 수 있는지 (불리언). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | 축별 회전 잠금 `[x, y, z]` (불리언 배열). | `entity.physics.freeze_rotation = { false, true, false }` |
+
+## 시간 (`time`)
+
+| 변수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `time.delta` | 프레임 델타 (초). | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Play 모드 시작 이후 누적 시간. | `log.info(tostring(time.elapsed))` |
+
+## 텍스처 (`entity.texture`)
+
+| 변수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `entity.texture.wrap_mode` | 텍스처 매핑 모드 (문자열). 유효한 값: `"repeat"`와 `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV 타일링 (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV 오프셋 (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV 회전 (도, 숫자). | `entity.texture.uv_rotation = 45` |
+
+`update(dt)`에서의 애니메이션 UV 스크롤:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
+## UI 2D (`entity.ui`)
+
+| 변수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `entity.ui.presence` | UI 요소의 프레즌스 (문자열). 유효한 값: `"Incidental"` (HUD)와 `"Diegetic"` (3D 세계). | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | 표시 텍스트 (문자열). | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | 로컬라이즈 가능한 텍스트 키 (문자열). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | 텍스처 경로 (문자열). | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | 텍스트 정렬 (문자열). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | 렌더 레이어 (숫자). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | 가시성 (불리언). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | 활성화 (불리언). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | 배경색 (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | 테두리 색 (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | 틴트 색 (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | 메인 색 (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | 테두리 너비 (숫자). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | 모서리 반경 (숫자). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | 폰트 크기 (숫자). | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| 변수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `entity.transform2d.position` | 2D 위치 (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D 크기 (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | 도 단위 회전 (숫자). | `entity.transform2d.rotation = 45` |
+
+> UI 선언적 변수 (`visible`, `background_color`, `text` 등)는 UI 스크립트 헤더에서 `entity.ui.` 접두사 없이 선언되며, **Lua 함수 레퍼런스** 장 (`## Variables declarativas de UI`)에서 문서화됩니다.

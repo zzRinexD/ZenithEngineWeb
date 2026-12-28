@@ -1,13 +1,13 @@
-Zenith Engine is an open-source, lightweight, high-performance 3D game engine built from scratch in Rust and Vulkan with a clear goal: let you make games without fighting the engine. It is open-source software under the **MIT License**: 100% free, with no royalties, for both personal and commercial projects.
+Zenith Engine 是一個開源、輕量、高效能的 3D 遊戲引擎，從零用 Rust 與 Vulkan 構建，目標明確：讓你做遊戲時不必與引擎搏鬥。它是 **MIT 許可證**下的開源軟件：100% 免費，無版稅，適用於個人與商業項目。
 
-Instead of dragging along decades of inherited tooling, endless menus, or gigabytes of unnecessary dependencies, Zenith Engine bets on a clean, direct, and predictable architecture where every piece has a clear purpose.
+Zenith Engine 沒有拖着幾十年繼承的工具、無盡的菜單或數 GB 不必要的依賴，而是押注於乾淨、直接、可預測的架構，其中每一塊都有明確目的。
 
-## Core pillars
+## 核心支柱
 
-- **Scene and components (ECS encapsulated):** Everything starts empty as an entity and gains identity through explicit components (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entities can have parent-child hierarchy (`Parent`/`Children`) and names are unique per scene. The engine wraps `hecs` internally without exposing its types in the public API.
-- **Lua 5.4 scripting:** Scripts are components too. To give an entity behavior, you add a Script component and point it to the corresponding `.lua` file. From there you can write the logic for your scenes and interfaces quickly and safely, with bidirectional script isolation (`isolation` and `reach`).
-- **Pure Vulkan 1.3 rendering:** Fast 3D graphics with dynamic shadows (up to 8 lights, 4 casting shadows at once: directional, point, spot and area), glTF/GLB models, and an integrated 2D SDF pipeline, optimized to run smoothly even on modest hardware.
-- **Platforms:** Windows x64 (version 0.9-beta). Linux and Android are planned for future versions.
+- **場景與組件 (封裝的 ECS)：** 一切從空實體開始，通過顯式組件 (`Transform`、`MeshRenderer`、`Light`、`Camera`、`UI`、`Script`、`Collider`、`Physics`) 獲得身份。實體可以有父子層級 (`Parent`/`Children`)，名稱在場景內唯一。引擎內部封裝 `hecs`，不在公開 API 中暴露其類型。
+- **Lua 5.4 腳本：** 腳本也是組件。要給實體行爲，添加 Script 組件並指向對應的 `.lua` 檔案。從那裏你可以快速、安全地編寫場景與界面邏輯，具備雙向腳本隔離 (`isolation` 與 `reach`)。
+- **純 Vulkan 1.3 算繪：** 快速 3D 圖形，帶動態陰影 (最多 8 盞燈，同時 4 盞投射陰影：directional、point、spot、area)、glTF/GLB 模型與集成 2D SDF 管線，針對在 modest 硬件上流暢運行優化。
+- **平臺：** Windows x64 (版本 0.9-beta)。Linux 與 Android 計劃在未來版本支持。
 
 
 
@@ -17,27 +17,27 @@ Instead of dragging along decades of inherited tooling, endless menus, or gigaby
 
 
 
-## Installation
+## 安裝
 
-Zenith Engine ships as a ready-to-use package. You don't need to install any development tools or compile anything: just download, extract, and run. It is open-source software under the **MIT License** (100% free, no royalties, for personal and commercial projects).
+Zenith Engine 以即用包形式提供。你無需安裝任何開發工具或編譯任何東西：只需下載、解壓、運行。它是 **MIT 許可證**下的開源軟件 (100% 免費，無版稅，適用於個人與商業項目)。
 
-### Step by step
+### 逐步
 
-1. **Download the package.** Go to [zenithengine.vercel.app](https://zenithengine.vercel.app) (or to the GitHub releases page) and click the **Download** button. A `.zip` file with everything you need will be downloaded.
-2. **Find the file.** Open the folder where the `.zip` was saved (usually the Downloads folder).
-3. **Extract the contents.** Right-click the `.zip` file and choose the extract option (for example, "Extract here" or "Extract to..."). A new folder will be created with the package contents.
-4. **Open the new folder.** Enter the folder that was created when extracting.
-5. **Run Zenith Engine.** Inside that folder you'll find the `Zenith.exe` file. Double-click it to open the engine.
-6. **Done.** Zenith Engine will open and you can start creating.
+1. **下載包。** 訪問 [zenithengine.vercel.app](https://zenithengine.vercel.app) (或 GitHub releases 頁面) 並點擊 **下載** 按鈕。將下載一個包含所需全部內容的 `.zip` 檔案。
+2. **找到檔案。** 打開保存 `.zip` 的檔案夾 (通常爲下載檔案夾)。
+3. **解壓內容。** 右鍵 `.zip` 檔案並選擇解壓選項 (例如「解壓到此處」或「解壓到...」)。將創建一個包含包內容的新檔案夾。
+4. **打開新檔案夾。** 進入解壓時創建的檔案夾。
+5. **運行 Zenith Engine。** 在該檔案夾中你會找到 `Zenith.exe` 檔案。雙擊它打開引擎。
+6. **完成。** Zenith Engine 將打開，你可以開始創建。
 
-> If Windows shows a security warning when running, choose "More info" → "Run anyway".
+> 若 Windows 在運行時顯示安全警告，選擇「更多資訊」→「仍要運行」。
 
-## Minimum requirements
+## 最低要求
 
-- **GPU compatible with Vulkan 1.3** (with an up-to-date driver).
-- **Windows x64** (version 0.9-beta).
+- **支持 Vulkan 1.3 的 GPU** (驅動需更新)。
+- **Windows x64** (版本 0.9-beta)。
 
-> The package is self-contained: no additional runtimes or external dependencies are required.
+> 包是自包含的：無需額外運行時或外部依賴。
 
 
 
@@ -47,64 +47,64 @@ Zenith Engine ships as a ready-to-use package. You don't need to install any dev
 
 
 
-Before we talk about Lua code or physics, it's worth orienting yourself inside the editor window. Here's how the interface is organized, how to move the camera and what each piece does, so you can work without getting lost.
+在討論 Lua 代碼或物理之前，先熟悉編輯器窗口很有幫助。
 
-## Anatomy of the interface (4 panels + status bar)
+## 界面構成 (4 個面板 + 狀態欄)
 
-GameDitor distributes the window fixed into five zones: the menu bar on top, the Hierarchy on the left, the Components/Inspector on the right, the Viewport in the center and the Explorer only below the Viewport. At the bottom there is also a status bar.
+GameDitor 將窗口固定分爲五個區域：頂部菜單欄、左側層級、右側組件/Inspector、中央 Viewport，以及僅位於 Viewport 下方的 Explorer。底部還有狀態欄。
 
-- **Menu bar (top):** application commands (File, etc.).
-- **Hierarchy (left):** the tree of active entities in the current scene. Lets you follow parent-child relations, create entities (empty, folder, camera, UI entity, Cube, Sphere, Capsule, Plane and Light) and rename or delete them.
-- **Explorer (bottom, under the Viewport):** real file browser for your project's folders (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) and quick creation of primitive prefabs (Cube, Sphere, Capsule, Plane).
-- **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
-- **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
+- **菜單欄 (頂部)：** 應用命令 (檔案等)。
+- **層級 (左側)：** 當前場景中活動實體的樹。可跟蹤父子關係、創建實體 (空、檔案夾、相機、UI 實體、立方體、球體、膠囊、平面、燈光) 並重命名或刪除。
+- **Explorer (下方，Viewport 之下)：** 項目檔案夾的真實檔案瀏覽器 (`scenes/`、`assets/models/`、`textures/`、`audio/`、`scripts/`)，以及快速創建基本體 prefab (立方體、球體、膠囊、平面)。
+- **組件 / Inspector (右側)：** 所選實體的可編輯屬性 (Transform、Mesh、Texture、Collider、Physics、Light、Camera、UI、Script)，帶完整撤銷/重做歷史 (`Ctrl+Z` / `Ctrl+Y`)。
+- **Viewport (中央)：** 實時工作區，頂部有切換網格、碰撞與 UI 預覽的開關。
 
-## Viewport display toggles
+## Viewport 顯示開關
 
-The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
+Viewport 頂部欄提供保存在 `game.zenproj` 中的可見性開關：
 
-- **Collisions** — show/hide collider gizmos.
-- **UI** — show/hide UI entities.
-- **Logical entities** — show/hide non-renderable (logic-only) entities.
-- **Lighting** — toggle scene lighting.
-- **Grid** — show/hide the work grid.
+- **Collisions** — 顯示/隱藏碰撞體 gizmo。
+- **UI** — 顯示/隱藏 UI 實體。
+- **Logical entities** — 顯示/隱藏不可算繪 (僅邏輯) 的實體。
+- **Lighting** — 切換場景光照。
+- **Grid** — 顯示/隱藏工作網格。
 
-## Integrated console
+## 集成控制檯
 
-The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
+底部面板在 **Explorer** 與 **Console** 之間切換；進入 Play 模式 (F5) 時自動切換到 Console。Console 有兩個標籤頁：
 
-- **Errors / Logs:** cards with filters (All, Warnings, Errors, Info), a search box, an expandable stack traceback and an **Open in editor** button that jumps straight to the offending line in the `.lua` file.
-- **Terminal:** a real system terminal (PowerShell / bash) with direct access to the `zenith` CLI executable.
+- **Errors / Logs：** 帶過濾器 (All、Warnings、Errors、Info) 的卡片、搜索框、可展開的棧回溯，以及 **Open in editor** 按鈕，直接跳轉到 `.lua` 檔案中的問題行。
+- **Terminal：** 真實的系統終端 (PowerShell / bash)，可直接訪問 `zenith` CLI 可執行檔案。
 
-## Navigation and manipulation in the Viewport
+## Viewport 中的導航與操作
 
-- **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:
-  - `W` / `S`: forward / back.
-  - `A` / `D`: move left / right.
-  - `Space`: up; `Ctrl` or `C`: down.
-  - `Shift`: faster.
-  - While the right button is held, drag with the mouse to rotate the camera.
+- **自由相機：** 在 Viewport 上按住 `Right-click` (不鬆開) 以捕獲相機。用按鍵移動與改變視角：
+  - `W` / `S`：前進 / 後退。
+  - `A` / `D`：左移 / 右移。
+  - `Space`：上；`Ctrl` 或 `C`：下。
+  - `Shift`：更快。
+  - 按住右鍵時拖動鼠標旋轉相機。
+- **交互式 gizmo：** 世界中的 3D 對象與屏幕上的 2D UI 實體上，gizmo 允許移動、旋轉與縮放。點擊 gizmo 以作用於對應對象。
+- **Local / Global space：** Inspector 提供 Local/Global 切換，以在區域或世界空間中編輯子實體；3D gizmo 在相同空間工作。
 
-- **Interactive gizmos:** on 3D objects in the world and on 2D UI entities on screen, the gizmos let you move, rotate and scale. Click on a gizmo to act on the corresponding object.
-- **Local / Global space:** the Inspector exposes a Local/Global toggle to edit child entities in local or world space; the 3D gizmos operate in the same space.
+## Play 模式與即時測試
 
-## Play mode and instant testing
+- **F5 (Play)：** 在編輯器內即時啓動物理、音頻與 Lua 腳本。`F6` 暫停。
+- **Esc (Stop)：** 停止 Play 並精確恢復按下 Play 前的場景。
+- **Viewport 中的光標控制：** 當腳本調用 `input.set_cursor_locked(true)` 時，點擊 Viewport 內部捕獲光標並控制遊戲相機；按 `Esc` 釋放而不停止模擬。當遊戲不鎖定光標時，它保持自由以與 UI 交互，你仍可在遊戲運行時在 Viewport 內按住右鍵拖動，用自由相機檢視場景。
+- **GPU 自動保存 (Edit 模式)：** 在 Edit 模式下，Viewport 在空閒時進入自動 GPU 節約，並在 Inspector、層級或 `zenith` CLI 發生任何更改時即時刷新。
 
-- **F5 (Play):** starts physics, audio and Lua scripts instantly inside the editor. Press `F6` to pause.
-- **Esc (Stop):** stops the play and restores the scene exactly as it was before pressing Play.
-- **Cursor control in the Viewport:** when a script calls `input.set_cursor_locked(true)`, click inside the Viewport to capture the cursor and control the game camera; press `Esc` to release it without stopping the simulation. When the game does not lock the cursor, it stays free to interact with the UI, and you can still hold right-drag inside the Viewport to inspect the scene with the free camera while the game runs.
-- **GPU auto-save (Edit mode):** in Edit mode the Viewport enters automatic GPU savings when idle and refreshes instantly on any change in the Inspector, the Hierarchy or via the `zenith` CLI.
+## 集成 Lua 代碼編輯器
 
-## Integrated Lua code editor
+項目內的每個 `.lua` 檔案 (例如 `scripts/` 或 `assets/scripts/` 檔案夾) 都在中央區域 (Viewport 旁邊) 以獨立標籤頁打開。
 
-Each `.lua` file in the project (for example, the ones in the `scripts/` or `assets/scripts/` folders) opens in its own tab in the central area, alongside the Viewport.
+- **代碼標籤頁：** 打開 `.lua` (在 Explorer 中雙擊，或通過層級菜單) 會顯示帶檔案名的標籤頁，若有未保存更改則帶點。標籤頁可通過關閉按鈕關閉。
+- **嵌入式編輯器：** 文本用鍵盤編輯 (Tab 插入四個空格，Enter 保持塊縮進)，語法高亮爲 Lua 令牌 (函式、表、數字等) 着色。
+- **保存：** `Ctrl+S` 將文檔保存到項目路徑，更新磁盤上的檔案。
+- **與 Inspector 同步 (Lua → Inspector/Viewport)：** 在集成代碼編輯器中寫入的更改僅在保存檔案 (`Ctrl+S`) 時應用到 Inspector 與實體變換，避免輸入時的意外更改。
+- **與 Inspector 同步 (Inspector/2D Gizmo → Lua)：** 在 Inspector 中修改變數或拖動 2D Gizmo 會更新 `.lua` 檔案並立即自動保存。
+- **UI 變換：** 若 `.lua` 定義了 2D UI 實體的變換 (位置、大小、旋轉)，這些字面量會在 Viewport 或 Inspector 中更改變換時自動重寫。
 
-- **Code tabs:** opening a `.lua` (double-click in the Explorer or via the Hierarchy menu) shows a tab with the file name and a dot if it has unsaved changes. The tab closes with its close button.
-- **Embedded editor:** text is edited with the keyboard (Tab inserts four spaces, Enter keeps the block indentation) and syntax highlighting colors Lua tokens (functions, tables, numbers, etc.).
-- **Save:** `Ctrl+S` saves the document to its project path, so the file on disk is updated.
-- **Sync with the Inspector (Lua → Inspector/Viewport):** changes written in the integrated code editor only apply to the Inspector and to the entity's transform when saving the file (`Ctrl+S`), avoiding accidental changes while you type.
-- **Sync with the Inspector (Inspector/2D Gizmo → Lua):** modifying a variable in the Inspector or dragging a 2D Gizmo updates the `.lua` file and saves it automatically instantly.
-- **UI transforms:** if a `.lua` defines transforms (position, size and rotation) for 2D UI entities, those literals are rewritten automatically when you change the transform in the Viewport or the Inspector.
 
 
 
@@ -113,41 +113,41 @@ Each `.lua` file in the project (for example, the ones in the `scripts/` or `ass
 
 
 
+Zenith Engine 的世界不是鬆散對象的集合：你看到的一切都是實體，而每個實體本質上是添加組件的空容器。
 
-A world in Zenith Engine is not a set of loose objects: every thing you see is an entity, and every entity is basically an empty container to which you add components.
+## 1. Single-Entity 原則 (ECS)
 
-## 1. The principle of Single-Entity (ECS)
+- 每個實體在場景中都從空開始：不存在單獨的「敵人」「燈光」或「UI 元素」類。差異在於它擁有的組件。
+- 標識組件：`Transform` (區域位置、旋轉與縮放)、`MeshRenderer` (mesh + 材質算繪)、`Light` (directional、point、spot、area 光)、`Camera` (場景相機)、`UI` (2D 實體) 和 `Script` (Lua 邏輯)。任意實體都可以添加 `Collider` (碰撞形狀) 與 `Physics` (剛體動力學)。
+- 沒有組件時，實體存在但不可見。
 
-- Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `MeshRenderer` (mesh + material rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` (collision shape) and `Physics` (rigid body dynamics) can be added to any entity.
-- Without components, the entity exists but does nothing visible.
+## 2. 父子層級與繼承
 
-## 2. Parent-Child Hierarchy and Inheritance
+- 關係通過 `Parent`/`Children` 管理；在編輯器中通過拖拽實體或從層級面板創建層級來建立。
+- 當子節點掛到父節點下，其變換在父節點的空間中解釋：子節點自動跟隨父節點的移動、旋轉與縮放。
+- 層級拒絕循環與自掛載；`remove_parent` 斷開子節點，`despawn` 遞歸銷燬實體及其後代。
+- 檔案夾 (空實體) 幫助組織大型場景並保持樹可讀。
+- 實體名稱在場景內嚴格唯一：創建或重命名實體爲已有名稱會被拒絕。
+- `Ctrl + D` 複製所選實體 (或檔案夾)，保持原始父級/檔案夾，並使用智能命名：`Plane` → `Plane 2` → `Plane 3`，`Player` → `Player (2)` → `Player (3)`。
+- 右鍵檔案夾可直接在其內「重命名」和「創建 prefab」。
 
-- Relations are managed with `Parent`/`Children`; in the editor they are created by dragging entities or creating hierarchy from the Hierarchy panel.
-- When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
-- The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
-- Folders (empty entities) help organize large scenes and keep the tree readable.
-- Entity names are strictly unique within a scene: creating or renaming an entity to an existing name is rejected.
-- `Ctrl + D` duplicates the selected entity (or folder) keeping its original parent/folder, with smart naming: `Plane` → `Plane 2` → `Plane 3`, and `Player` → `Player (2)` → `Player (3)`.
-- Right-clicking a folder offers Rename and Create prefab directly inside it.
+## 3. 三個座標空間
 
-## 3. The three coordinate spaces
+- **區域：** 實體自身的變換 (`Transform`)。
+- **父子/全域：** 與父節點的組合 (`Global = parent × local`，按拓撲順序，必要時帶父節點逆修正)。
+- 簡而言之：父節點的更改會傳播到跟隨它的子節點，因此層級將場景作爲一個整體移動。
 
-- **Local:** the entity's own transform (`Transform`).
-- **Parental/global:** the composition with the parent (`Global = parent × local`, in topological order, with a parent-inverse correction when needed).
-- In short: changes in a parent propagate to the children that follow it, so the hierarchy moves the scene as one piece.
+## 4. 光照與場景相機
 
-## 4. Lighting and scene cameras
+- 燈光有四種類型，可按實體選擇：**directional** (類似太陽的無限光，無衰減，區域空間 -Z 方向)、**point** (從其位置向所有方向發射，帶範圍)、**spot** (區域空間 -Z 周圍的錐體，帶度數的內角/外角加範圍) 和 **area** (區域 XY 平面邊長爲 `size` 的方形發射器，帶範圍)。每個燈光有顏色、強度和 `casts_shadow` 標誌。多個燈光可共存 (最多 8 盞)，其貢獻相加；動態陰影同時工作，但只有 **前 4 盞標記 `casts_shadow` 的燈光** 會投射 shadow map (其餘燈光無陰影)。
+- 活動相機 (`Camera`) 定義遊戲開始時玩家看到的內容。
+- **第一/第三人稱相機的實用提示：** 將 `Camera` (或空的 pivot 實體) 作爲玩家實體的 **直接子節點**。它會自動繼承玩家的位置與旋轉，從而無需跟隨腳本即可獲得第一/第三人稱相機。調整子節點的區域偏移 (例如眼睛高度 `0, 1.6, 0`) 來微調視圖。
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
-- Active cameras (`Camera`) define what the player sees when starting the game.
-- **Practical tip for first/third person cameras:** place the `Camera` (or an empty pivot entity) as a **direct child** of the player entity. It will automatically inherit the player's position and rotation, so you get a first- or third-person camera without writing any follow script. Adjust the child's local offset (for example `0, 1.6, 0` for eye height) to fine-tune the view.
+## 5. 場景檔案 (.zen)
 
-## 5. Scene files (.zen)
+- 場景以可讀文本 (JSON) 保存在 `scenes/` 中，因此你可以用任何文本編輯器編輯檔案。
+- 一個項目可以包含多個場景，每檔案一個。
 
-- Scenes are saved as readable text (JSON) inside `scenes/`, so you can edit the file with any text editor.
-- A single project can contain several scenes, one per file.
 
 
 
@@ -156,38 +156,38 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 
 
+組織好實體與層級之後，下一步是爲你的 3D 世界賦予視覺形態。
 
-After organizing entities and hierarchy, the next step is to give your 3D world visual form.
+## 1. 內置基本體
 
-## 1. Built-in primitives
+- **Cube、Sphere、Capsule、Plane：** 由引擎從代碼生成的幾何形狀；非常適合幾秒內原型化關卡。
+- 它們從「層級」面板創建並分配給 `MeshRenderer` 組件。
 
-- **Cube, Sphere, Capsule and Plane:** geometric shapes generated by the engine from code; ideal for prototyping levels in seconds.
-- They are created from the Hierarchy and assigned to the `MeshRenderer` component.
+## 2. 3D 模型導入 (glTF / GLB)
 
-## 2. 3D model import (glTF / GLB)
+- 將 `.glb` 或 `.gltf` 檔案放入 `assets/models/`。
+- 將模型分配給實體的 `MeshRenderer` 組件。
+- 一個模型可以包含多個基本體 (mesh)；全部都會在實體中實例化。
+- glTF 約定：右手座標系、`Y` 向上、UV 原點在左上。
 
-- Place `.glb` or `.gltf` files in `assets/models/`.
-- Assign the model to the `MeshRenderer` component of an entity.
-- A model can contain several primitives (meshes); all are instantiated in the entity.
-- glTF conventions: right-handed, `Y` up, UV origin at the top-left.
+## 3. 紋理與 VRAM 管理 (Texture)
 
-## 3. Textures and VRAM management (Texture)
+- 將圖片 (`.png`、`.jpg`) 應用到 mesh 的材質 (其 `Texture` 組件)。
+- 嵌入在 `.glb` 中的紋理也會被加載。
+- 紋理管理按內容 (哈希) 進行：如果 100 個對象共享同一紋理，它只會在 VRAM 中加載一次。
+- **高級 UV 映射：** Inspector 提供按紋理的 UV 控制:
+  - **映射模式：** `Repeat` 或 `Clamp`。
+  - **Tiling (U/V)：** 每個軸上的重複次數。
+  - **Offset (U/V)：** UV 座標的偏移。
+  - **UV 旋轉：** 以度爲單位的旋轉。
+- **自動 GPU 壓縮：** 導出時引擎將紋理壓縮爲原生 GPU 塊格式 — **BC1 用於不透明紋理 (VRAM 節省 8×)** 和 **BC3 用於帶透明的紋理 (VRAM 節省 4×)**。Mipmap 會被預生成，結果打包爲 `game.zpak` 內的 `.ztex`，因此 runtime 可直接加載到 VRAM，無需解壓且即時啓動。
 
-- Apply images (`.png`, `.jpg`) to the material of a mesh (its `Texture` component).
-- Textures embedded in a `.glb` are also loaded.
-- Texture management is by content (hash): if 100 objects share the same texture, it is loaded only once into VRAM.
-- **Advanced UV mapping:** the Inspector exposes per-texture UV controls:
-  - **Mapping mode:** `Repeat` or `Clamp`.
-  - **Tiling (U/V):** repetition count on each axis.
-  - **Offset (U/V):** displacement of the UV coordinates.
-  - **UV rotation:** rotation in degrees.
-- **Automatic GPU compression:** on export the engine compresses textures to native GPU block formats — **BC1 for opaque textures (8× VRAM savings)** and **BC3 for textures with transparency (4× VRAM savings)**. Mipmaps are pre-generated and the result is packed as `.ztex` inside `game.zpak`, so the runtime loads them directly into VRAM with no decompression and instant startup.
+## 4. 視覺優化
 
-## 4. Visual optimization
+- 使用合理的紋理尺寸：mipmap 會根據尺寸自動生成 (每維度的 mip 級別)，從而保持高幀率。
+- 複用相同的 mesh 和模型 (按內容鍵的加載會去重)。
+- 帶陰影的動態燈光 (最多 8 盞燈，同時 4 盞投射陰影) 帶來深度感，而不會產生過高開銷。
 
-- Use reasonable texture sizes: mipmaps are generated automatically from the size (mip levels per dimension), which keeps FPS high.
-- Reuse identical meshes and models (content-keyed loading deduplicates).
-- Dynamic lights with shadows (up to 8 lights, 4 casting shadows at once) for depth without excessive cost.
 
 
 
@@ -196,35 +196,35 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
 
 
 
+一旦世界被實體、模型和紋理填充，下一步就是給它們重量、重力、實體感與接觸檢測。
 
-Once the world is populated with entities, models and textures, the next step is to give them weight, gravity, solidity and contact detection.
+## 1. Zenith Engine 中物理的工作方式
 
-## 1. How physics works in Zenith Engine
+- 模擬以 **1/60 秒的固定步長** 推進，由 **Rapier 3D** 驅動，重力指向下 (9.81 m/s²)。
+- 物理與碰撞體分爲兩個不同的組件：`Collider` (碰撞形狀) 和 `Physics` (剛體動力學)。
+- `Collider` 定義形狀；`Physics` 組件定義它如何移動。
 
-- The simulation advances at a **fixed step of 1/60 s**, driven by **Rapier 3D**, with gravity pointing down (9.81 m/s²).
-- Physics and colliders are split into two distinct components: `Collider` (the collision shape) and `Physics` (the rigid-body dynamics).
-- The `Collider` defines the shape; the `Physics` component defines how it moves.
+## 2. Collider 組件 (碰撞形狀)
 
-## 2. The Collider component (collision shapes)
+- **快速解析形狀：** `Box` (單位立方體)、`Sphere` (單位球)、`Capsule` (直徑 0.5、高度 1.0)、`Mesh` (實體的 mesh、trimesh 或 convex hull) 和 `Plane` (有限 quad)。
+- 真實尺寸來自單位形狀乘以 `Transform` 的縮放。
+- **關鍵屬性：** `offset` (區域偏移)、`rotation`、`scale` (乘數)、`friction`、`restitution` (彈性) 和 `is_trigger` (不可見的檢測區域)。
+- **Trigger：** 檢測重疊而不阻擋移動；適合檢查點、陷阱或目標。
 
-- **Fast analytic shapes:** `Box` (unit cube), `Sphere` (unit sphere), `Capsule` (0.5 diameter and 1.0 height), `Mesh` (entity mesh, trimesh or convex hull) and `Plane` (finite quad).
-- The real size comes from multiplying the unit shape by the `Transform` scale.
-- **Key properties:** `offset` (local displacement), `rotation`, `scale` (multiplier), `friction`, `restitution` (bounciness) and `is_trigger` (invisible detection zone).
-- **Trigger:** detects overlap without blocking movement; ideal for checkpoints, traps or goals.
+## 3. Physics 組件 (剛體)
 
-## 3. The Physics component (rigid bodies)
+- **三種體類型：**
+  - `Dynamic`：受重力和力的影響。
+  - `Kinematic`：由代碼移動，推動其他物體但不受推動。
+  - `Static`：不可動 (地板與牆壁)。
+- **物理參數：** `mass` (最小 0.01)、`use_gravity`、`pushable` (若爲 false，`Dynamic` 不會被其他物體推動；僅通過重力或腳本移動) 和 `freeze_rotation` (按軸 X/Y/Z 鎖定，對防止膠囊角色側翻至關重要)。
 
-- **Three body types:**
-  - `Dynamic`: affected by gravity and forces.
-  - `Kinematic`: moved by code, pushes others without receiving.
-  - `Static`: immovable (floors and walls).
-- **Physical parameters:** `mass` (minimum 0.01), `use_gravity`, `pushable` (if false, a `Dynamic` is not pushed by others; it only moves by gravity or scripts) and `freeze_rotation` (lock per axis X/Y/Z, vital so the capsule character does not fall sideways).
+## 4. Lua 中的接觸事件
 
-## 4. Contact events in Lua
+- `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)` 和 `on_trigger_exit(other)`。
+  - `other` 參數是包含另一實體 **名稱的字符串**，而非完整的實體對象。它沒有 `.name` 也沒有 `:send()`。若需訪問另一實體，請使用 `world.find(other)`。
+- 施加力與衝量：`physics.set_velocity`、`physics.apply_impulse`、`physics.apply_force`、`physics.get_velocity`。
 
-- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` and `on_trigger_exit(other)`.
-  - The `other` argument is a **string** with the name of the other entity, not a full entity object. It does not have `.name` or `:send()`. Use `world.find(other)` if you need to access the other entity.
-- Apply forces and impulses: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
 
 
@@ -233,34 +233,34 @@ Once the world is populated with entities, models and textures, the next step is
 
 
 
+遊戲的聲音通過在事件發生時從 Lua 觸發聲音來構建：音樂、音效以及綁定到實體的空間 3D 聲音。
 
-The sound of the game is built by triggering sounds from Lua when events happen: music, effects and spatial 3D sound tied to entities.
+## 1. 按需音頻的哲學
 
-## 1. The on-demand audio philosophy
+- 在 Zenith Engine 中沒有雜亂層級的音頻實體：聲音是 `assets/audio/` (`.wav`、`.ogg`、`.mp3`) 中的資源，在事件發生時直接從 Lua 觸發。
+- 引擎管理混音器、RAM 中的採樣緩存和監聽器；你無需在場景中放置「揚聲器」。採樣從磁盤讀取一次並複用，沒有輸出設備時引擎以靜默模式運行 (不 panic)。
+- 監聽器跟隨場景的活動 `Camera` (位置與朝向)，沿相機右軸相距 0.18 m 的兩隻耳朵。
 
-- In Zenith Engine there are no audio entities cluttering the Hierarchy: sounds are resources in `assets/audio/` (`.wav`, `.ogg`, `.mp3`) that are triggered directly from Lua when events happen.
-- The engine manages a mixer, a sample cache in RAM and a listener; you don't need to place "speakers" in the scene. Samples are read once from disk and reused, and without an output device the engine runs in silent mode (no panic).
-- The listener follows the active `Camera` of the scene (position and orientation), with two ears 0.18 m apart along the camera's right axis.
+## 2. 2D 音頻 (音樂與全域音效)
 
-## 2. 2D Audio (Music and Global Effects)
+- **一次性播放：** `audio.play(path, volume)` 用於按鈕、提示或無位置的音效。
+- **循環背景音樂：** `audio.play_loop(path, volume)` 用於持續循環。
+- `volume` 可選 (默認 1.0)，並被限制在 0..1。
 
-- **One-shot playback:** `audio.play(path, volume)` for buttons, alerts or positionless effects.
-- **Looping background music:** `audio.play_loop(path, volume)` for continuous looping.
-- `volume` is optional (defaults to 1.0) and is clamped to 0..1.
+## 3. 空間 3D 音頻 (位置與實體綁定)
 
-## 3. Spatial 3D Audio (Positional and Tied to Entities)
+- **距離衰減：** 線性，監聽器處音量 1，最大距離處 0 (默認 25 m)。
+- **固定位置：** `audio.play_at(path, position, options)` 在世界座標觸發聲音。
+- **綁定到實體：** `audio.play_on(path, entity, options)` (一次性) 和 `audio.loop_on(path, entity, options)` (循環)，適合引擎、火把或腳步聲。聲音會跟隨實體移動。
+- `options` 是可選表，包含 `volume` (0..1) 和 `max_dist` (最大可聽距離)。
 
-- **Distance attenuation:** linear, with volume 1 at the listener and 0 at the maximum distance (default 25 m).
-- **Fixed position:** `audio.play_at(path, position, options)` fires a sound at world coordinates.
-- **Tied to an entity:** `audio.play_on(path, entity, options)` (one-shot) and `audio.loop_on(path, entity, options)` (looping), ideal for engines, torches or footsteps. The sound follows the entity as it moves.
-- `options` is an optional table with `volume` (0..1) and `max_dist` (maximum audible distance).
+## 4. 按通道控制
 
-## 4. Per-channel control
+- 每次播放傳回一個不透明的 `id` (在 Play 模式內有效)，用於控制通道。
+- `audio.pause(id)`、`audio.resume(id)` (保持位置)、`audio.set_volume(id, volume)` 和 `audio.stop(id)`。
+- `audio.stop_all()` 一次性停止所有通道。
+- 在 Play 模式的全域暫停 (`F6`) 期間，音頻也會暫停，並在 play 恢復時恢復。
 
-- Each playback returns an opaque `id` (valid within Play mode) used to control the channel.
-- `audio.pause(id)`, `audio.resume(id)` (keeps position), `audio.set_volume(id, volume)` and `audio.stop(id)`.
-- `audio.stop_all()` stops all channels at once.
-- During the global pause of Play mode (`F6`), audio is also paused and resumes when play resumes.
 
 
 
@@ -269,32 +269,32 @@ The sound of the game is built by triggering sounds from Lua when events happen:
 
 
 
+每個實體的 `Script` 組件都在獨立的虛擬機中執行自己的 Lua 5.4 代碼。這樣，一個 `.lua` 檔案不會意外與另一個衝突，且各自擁有自己的環境與狀態。
 
-Each `Script` component of an entity runs its own Lua 5.4 code in an independent virtual machine. This way, one `.lua` file cannot accidentally collide with another, and each has its own environment and state.
+## 1. 執行架構
 
-## 1. Execution architecture
+- 每個 `Script` 擁有 **自己的 Lua 5.4 虛擬機**：`.lua` 檔案之間零意外衝突。
+- 腳本僅在 **Play 模式** (F5) 下運行：按 Esc (Stop) 會恢復場景並銷燬機器。
 
-- Each `Script` has its **own Lua 5.4 virtual machine**: zero accidental collisions between `.lua` files.
-- Scripts run only in **Play mode** (F5): pressing Esc (Stop) restores the scene and destroys the machines.
+## 2. 執行流程 (生命週期)
 
-## 2. Execution flow (Lifecycle)
+- **`start()`：** Play 模式開始時調用一次。適合初始化狀態。
+- **`update(dt)`：** 每幀調用一次。用於移動、輸入與遊戲邏輯。
+- **`fixed_update(dt)`：** 每個固定物理步 (1/60 秒) 調用。用於物理與穩定移動。
+- **事件：** `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`、`on_message(message, data)`，以及 UI 事件 (`on_click` 等)。
 
-- **`start()`**: called once when Play mode starts. Ideal for initializing state.
-- **`update(dt)`**: called once per frame. Use for movement, input and game logic.
-- **`fixed_update(dt)`**: called per fixed physics step (1/60 s). Use for physics and stable movement.
-- **Events:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus UI events (`on_click`, etc.).
+## 3. Inspector 中的公開變數
 
-## 3. Public variables in the Inspector
+- 腳本的公開變數 (頂部的數值、布爾與字符串字段) 會被自動檢測並顯示在 Inspector 中。
+- 可以在不觸碰代碼的情況下從編輯器調節：例如 `velocidad = 5.0` 或 `activo = true`。
+- 更改在 Play 模式期間實時應用，並記錄在撤銷/重做歷史中。
 
-- The public variables of a script (top-level number, boolean and string fields) are detected automatically and shown in the Inspector.
-- They can be tuned from the editor without touching the code: for example `velocidad = 5.0` or `activo = true`.
-- Changes apply live during Play mode and are recorded in the undo/redo history.
+## 4. 控制實體自身
 
-## 4. Controlling the entity itself
+- 每個腳本都可以訪問 `entity` (其實體) 及其組件：`entity.position`、`entity.rotation`、`entity.scale`、`entity.collider`、`entity.light`、`entity.physics`。
+- 還可以訪問 `physics`、`input`、`audio`、`world`、`time`、`log`、`game` 等命名空間。
+- 變數與函式的完整目錄請參見 **變數參考** 與 **函式參考** 章節。
 
-- Each script has access to `entity` (its entity) and its components: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
-- Also to namespaces such as `physics`, `input`, `audio`, `world`, `time`, `log` and `game`.
-- For the full catalog of variables and functions, see the **Variable Reference** and **Function Reference** chapters.
 
 
 
@@ -303,59 +303,58 @@ Each `Script` component of an entity runs its own Lua 5.4 code in an independent
 
 
 
+在許多遊戲引擎中，任何腳本都可以查找場景中的任意對象並無限制地修改其內部變數。起初看似方便，但在中大型項目中會導致靜默 bug、隱藏依賴和難以維護的代碼。Zenith Engine 從根上用基於最小權限原則的雙向安全模型解決：每個腳本都以完全隔離的黑盒啓動，只允許你明確授權的通信。
 
-In many game engines, any script can look up any object in the scene and modify its internal variables without restrictions. At first it seems convenient, but in medium and large projects it causes silent bugs, hidden dependencies and hard-to-maintain code. Zenith Engine solves this at the root with a bidirectional security model based on the principle of least privilege: every script starts completely isolated as a black box and only allows the communication you explicitly authorize.
+## 1. 雙鑰模型
 
-## 1. The double-key model
+要讓 Script A (發送方) 與 Script B (接收方) 交互，必須滿足兩個獨立條件：
 
-For a Script A (emitter) to interact with a Script B (receiver), two independent conditions must hold:
+1. **輸出權限 (`reach`，發送方)：** Script A 必須被授權在自身之外查看或行動。
+2. **輸入權限 (`isolation`，接收方)：** Script B 必須按該操作所需的級別打開它的門。
 
-1. **Output permission (`reach` in the emitter):** Script A must be authorized to look at or act outside itself.
-2. **Input permission (`isolation` in the receiver):** Script B must open its door to the level required for that operation.
+若任一方未授予權限，操作會被安全地拒絕，不會破壞遊戲執行。
 
-If either side does not grant permission, the operation is rejected safely without breaking the game's execution.
+## 2. 輸入權限：`isolation(0..4)`
 
-## 2. Input permissions: `isolation(0..4)`
+`isolation(level)` 函式通常在接收方腳本的 `start()` 內聲明，決定其他腳本能對它做什麼：
 
-The `isolation(level)` function is normally declared inside `start()` in the receiver script and determines what other scripts can do with it:
-
-| Level | Name | What it allows external scripts | Recommended use |
+| 級別 | 名稱 | 對外部腳本允許的內容 | 推薦用途 |
 |---|---|---|---|
-| 0 (default) | Hermetic | Nothing: nobody can read its variables, send it messages or call its functions. | Critical internal logic, player controllers, UI buttons that must not be altered. |
-| 1 | Read-only | Allows reading its public variables from outside (`other.life`), but blocks any write. | Sensors, score markers, status bars that other scripts only need to query. |
-| 2 | Messaging | Allows reading its variables and receiving decoupled orders via `entity:send(message, data)` into `on_message`. | Doors, enemies, UI panels or systems that react to events without exposing their internal variables. |
-| 3 | Public invocation | Allows everything above plus calling public functions of the script directly (`other:activate()`), while keeping direct variable writes blocked. | Audio managers, switches, systems with a controlled method API. |
-| 4 | Open (read/write) | Full access: direct read and write of variables, messaging and function calls. | Debug tools, rapid prototyping or fully trusted auxiliary components. |
+| 0 (默認) | 密閉 | 無：沒人能讀取其變數、發送訊息或調用函式。 | 關鍵內部邏輯、玩家控制器、不得被改動的 UI 按鈕。 |
+| 1 | 只讀 | 允許從外部讀取其公開變數 (`other.life`)，但阻止任何寫入。 | 只需查詢的傳感器、分數標記、狀態條。 |
+| 2 | 訊息 | 允許讀取其變數，並通過 `on_message` 接收 `entity:send(message, data)` 的解耦命令。 | 對事件反應而不暴露內部變數的門、敵人、UI 面板或系統。 |
+| 3 | 公開調用 | 允許上述全部，加上直接調用腳本的公開函式 (`other:activate()`)，同時阻止直接變數寫入。 | 音頻管理器、開關、具有受控方法 API 的系統。 |
+| 4 | 開放 (讀/寫) | 完全訪問：變數的直接讀寫、訊息與函式調用。 | 調試工具、快速原型或完全可信的輔助組件。 |
 
-> If a script does not call `isolation(...)`, its default level is always `0` (Hermetic).
+> 若腳本未調用 `isolation(...)`，其默認級別始終爲 `0` (密閉)。
 
-## 3. Output permissions: `reach(0..2)`
+## 3. 輸出權限：`reach(0..2)`
 
-The `reach(level)` function is declared in the emitter script and defines its reach toward the rest of the scene:
+`reach(level)` 函式在發送方腳本中聲明，定義它對場景其餘部分的可達範圍：
 
-| Level | Name | Behavior toward other entities | Recommended use |
+| 級別 | 名稱 | 對其他實體的行爲 | 推薦用途 |
 |---|---|---|---|
-| 0 (default) | Local | Can only operate on its own entity. Any attempt to access external scripts is denied. | Autonomous scripts (coin rotation, moving platforms, visual effects). |
-| 1 | Respectful | Can find entities (`world.find`), read scripts, send messages and call functions, always respecting each destination's `isolation`. | The vast majority of game scripts (player, weapons, UI buttons, triggers). |
-| 2 | Sovereign | Ignores the `isolation` restrictions of destination scripts, with full access to any entity in the scene. | Master game controllers, cinematics or debug tools. |
+| 0 (默認) | 本地 | 只能操作自身實體。任何訪問外部腳本的嘗試都會被拒絕。 | 自治腳本 (硬幣旋轉、移動平臺、視覺效果)。 |
+| 1 | 尊重 | 可查找實體 (`world.find`)、讀取腳本、發送訊息、調用函式，始終尊重每個目標的 `isolation`。 | 絕大多數遊戲腳本 (玩家、武器、UI 按鈕、觸發器)。 |
+| 2 | 主權 | 忽略目標腳本的 `isolation` 限制，完全訪問場景中的任意實體。 | 主遊戲控制器、過場或調試工具。 |
 
-## 4. Compatibility table (emitter vs. receiver)
+## 4. 兼容性表 (發送方 vs. 接收方)
 
-This table shows what happens when a script with `reach` tries to interact with another script depending on its `isolation`:
+此表顯示當帶 `reach` 的腳本根據對方的 `isolation` 嘗試與另一個腳本交互時會發生什麼：
 
-| Action requested by the emitter | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + any `iso` |
+| 發送方請求的動作 | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + 任意 `iso` |
 |---|---|---|---|---|---|---|---|
-| Get reference (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Read public variable | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Send message (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Call public function | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
-| Write variable directly | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| 獲取引用 (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 讀取公開變數 | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 發送訊息 (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| 調用公開函式 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 直接寫入變數 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
 
-## 5. Practical examples
+## 5. 實踐示例
 
-### Example A: safe communication through functions (`isolation(3)` + `reach(1)`)
+### 示例 A：通過函式的安全通信 (`isolation(3)` + `reach(1)`)
 
-A music manager that lets other scripts stop it, but without letting anyone modify its internal volume by accident:
+允許其他腳本停止它，但不讓任何人意外修改其內部音量的音樂管理器：
 
 ```lua
 -- File: music_manager.lua (attached to the "Music" entity)
@@ -376,7 +375,7 @@ function stop_music()
 end
 ```
 
-A UI button asks to stop the music cleanly and in a controlled way:
+UI 按鈕以乾淨、受控的方式請求停止音樂：
 
 ```lua
 -- File: mute_button.lua (attached to a UI Entity)
@@ -394,9 +393,9 @@ function on_click()
 end
 ```
 
-### Example B: total decoupling through messages (`isolation(2)`)
+### 示例 B：通過訊息的完全解耦 (`isolation(2)`)
 
-When you don't want the emitter to even know the name of the destination's `.lua` file, use `send(message, data)` with `isolation(2)`:
+當你不希望發送方甚至知道目標 `.lua` 檔案的名稱時，使用帶 `isolation(2)` 的 `send(message, data)`：
 
 ```lua
 -- File: door.lua (Receiver)
@@ -422,13 +421,11 @@ function on_trigger(other_entity)
 end
 ```
 
-## 6. Best practices
+## 6. 最佳實踐
 
-- Always start with `isolation(0)` and `reach(0)`: only raise the level when a real interaction needs it.
-- Prefer `isolation(2)` or `isolation(3)` over `isolation(4)`: exposing messages or functions instead of direct writes (`isolation(4)`) guarantees that the script itself validates any change to its internal state.
-- Reserve `reach(2)` for global systems: use it only in level managers, cinematics or debug tools.
-
-
+- 始終從 `isolation(0)` 和 `reach(0)` 開始：僅在真實交互需要時提高級別。
+- 優先使用 `isolation(2)` 或 `isolation(3)` 而非 `isolation(4)`：暴露訊息或函式而非直接寫入 (`isolation(4)`)，可保證腳本自身驗證其內部狀態的任何更改。
+- 將 `reach(2)` 保留給全域系統：僅在關卡管理器、過場或調試工具中使用。
 
 
 
@@ -436,18 +433,20 @@ end
 
 
 
-In Zenith Engine, user interfaces follow exactly the same philosophy as the rest of the engine: there are no rigid types or prefabricated widgets like "Button", "Health bar" or "Panel" hiding magic code underneath. Instead, an interface is built by combining UI Entities (UI + Transform2D) with a Lua Script where you declare its visual appearance, its responsive anchoring and its behavior on clicks, keys or focus.
 
-## 1. How to create your first UI element
 
-1. In the Hierarchy panel, click create entity and select **UI Entity** (or add the UI and Transform2D components to an empty entity).
-   - Note: a UI entity is strictly 2D and cannot be mixed with 3D components like Mesh, Collider or Physics.
-2. In the Inspector (or directly dragging the 2D Gizmo in the Viewport), adjust its position (X, Y), size (Width, Height) and rotation.
-3. Attach a Script component with a `.lua` file where you define its visual properties and events.
+在 Zenith Engine 中，使用者介面遵循與引擎其餘部分相同的哲學：沒有僵化的類型或預製的「按鈕」「生命條」「面板」小部件在底層隱藏魔法代碼。相反，界面通過結合 UI Entities (UI + Transform2D) 與 Lua 腳本構建，你在其中聲明其視覺外觀、響應式錨定以及點擊、按鍵或焦點時的行爲。
 
-## 2. Complete example: build an interactive button from scratch
+## 1. 如何創建第一個 UI 元素
 
-For a rectangle to behave like a button that changes color on hover and runs an action on click, just declare its properties and events in Lua:
+1. 在層級面板中點擊創建實體並選擇 **UI Entity** (或向空實體添加 UI 與 Transform2D 組件)。
+   - 注意：UI 實體嚴格爲 2D，不能與 Mesh、Collider 或 Physics 等 3D 組件混用。
+2. 在 Inspector (或直接在 Viewport 拖動 2D Gizmo) 中調整其位置 (X, Y)、大小 (Width, Height) 與旋轉。
+3. 附加一個帶 `.lua` 檔案的 Script 組件，在其中定義其視覺屬性與事件。
+
+## 2. 完整示例：從零構建交互式按鈕
+
+要讓一個矩形表現爲懸停變色、點擊執行動作的按鈕，只需在 Lua 中聲明其屬性與事件：
 
 ```lua
 isolation(0)
@@ -487,38 +486,36 @@ function on_click()
 end
 ```
 
-> Inside event handlers (`on_hover_enter`, `on_click`, etc.) use the `ui.` prefix (`ui.background_color = ...`). In the script header (outside functions) declare them without prefix (`background_color = { ... }`).
+> 在事件處理函式內 (`on_hover_enter`、`on_click` 等) 使用 `ui.` 前綴 (`ui.background_color = ...`)。在腳本頭部 (函式外) 無前綴聲明 (`background_color = { ... }`)。
 
-> Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
+> 索引表 `{ r, g, b, a }` 與命名錶 `{ r = ..., g = ..., b = ..., a = ... }` 均有效；缺失的通道默認爲 `0` (或 `a` 爲 `1`)。
 
-## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
+## 3. 存在感：Incidental (HUD) vs Diegetic (3D 世界)
 
-In the UI component you can choose how and where the interface exists:
+在 UI 組件中你可以選擇界面如何、在哪裏存在：
 
-- **Incidental (default):** interface projected directly on screen (HUD, menus, health markers, inventory).
-  - Stays active and interactive even when pausing the 3D world with `F6`.
-  - Has top priority when receiving mouse clicks.
-- **Diegetic:** interface projected as a real plane inside the 3D world (XY, XZ or ZY), ideal for computer screens, signs, control panels or indicators on objects.
-  - Can be a child of a 3D entity to follow its position in the world.
-  - Is occluded by walls and 3D objects, responds to clicks via 3D raycasting and freezes together with the world when pausing with `F6`.
+- **Incidental (默認)：** 直接投影到屏幕的界面 (HUD、菜單、生命標記、庫存)。
+  - 即使用 `F6` 暫停 3D 世界也保持活動與可交互。
+  - 接收鼠標點擊具有最高優先級。
+- **Diegetic：** 作爲 3D 世界內部真實平面投影的界面 (XY、XZ 或 ZY)，適合電腦屏幕、標牌、控制面板或物體上的指示器。
+  - 可作爲 3D 實體的子節點，以跟隨其在世界中的位置。
+  - 被牆壁與 3D 物體遮擋，通過 3D 射線檢測響應點擊，並在用 `F6` 暫停時與世界一起凍結。
 
-## 4. Layers, Hierarchy and Clipping (`clip_children`)
+## 4. 層、層級與裁剪 (`clip_children`)
 
-- **Layers (`layer`):** defines the macro draw and interaction order (1..∞). An element with `layer = 2` is always drawn on top and captures clicks before one with `layer = 1`. At equal layer, the one lower in the Hierarchy wins.
-- **Containers and clipping (`clip_children = true`):** if you make a UI entity a child of another and enable `clip_children = true` on the parent, everything overflowing the parent rectangle is clipped both visually and for clicks (ideal for scrollable lists).
+- **層 (`layer`)：** 定義繪製與交互的宏觀順序 (1..∞)。`layer = 2` 的元素始終繪製在上層，並先於 `layer = 1` 的元素捕獲點擊。同層時，層級中更低的元素勝出。
+- **容器與裁剪 (`clip_children = true`)：** 若將一個 UI 實體設爲另一個的子節點，並在父節點上啓用 `clip_children = true`，則超出父矩形的部分在視覺與點擊上都會被裁剪 (適合可滾動列表)。
 
-## 5. Responsive design (`anchor` and `dock`) and keyboard
+## 5. 響應式設計 (`anchor` 與 `dock`) 與鍵盤
 
-- **Anchors (`anchor`):** keep the element pinned to a relative point of the window or container when resolution changes (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
-- **Docking (`dock`):** automatically adjusts the element to an edge (`"top"`, `"bottom"`, `"left"`, `"right"`) or fills the whole container (`"fill"`).
-- **Keyboard navigation:** enable `tab_stop = true` and assign `tab_index` to traverse your controls with Tab / Shift+Tab (firing `on_focus()` and `on_blur()`) and activate them with Enter or Space (firing `on_click()`).
+- **錨點 (`anchor`)：** 在分辨率變化時將元素固定到窗口或容器的相對點 (`"top_left"`、`"top_center"`、`"top_right"`、`"center"`、`"bottom_left"`、`"bottom_right"` 等)。
+- **停靠 (`dock`)：** 自動將元素調整到某一邊 (`"top"`、`"bottom"`、`"left"`、`"right"`) 或填滿整個容器 (`"fill"`)。
+- **鍵盤導航：** 啓用 `tab_stop = true` 並分配 `tab_index`，即可用 Tab / Shift+Tab 遍歷控件 (觸發 `on_focus()` 與 `on_blur()`)，用 Enter 或 Space 激活 (觸發 `on_click()`)。
 
-## 6. Quick controls in the Viewport
+## 6. Viewport 中的快捷控制
 
-- **Global "Show UI" toggle:** in the top bar of the Viewport you can hide or show the whole UI preview while editing the 3D scene.
-- **Individual visibility (Show in Viewport):** each UI component has its own checkbox to hide it in the editor without affecting its appearance during the game.
-
-
+- **全域「Show UI」開關：** 在 Viewport 頂部欄中，編輯 3D 場景時可隱藏或顯示整個 UI 預覽。
+- **單獨可見性 (Show in Viewport)：** 每個 UI 組件都有自己的複選框，可在編輯器中隱藏它而不影響遊戲中的外觀。
 
 
 
@@ -526,134 +523,136 @@ In the UI component you can choose how and where the interface exists:
 
 
 
-This chapter is the complete catalog of the functions and variables you can use from Zenith Engine Lua scripts. Each entry states what it does and a minimal usage example.
 
-## Lifecycle
 
-| Function | Description | Example |
+本章是 Zenith Engine 的 Lua 腳本可用函式與變數的完整目錄。每條目說明其作用並給出最小使用例。
+
+## 生命週期
+
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `start()` | Called once when Play mode starts. Ideal for initializing state. | `function start() isolation(2) end` |
-| `on_hover_enter()` | Called when the cursor enters the entity (UI). | `function on_hover_enter() log.info("hover enter") end` |
-| `on_hover_exit()` | Called when the cursor leaves the entity (UI). | `function on_hover_exit() log.info("hover exit") end` |
-| `on_pressed()` | Called when the entity is pressed (UI). | `function on_pressed() log.info("pressed") end` |
-| `on_released()` | Called when the entity is released (UI). | `function on_released() log.info("released") end` |
-| `on_click()` | Called when the entity is clicked (UI). | `function on_click() log.info("click") end` |
-| `on_focus()` | Called when the entity receives focus (UI). | `function on_focus() log.info("focus") end` |
-| `on_blur()` | Called when the entity loses focus (UI). | `function on_blur() log.info("blur") end` |
-| `update(dt)` | Called once per frame. Use for movement, input and game logic. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
-| `fixed_update(dt)` | Called per fixed physics step (1/60 s). Use for physics and stable movement. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
-| `on_collision(other)` | Called when a solid contact begins. | `function on_collision(other) log.info("hit") end` |
-| `on_collision_exit(other)` | Called when a solid contact ends. | `function on_collision_exit(other) log.info("left") end` |
-| `on_trigger(other)` | Called when entering a trigger. | `function on_trigger(other) log.info("trigger") end` |
-| `on_trigger_exit(other)` | Called when leaving a trigger. | `function on_trigger_exit(other) log.info("left trigger") end` |
-| `on_message(message, data)` | Called when receiving `entity:send(message, data)`. | `function on_message(message, data) if message == "open" then ... end end` |
+| `start()` | Play 模式開始時調用一次。適合初始化狀態。 | `function start() isolation(2) end` |
+| `on_hover_enter()` | 光標進入實體時 (UI)。 | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | 光標離開實體時 (UI)。 | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | 實體被按下時 (UI)。 | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | 實體被釋放時 (UI)。 | `function on_released() log.info("released") end` |
+| `on_click()` | 實體被點擊時 (UI)。 | `function on_click() log.info("click") end` |
+| `on_focus()` | 實體獲得焦點時 (UI)。 | `function on_focus() log.info("focus") end` |
+| `on_blur()` | 實體失去焦點時 (UI)。 | `function on_blur() log.info("blur") end` |
+| `update(dt)` | 每幀調用一次。用於移動、輸入與遊戲邏輯。 | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | 每個固定物理步 (1/60 秒) 調用。用於物理與穩定移動。 | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | 固體接觸開始時。 | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | 固體接觸結束時。 | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | 進入 trigger 時。 | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | 離開 trigger 時。 | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | 收到 `entity:send(message, data)` 時。 | `function on_message(message, data) if message == "open" then ... end end` |
 
-## Security
+## 安全
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `isolation(0..4)` | Sets the input level: 0 hermetic (default), 4 open. | `isolation(2)` |
-| `reach(0..2)` | Sets the output level: 0 does not interact, 1 respects the destination's isolation, 2 ignores it. | `reach(1)` |
+| `isolation(0..4)` | 設置輸入級別：0 密閉 (默認)，4 開放。 | `isolation(2)` |
+| `reach(0..2)` | 設置輸出級別：0 不交互，1 尊重目標的 isolation，2 忽略。 | `reach(1)` |
 
-## Entity (`entity`)
+## 實體 (`entity`)
 
-| Function / property | Description | Example |
+| 函式 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `entity.position` | Position of the entity (table `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
-| `entity.rotation` | Rotation of the entity (table `{x, y, z}` in degrees). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
-| `entity.scale` | Scale of the entity (table `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
-| `entity:get_script(path)` | Gets a reference to another script (subject to isolation/reach). | `local s = entity:get_script("player.lua")` |
-| `entity:send(message, data)` | Sends a decoupled message to another entity. | `entity:send("open", "Lever")` |
+| `entity.position` | 實體位置 (表 `{x, y, z}`)。 | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | 實體旋轉 (度數表 `{x, y, z}`)。 | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | 實體縮放 (表 `{x, y, z}`)。 | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | 獲取另一腳本的引用 (受 isolation/reach 約束)。 | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | 向另一實體發送解耦訊息。 | `entity:send("open", "Lever")` |
 
-## Physics (`physics`)
+## 物理 (`physics`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `physics.set_velocity(x, y, z)` | Sets the linear velocity. | `physics.set_velocity(0, 5, 0)` |
-| `physics.get_velocity()` | Returns the current velocity. | `local v = physics.get_velocity()` |
-| `physics.apply_impulse(x, y, z)` | Applies an instant impulse. | `physics.apply_impulse(0, 10, 0)` |
-| `physics.apply_force(x, y, z)` | Applies a continuous force. | `physics.apply_force(0, 0, 10)` |
+| `physics.set_velocity(x, y, z)` | 設置線速度。 | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | 傳回當前速度。 | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | 施加瞬時衝量。 | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | 施加持續力。 | `physics.apply_force(0, 0, 10)` |
 
-## Audio (`audio`)
+## 音頻 (`audio`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `audio.play(path[, volume])` | Plays once (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
-| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
-| `audio.play_at(path, position[, options])` | Plays at a fixed world position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
-| `audio.play_on(path, entity[, options])` | Plays once tied to an entity (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
-| `audio.loop_on(path, entity[, options])` | Loops tied to an entity (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
-| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(channel_id)` |
-| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(channel_id)` |
-| `audio.stop(id)` | Stops a channel. | `audio.stop(channel_id)` |
-| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
-| `audio.stop_all()` | Stops all channels. | `audio.stop_all()` |
+| `audio.play(path[, volume])` | 播放一次 (2D)。 | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | 循環 (2D)。 | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | 在固定世界位置播放 (3D)。 | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | 綁定到實體播放一次 (3D)。 | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | 綁定到實體循環 (3D)。 | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | 暫停通道 (保持位置)。 | `audio.pause(channel_id)` |
+| `audio.resume(id)` | 恢復暫停的通道。 | `audio.resume(channel_id)` |
+| `audio.stop(id)` | 停止通道。 | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | 實時改變音量 (0..1)。 | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | 停止所有通道。 | `audio.stop_all()` |
 
-## Input (`input`)
+## 輸入 (`input`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `input.is_key_down(key)` | Is the key held now? Valid keys: single letters/digits (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
-| `input.is_key_just_pressed(key)` | Was the key pressed this frame? Same valid keys as `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
-| `input.get_axis("horizontal" \| "vertical")` | Movement axis (-1..1). | `local h = input.get_axis("horizontal")` |
-| `input.mouse_delta()` | Mouse displacement since last frame. | `local d = input.mouse_delta()` |
-| `input.is_mouse_button_down(button)` | Is the mouse button held? Valid buttons: `"left"` (default), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
-| `input.set_cursor_locked(locked)` | Locks the cursor to the center of the window (`true`, hidden by default) or releases it (`false`). Ideal for orbital or FPS cameras. In the editor, pausing with F6 or stopping with Esc releases the cursor automatically. | `input.set_cursor_locked(true)` |
-| `input.is_cursor_locked()` | Returns `true` if the cursor is currently captured. | `if input.is_cursor_locked() then ... end` |
-| `input.set_cursor_visible(visible)` | Shows (`true`) or hides (`false`) the system pointer explicitly. | `input.set_cursor_visible(false)` |
-| `input.is_cursor_visible()` | Returns `true` if the system pointer is visible. | `local vis = input.is_cursor_visible()` |
+| `input.is_key_down(key)` | 鍵當前是否按下？有效鍵：單個字母/數字 (`"w"`、`"a"`、`"1"`)、`"space"`、`"shift"`、`"control"`/`"ctrl"`、`"up"`/`"arrowup"`、`"down"`/`"arrowdown"`、`"left"`/`"arrowleft"`、`"right"`/`"arrowright"`、`"enter"`/`"return"`、`"escape"`/`"esc"`、`"tab"`、`"backspace"`。 | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | 本幀是否按下該鍵？與 `is_key_down` 相同的有效鍵。 | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | 移動軸 (-1..1)。 | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | 自上一幀以來的鼠標位移。 | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | 鼠標按鈕是否按下？有效按鈕：`"left"` (默認)、`"right"`、`"middle"`。 | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | 將光標鎖定到窗口中心 (`true`，默認隱藏) 或釋放 (`false`)。適合軌道/FPS 相機。在編輯器中，用 F6 暫停或 Esc 停止會自動釋放光標。 | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | 光標當前被捕獲時傳回 `true`。 | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | 顯式顯示 (`true`) 或隱藏 (`false`) 系統指針。 | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | 系統指針可見時傳回 `true`。 | `local vis = input.is_cursor_visible()` |
 
-## World (`world`)
+## 世界 (`world`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
+| `world.find(name)` | 按名稱查找實體；傳回實體或 `nil`。 | `local door = world.find("MainDoor")` |
 
-## UI declarative variables (declared without `ui.` prefix in the script header)
+## UI 聲明式變數 (在腳本頭部不帶 `ui.` 前綴聲明)
 
-These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector.
+這些變數在 `.lua` 檔案的頂層 (函式外) **不帶** `ui.` 前綴聲明，例如 `background_color = { r = 0.14, ... }`。在函式內通過 `ui.` 前綴讀寫，例如 `ui.background_color`。它們與 Inspector 同步。
 
-| Variable (header) | Accessed in functions | Description |
+| 變數 (頭部) | 函式內訪問 | 說明 |
 |---|---|---|
-| `visible` | `ui.visible` | Show/hide the element. |
-| `enabled` | `ui.enabled` | Whether the element receives input. |
-| `position` | `ui.position` | Position `{ x, y }` in pixels. |
-| `size` | `ui.size` | Size `{ width, height }` in pixels. |
-| `rotation` | `ui.rotation` | Rotation in degrees. |
-| `layer` | `ui.layer` | Draw/interaction order (1..∞). |
-| `clip_children` | `ui.clip_children` | Clip overflow of child elements. |
-| `background_color` | `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
-| `border_color` | `ui.border_color` | Border RGBA. |
-| `border_width` | `ui.border_width` | Border thickness in pixels. |
-| `corner_radius` | `ui.corner_radius` | Corner rounding radius in pixels. |
-| `text` | `ui.text` | Text content. |
-| `font_size` | `ui.font_size` | Font size in pixels. |
-| `color` | `ui.color` | Text color RGBA. |
-| `alignment` | `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). |
-| `anchor` | `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. |
-| `dock` | `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
-| `tab_stop` | `ui.tab_stop` | Whether the element can receive Tab focus. |
-| `tab_index` | `ui.tab_index` | Tab navigation order. |
-| `presence` | `ui.presence` | Presence of the UI element (`"Incidental"` HUD or `"Diegetic"` 3D world). |
-| `text_key` | `ui.text_key` | Localizable text key. |
-| `texture` | `ui.texture` | Texture path. |
-| `tint_color` | `ui.tint_color` | Tint color (r, g, b, a). |
+| `visible` | `ui.visible` | 顯示/隱藏元素。 |
+| `enabled` | `ui.enabled` | 元素是否接收輸入。 |
+| `position` | `ui.position` | 位置 `{ x, y }` (像素)。 |
+| `size` | `ui.size` | 尺寸 `{ width, height }` (像素)。 |
+| `rotation` | `ui.rotation` | 度數旋轉。 |
+| `layer` | `ui.layer` | 繪製/交互順序 (1..∞)。 |
+| `clip_children` | `ui.clip_children` | 裁剪子元素溢出。 |
+| `background_color` | `ui.background_color` | 背景 RGBA `{ r, g, b, a }` 或 `{ r = ..., g = ..., b = ..., a = ... }`，0..1。 |
+| `border_color` | `ui.border_color` | 邊框 RGBA。 |
+| `border_width` | `ui.border_width` | 邊框厚度 (像素)。 |
+| `corner_radius` | `ui.corner_radius` | 圓角半徑 (像素)。 |
+| `text` | `ui.text` | 文本內容。 |
+| `font_size` | `ui.font_size` | 字號 (像素)。 |
+| `color` | `ui.color` | 文本顏色 RGBA。 |
+| `alignment` | `ui.alignment` | 文本對齊 (`"center"`、`"left"`、`"right"`)。 |
+| `anchor` | `ui.anchor` | 錨點名稱 (`"top_left"`、`"center"`、...) 或表 `{ x, y }`。 |
+| `dock` | `ui.dock` | 停靠邊 (`"none"`、`"top"`、`"bottom"`、`"left"`、`"right"`、`"fill"`)。 |
+| `tab_stop` | `ui.tab_stop` | 元素是否可通過 Tab 獲得焦點。 |
+| `tab_index` | `ui.tab_index` | Tab 導航順序。 |
+| `presence` | `ui.presence` | UI 元素的存在感 (`"Incidental"` HUD 或 `"Diegetic"` 3D 世界)。 |
+| `text_key` | `ui.text_key` | 可本地化文本鍵。 |
+| `texture` | `ui.texture` | 紋理路徑。 |
+| `tint_color` | `ui.tint_color` | 着色 (r, g, b, a)。 |
 
-> In the script header (outside functions) declare them without the `ui.` prefix: `background_color = { r = 0.14, ... }`. Inside event handlers (`on_hover_enter`, `on_click`, etc.) read/write them with the `ui.` prefix: `ui.background_color = { ... }`. From another entity use `entity.ui.background_color`.
+> 在腳本頭部 (函式外) 無 `ui.` 前綴聲明：`background_color = { r = 0.14, ... }`。在事件處理函式內 (`on_hover_enter`、`on_click` 等) 用 `ui.` 前綴讀寫：`ui.background_color = { ... }`。從其他實體使用 `entity.ui.background_color`。
 
 ## Log (`log`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `log.info(text)` | Informational message. | `log.info("Hello")` |
-| `log.warn(text)` | Warning. | `log.warn("Caution")` |
-| `log.error(text)` | Error. | `log.error("Failure")` |
+| `log.info(text)` | 資訊訊息。 | `log.info("Hello")` |
+| `log.warn(text)` | 警告。 | `log.warn("Caution")` |
+| `log.error(text)` | 錯誤。 | `log.error("Failure")` |
 
-## Game (`game`)
+## 遊戲 (`game`)
 
-| Function | Description | Example |
+| 函式 | 說明 | 示例 |
 |---|---|---|
-| `game.quit()` | Asks the editor to stop Play mode. | `game.quit()` |
+| `game.quit()` | 請求編輯器停止 Play 模式。 | `game.quit()` |
 
 
 
@@ -663,59 +662,59 @@ These variables are declared at the top level of the `.lua` file (outside functi
 
 
 
-This chapter is the complete catalog of the variables and properties you can read and modify from Zenith Engine Lua scripts. Each entry states what it is and a minimal usage example.
+本章是 Zenith Engine 的 Lua 腳本可讀寫變數與屬性的完整目錄。每條目說明其含義並給出最小使用例。
 
-## Entity (`entity`)
+## 實體 (`entity`)
 
-Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is no global `Vec3` type. You can assign the full table or modify each axis individually.
+向量 (`position`、`rotation`、`scale`) 是 Lua 表 `{x, y, z}`；不存在全域 `Vec3` 類型。你可以賦值整個表或單獨修改各軸。
 
-| Variable / property | Description | Example |
+| 變數 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `entity.name` | Entity name (read/write). | `entity.name = "Player"` |
-| `entity.id` | Unique identifier. | `local id = entity.id` |
-| `entity.position` | Position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.position = { x = 0, y = 5, z = 0 }` or `entity.position.y = 5` |
-| `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
-| `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
-| `entity.world_position` | World-space position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_position = { x = 0, y = 5, z = 0 }` or `entity.world_position.y = 5` |
-| `entity.world_rotation` | World-space rotation in degrees (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` or `entity.world_rotation.y = 90` |
-| `entity.world_scale` | World-space scale (read-only). | `local s = entity.world_scale` |
-| `entity.forward` | Normalized forward direction vector (read-only). | `local f = entity.forward` |
-| `entity.right` | Normalized right direction vector (read-only). | `local r = entity.right` |
-| `entity.up` | Normalized up direction vector (read-only). | `local u = entity.up` |
-| `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
-| `entity.collider.shape` | Collision shape (string). Valid values: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
-| `entity.collider.friction` | Friction coefficient (number). | `entity.collider.friction = 0.5` |
-| `entity.collider.restitution` | Bounciness (0 = no bounce, 1 = perfect bounce). | `entity.collider.restitution = 0.3` |
-| `entity.collider.is_trigger` | Whether the collider is a trigger (detects overlap without blocking). | `entity.collider.is_trigger = true` |
-| `entity.collider.offset` | Local offset `{ x, y, z }` relative to the entity Transform. | `entity.collider.offset.x = 1.0` |
-| `entity.collider.rotation` | Local rotation `[x, y, z]` in degrees (Euler, YXZ order). | `entity.collider.rotation = { 0, 45, 0 }` |
-| `entity.collider.scale` | Local scale multiplier `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
-| `entity.collider.contact_offset` | Empty margin around the collider (meters). Default 0.01. | `entity.collider.contact_offset = 0.1` |
-| `entity.light` | Sub-table of the Light component. Exposes `color`, `intensity` and `range` (range applies to point, spot and area lights). | `entity.light.intensity = 2.0` |
-| `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
-| `entity.physics.body_type` | Body type (string). Valid values: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
-| `entity.physics.mass` | Mass in kg (minimum 0.01). | `entity.physics.mass = 5.0` |
-| `entity.physics.use_gravity` | Whether gravity applies (boolean). | `entity.physics.use_gravity = true` |
-| `entity.physics.pushable` | Whether other bodies can push this one (boolean). | `entity.physics.pushable = false` |
-| `entity.physics.freeze_rotation` | Lock rotation per axis `[x, y, z]` (boolean array). | `entity.physics.freeze_rotation = { false, true, false }` |
+| `entity.name` | 實體名稱 (讀/寫)。 | `entity.name = "Player"` |
+| `entity.id` | 唯一標識符。 | `local id = entity.id` |
+| `entity.position` | 位置 (讀/寫)。支持完整表 `{x, y, z}` 與按軸修改。 | `entity.position = { x = 0, y = 5, z = 0 }` 或 `entity.position.y = 5` |
+| `entity.rotation` | 旋轉 (讀/寫)。支持完整表 `{x, y, z}` 與按軸修改。 | `entity.rotation = { x = 0, y = 90, z = 0 }` 或 `entity.rotation.y = 90` |
+| `entity.scale` | 縮放 (讀/寫)。支持完整表 `{x, y, z}` 與按軸修改。 | `entity.scale = { x = 2, y = 2, z = 2 }` 或 `entity.scale.x = 2` |
+| `entity.world_position` | 世界空間位置 (讀/寫)。支持完整表 `{x, y, z}` 與按軸修改。 | `entity.world_position = { x = 0, y = 5, z = 0 }` 或 `entity.world_position.y = 5` |
+| `entity.world_rotation` | 世界空間旋轉 (度，讀/寫)。支持完整表 `{x, y, z}` 與按軸修改。 | `entity.world_rotation = { x = 0, y = 90, z = 0 }` 或 `entity.world_rotation.y = 90` |
+| `entity.world_scale` | 世界空間縮放 (只讀)。 | `local s = entity.world_scale` |
+| `entity.forward` | 歸一化的 forward 方向向量 (只讀)。 | `local f = entity.forward` |
+| `entity.right` | 歸一化的 right 方向向量 (只讀)。 | `local r = entity.right` |
+| `entity.up` | 歸一化的 up 方向向量 (只讀)。 | `local u = entity.up` |
+| `entity.collider` | Collider 組件的子表 (讀/寫)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | 碰撞形狀 (字符串)。有效值：`"box"`、`"sphere"`、`"capsule"`、`"mesh"`、`"plane"`。 | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | 摩擦係數 (數值)。 | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | 彈性 (0 = 無反彈，1 = 完美反彈)。 | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | 碰撞體是否爲 trigger (檢測重疊而不阻擋)。 | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | 相對於實體 Transform 的區域偏移 `{ x, y, z }`。 | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | 區域旋轉 `[x, y, z]` (度，Euler，YXZ 順序)。 | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | 區域縮放乘數 `{ x, y, z }`。 | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | 碰撞體周圍的空邊距 (米)。默認 0.01。 | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Light 組件的子表。暴露 `color`、`intensity` 與 `range` (range 適用於 point、spot、area 燈)。 | `entity.light.intensity = 2.0` |
+| `entity.physics` | Physics 組件的子表。 | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | 體類型 (字符串)。有效值：`"dynamic"`、`"static"`、`"kinematic"`。 | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | 質量 (kg，最小 0.01)。 | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | 是否應用重力 (布爾)。 | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | 其他物體能否推動它 (布爾)。 | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | 按軸 `[x, y, z]` 鎖定旋轉 (布爾數組)。 | `entity.physics.freeze_rotation = { false, true, false }` |
 
-## Time (`time`)
+## 時間 (`time`)
 
-| Variable / property | Description | Example |
+| 變數 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
-| `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
+| `time.delta` | 幀間隔 (秒)。 | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Play 模式開始以來的累計時間。 | `log.info(tostring(time.elapsed))` |
 
-## Texture (`entity.texture`)
+## 紋理 (`entity.texture`)
 
-| Variable / property | Description | Example |
+| 變數 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `entity.texture.wrap_mode` | Texture mapping mode (string). Valid values: `"repeat"` and `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
-| `entity.texture.uv_tiling` | UV tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
-| `entity.texture.uv_offset` | UV offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
-| `entity.texture.uv_rotation` | UV rotation in degrees (number). | `entity.texture.uv_rotation = 45` |
+| `entity.texture.wrap_mode` | 紋理映射模式 (字符串)。有效值：`"repeat"` 與 `"clamp"`。 | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV 平鋪 (x, y)。 | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV 偏移 (x, y)。 | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV 旋轉 (度，數值)。 | `entity.texture.uv_rotation = 45` |
 
-Animated UV scroll in `update(dt)`:
+`update(dt)` 中的動畫 UV 滾動：
 
 ```lua
 function update(dt)
@@ -725,35 +724,33 @@ end
 
 ## UI 2D (`entity.ui`)
 
-| Variable / property | Description | Example |
+| 變數 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `entity.ui.presence` | Presence of the UI element (string). Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `entity.ui.presence = "Incidental"` |
-| `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
-| `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
-| `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
-| `entity.ui.alignment` | Text alignment (string). | `entity.ui.alignment = "center"` |
-| `entity.ui.layer` | Render layer (number). | `entity.ui.layer = 2` |
-| `entity.ui.visible` | Visibility (boolean). | `entity.ui.visible = true` |
-| `entity.ui.enabled` | Enabled (boolean). | `entity.ui.enabled = false` |
-| `entity.ui.background_color` | Background color (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
-| `entity.ui.border_color` | Border color (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
-| `entity.ui.tint_color` | Tint color (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
-| `entity.ui.color` | Main color (r, g, b, a). | `entity.ui.color.b = 1.0` |
-| `entity.ui.border_width` | Border width (number). | `entity.ui.border_width = 2.0` |
-| `entity.ui.corner_radius` | Corner radius (number). | `entity.ui.corner_radius = 4.0` |
-| `entity.ui.font_size` | Font size (number). | `entity.ui.font_size = 16.0` |
+| `entity.ui.presence` | UI 元素的存在感 (字符串)。有效值：`"Incidental"` (HUD) 與 `"Diegetic"` (3D 世界)。 | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | 顯示文本 (字符串)。 | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | 可本地化文本鍵 (字符串)。 | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | 紋理路徑 (字符串)。 | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | 文本對齊 (字符串)。 | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | 算繪層 (數值)。 | `entity.ui.layer = 2` |
+| `entity.ui.visible` | 可見性 (布爾)。 | `entity.ui.visible = true` |
+| `entity.ui.enabled` | 啓用 (布爾)。 | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | 背景色 (r, g, b, a)。 | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | 邊框色 (r, g, b, a)。 | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | 着色 (r, g, b, a)。 | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | 主色 (r, g, b, a)。 | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | 邊框寬度 (數值)。 | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | 圓角半徑 (數值)。 | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | 字號 (數值)。 | `entity.ui.font_size = 16.0` |
 
 ## Transform 2D (`entity.transform2d`)
 
-| Variable / property | Description | Example |
+| 變數 / 屬性 | 說明 | 示例 |
 |---|---|---|
-| `entity.transform2d.position` | 2D position (x, y). | `entity.transform2d.position.x = 100` |
-| `entity.transform2d.size` | 2D size (x, y). | `entity.transform2d.size.y = 40` |
-| `entity.transform2d.rotation` | Rotation in degrees (number). | `entity.transform2d.rotation = 45` |
+| `entity.transform2d.position` | 2D 位置 (x, y)。 | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D 尺寸 (x, y)。 | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | 度數旋轉 (數值)。 | `entity.transform2d.rotation = 45` |
 
-> The declarative UI variables (`visible`, `background_color`, `text`, etc.) are declared without the `entity.ui.` prefix in the header of a UI script and are documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`).
-
-
+> UI 聲明式變數 (`visible`、`background_color`、`text` 等) 在 UI 腳本頭部不帶 `entity.ui.` 前綴聲明，記錄在 **Lua 函式參考** 章節 (`## Variables declarativas de UI`)。
 
 
 
@@ -761,49 +758,51 @@ end
 
 
 
-Once your game works in Play mode in the editor, turning it into a standalone executable for distribution takes just a few seconds.
 
-## 1. How to export your project
 
-1. Open your project in the visual editor (`Zenith.exe`, GameDitor).
-2. In the top bar, go to **File → Export…**.
-3. Choose a clean destination folder and confirm the export.
+一旦遊戲在編輯器的 Play 模式下運行，將其轉爲用於分發的獨立可執行檔案只需幾秒。
 
-**Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+## 1. 如何導出項目
 
-## 1.1 Game configuration (zen.config)
+1. 在視覺化編輯器 (`Zenith.exe`、GameDitor) 中打開項目。
+2. 在頂部欄進入 **File → Export…**。
+3. 選擇一個乾淨的目標檔案夾並確認導出。
 
-Click the **gear icon** in the editor to open the game configuration panel (`zen.config`):
+**即時導出：** 若編輯器可執行檔案旁有 `gn-runtime.exe` (官方下載默認包含)，導出會複製預編譯的 runtime，並在不到一秒內打包你的場景與資源，無需在機器上安裝 Rust 或編譯器。
 
-- **Executable name** (`.exe`).
-- **Window title**.
-- **Icon** (`.ico`).
-- **Window mode:** `Windowed`, `Maximized`, `BorderlessFullscreen` or `Fullscreen`.
-- **Resolution** and **starting scene**.
+## 1.1 遊戲配置 (zen.config)
 
-## 1.2 Export wizard
+點擊編輯器中的 **齒輪圖標** 打開遊戲配置面板 (`zen.config`)：
 
-The new **Export wizard** lets you:
+- **可執行檔案名** (`.exe`)。
+- **窗口標題**。
+- **圖標** (`.ico`)。
+- **窗口模式：** `Windowed`、`Maximized`、`BorderlessFullscreen` 或 `Fullscreen`。
+- **分辨率** 與 **起始場景**。
 
-- **Select scenes** to include in the export.
-- Choose the packaging mode:
-  - **Binary package** (`game.zpak`) — default, packs everything into a single binary.
-  - **Open folder** — keeps `scenes/` and `assets/` as loose files (useful for mods).
+## 1.2 導出嚮導
 
-## 1.3 CLI tool `zenith`
+新的 **導出嚮導** 允許你：
 
-A command-line tool (`zenith`) ships alongside the editor for scripting and automation:
+- **選擇要包含在導出中的場景**。
+- 選擇打包模式：
+  - **二進制包** (`game.zpak`) — 默認，將所有內容打包爲單個二進制。
+  - **開放檔案夾** — 保持 `scenes/` 與 `assets/` 爲鬆散檔案 (適合 mod)。
 
-- `zenith create` — create a new entity.
-- `zenith move` — move an entity.
-- `zenith rotate` — rotate an entity.
-- `zenith scale` — scale an entity.
-- `zenith list` — list entities in a scene.
-- `zenith inspect` — inspect an entity or component.
+## 1.3 CLI 工具 `zenith`
 
-## 2. Structure of the exported game
+隨編輯器提供命令行工具 (`zenith`) 用於腳本與自動化：
 
-In the destination folder a clean structure is generated, ready to compress into a `.zip` and share:
+- `zenith create` — 創建新實體。
+- `zenith move` — 移動實體。
+- `zenith rotate` — 旋轉實體。
+- `zenith scale` — 縮放實體。
+- `zenith list` — 列出場景中的實體。
+- `zenith inspect` — 檢查實體或組件。
+
+## 2. 導出遊戲的結構
+
+在目標檔案夾中生成乾淨的結構，可壓縮爲 `.zip` 並分享：
 
 ```text
 MyGameExported/
@@ -818,10 +817,10 @@ MyGameExported/
    └─ scripts/         # Lua scripts of the game
 ```
 
-## 3. Distribution and Mod Support
+## 3. 分發與 Mod 支持
 
-- **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
-- **Automatic texture compression:** textures are pre-compressed to BC1 (opaque, 8× VRAM savings) or BC3 (transparent, 4× VRAM savings) and packed as `.ztex` inside `game.zpak`, so the exported game starts instantly and uses far less video memory.
-- **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
-- **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
-- **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.
+- **無外部依賴：** 最終使用者只需在任何 Vulkan 1.3 兼容 PC 上雙擊 `MyGame.exe` (無需額外安裝程序)。
+- **自動紋理壓縮：** 紋理會被預壓縮爲 BC1 (不透明，VRAM 節省 8×) 或 BC3 (透明，VRAM 節省 4×)，並打包爲 `game.zpak` 內的 `.ztex`，因此導出的遊戲即時啓動並使用更少的顯存。
+- **Mod 友好：** 在可執行檔案旁以標準檔案夾保留 `scenes/` 與 `assets/`，允許社區在你選擇允許時輕鬆修改關卡、紋理或 Lua 腳本。
+- **窗口標題：** 導出時，可執行檔案的窗口標題會自動採用起始場景的名稱 (而不是開發項目的內部名稱)。
+- **`gn-runtime` 中的原生交互：** 所有鼠標交互、2D/3D UI 與光標捕獲在導出的 runtime 中原生工作。

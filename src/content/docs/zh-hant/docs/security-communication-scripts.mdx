@@ -1,0 +1,128 @@
+---
+title: 腳本安全與通信
+description: 'isolation 與 reach：Lua 腳本間的受控通信。'
+---
+
+在許多遊戲引擎中，任何腳本都可以查找場景中的任意對象並無限制地修改其內部變數。起初看似方便，但在中大型項目中會導致靜默 bug、隱藏依賴和難以維護的代碼。Zenith Engine 從根上用基於最小權限原則的雙向安全模型解決：每個腳本都以完全隔離的黑盒啓動，只允許你明確授權的通信。
+
+## 1. 雙鑰模型
+
+要讓 Script A (發送方) 與 Script B (接收方) 交互，必須滿足兩個獨立條件：
+
+1. **輸出權限 (`reach`，發送方)：** Script A 必須被授權在自身之外查看或行動。
+2. **輸入權限 (`isolation`，接收方)：** Script B 必須按該操作所需的級別打開它的門。
+
+若任一方未授予權限，操作會被安全地拒絕，不會破壞遊戲執行。
+
+## 2. 輸入權限：`isolation(0..4)`
+
+`isolation(level)` 函式通常在接收方腳本的 `start()` 內聲明，決定其他腳本能對它做什麼：
+
+| 級別 | 名稱 | 對外部腳本允許的內容 | 推薦用途 |
+|---|---|---|---|
+| 0 (默認) | 密閉 | 無：沒人能讀取其變數、發送訊息或調用函式。 | 關鍵內部邏輯、玩家控制器、不得被改動的 UI 按鈕。 |
+| 1 | 只讀 | 允許從外部讀取其公開變數 (`other.life`)，但阻止任何寫入。 | 只需查詢的傳感器、分數標記、狀態條。 |
+| 2 | 訊息 | 允許讀取其變數，並通過 `on_message` 接收 `entity:send(message, data)` 的解耦命令。 | 對事件反應而不暴露內部變數的門、敵人、UI 面板或系統。 |
+| 3 | 公開調用 | 允許上述全部，加上直接調用腳本的公開函式 (`other:activate()`)，同時阻止直接變數寫入。 | 音頻管理器、開關、具有受控方法 API 的系統。 |
+| 4 | 開放 (讀/寫) | 完全訪問：變數的直接讀寫、訊息與函式調用。 | 調試工具、快速原型或完全可信的輔助組件。 |
+
+> 若腳本未調用 `isolation(...)`，其默認級別始終爲 `0` (密閉)。
+
+## 3. 輸出權限：`reach(0..2)`
+
+`reach(level)` 函式在發送方腳本中聲明，定義它對場景其餘部分的可達範圍：
+
+| 級別 | 名稱 | 對其他實體的行爲 | 推薦用途 |
+|---|---|---|---|
+| 0 (默認) | 本地 | 只能操作自身實體。任何訪問外部腳本的嘗試都會被拒絕。 | 自治腳本 (硬幣旋轉、移動平臺、視覺效果)。 |
+| 1 | 尊重 | 可查找實體 (`world.find`)、讀取腳本、發送訊息、調用函式，始終尊重每個目標的 `isolation`。 | 絕大多數遊戲腳本 (玩家、武器、UI 按鈕、觸發器)。 |
+| 2 | 主權 | 忽略目標腳本的 `isolation` 限制，完全訪問場景中的任意實體。 | 主遊戲控制器、過場或調試工具。 |
+
+## 4. 兼容性表 (發送方 vs. 接收方)
+
+此表顯示當帶 `reach` 的腳本根據對方的 `isolation` 嘗試與另一個腳本交互時會發生什麼：
+
+| 發送方請求的動作 | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + 任意 `iso` |
+|---|---|---|---|---|---|---|---|
+| 獲取引用 (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 讀取公開變數 | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 發送訊息 (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| 調用公開函式 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 直接寫入變數 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## 5. 實踐示例
+
+### 示例 A：通過函式的安全通信 (`isolation(3)` + `reach(1)`)
+
+允許其他腳本停止它，但不讓任何人意外修改其內部音量的音樂管理器：
+
+```lua
+-- File: music_manager.lua (attached to the "Music" entity)
+isolation(3) -- Allows reading variables, receiving messages and calling public functions
+
+volume = 0.8
+local channel_id = nil
+
+function start()
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
+end
+
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
+    end
+end
+```
+
+UI 按鈕以乾淨、受控的方式請求停止音樂：
+
+```lua
+-- File: mute_button.lua (attached to a UI Entity)
+isolation(0) -- Nobody external can alter this button
+reach(1)     -- Can interact with the world respecting permissions
+
+function on_click()
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
+        end
+    end
+end
+```
+
+### 示例 B：通過訊息的完全解耦 (`isolation(2)`)
+
+當你不希望發送方甚至知道目標 `.lua` 檔案的名稱時，使用帶 `isolation(2)` 的 `send(message, data)`：
+
+```lua
+-- File: door.lua (Receiver)
+isolation(2) -- Only accepts reading and messages
+
+function on_message(message, data)
+    if message == "open" then
+        entity.position.y = entity.position.y + 3.0
+        log.info("Door opened by: " .. tostring(data))
+    end
+end
+```
+
+```lua
+-- File: lever.lua (Emitter)
+reach(1)
+
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
+    end
+end
+```
+
+## 6. 最佳實踐
+
+- 始終從 `isolation(0)` 和 `reach(0)` 開始：僅在真實交互需要時提高級別。
+- 優先使用 `isolation(2)` 或 `isolation(3)` 而非 `isolation(4)`：暴露訊息或函式而非直接寫入 (`isolation(4)`)，可保證腳本自身驗證其內部狀態的任何更改。
+- 將 `reach(2)` 保留給全域系統：僅在關卡管理器、過場或調試工具中使用。

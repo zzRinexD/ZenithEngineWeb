@@ -1,0 +1,30 @@
+---
+title: Lua スクリプティング
+description: '各 Script は独自の Lua 5.4 VM: ライフサイクル、公開変数、エンティティ制御。'
+---
+
+エンティティの各 `Script` コンポーネントは、独立した仮想マシンで独自の Lua 5.4 コードを実行します。こうすることで、ある `.lua` ファイルが別のファイルと偶発的に衝突することはなく、それぞれ独自の環境と状態を持ちます。
+
+## 1. 実行アーキテクチャ
+
+- 各 `Script` は **独自の Lua 5.4 仮想マシン** を持ちます: `.lua` ファイル間の偶発的な衝突はゼロです。
+- スクリプトは **Play モード** (F5) でのみ実行されます: Esc (Stop) を押すとシーンが復元され、マシンが破棄されます。
+
+## 2. 実行フロー (ライフサイクル)
+
+- **`start()`**: Play モード開始時に一度だけ呼ばれます。状態の初期化に最適です。
+- **`update(dt)`**: フレームごとに一度呼ばれます。移動、入力、ゲームロジックに使います。
+- **`fixed_update(dt)`**: 物理の固定ステップ (1/60 秒) ごとに呼ばれます。物理と安定した動きに使います。
+- **イベント:** `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`、`on_message(message, data)`、さらに UI イベント (`on_click` など)。
+
+## 3. Inspector の公開変数
+
+- スクリプトの公開変数 (トップレベルの数値、ブール、文字列フィールド) は自動検出され、Inspector に表示されます。
+- コードに触れずにエディタから調整できます: 例 `velocidad = 5.0` や `activo = true`。
+- 変更は Play モード中にライブで適用され、Undo/Redo 履歴に記録されます。
+
+## 4. エンティティ自身の制御
+
+- 各スクリプトは `entity` (自身のエンティティ) とそのコンポーネントにアクセスできます: `entity.position`、`entity.rotation`、`entity.scale`、`entity.collider`、`entity.light`、`entity.physics`。
+- `physics`、`input`、`audio`、`world`、`time`、`log`、`game` などの名前空間にもアクセスできます。
+- 変数と関数の完全なカタログは **変数リファレンス** と **関数リファレンス** の章を参照してください。

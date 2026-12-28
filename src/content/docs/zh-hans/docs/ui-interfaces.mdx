@@ -1,0 +1,86 @@
+---
+title: 用户界面
+description: '结合 UI Entities 与 Lua 脚本构建 2D 界面。'
+---
+
+在 Zenith Engine 中，用户界面遵循与引擎其余部分相同的哲学：没有僵化的类型或预制的「按钮」「生命条」「面板」小部件在底层隐藏魔法代码。相反，界面通过结合 UI Entities (UI + Transform2D) 与 Lua 脚本构建，你在其中声明其视觉外观、响应式锚定以及点击、按键或焦点时的行为。
+
+## 1. 如何创建第一个 UI 元素
+
+1. 在层级面板中点击创建实体并选择 **UI Entity** (或向空实体添加 UI 与 Transform2D 组件)。
+   - 注意：UI 实体严格为 2D，不能与 Mesh、Collider 或 Physics 等 3D 组件混用。
+2. 在 Inspector (或直接在 Viewport 拖动 2D Gizmo) 中调整其位置 (X, Y)、大小 (Width, Height) 与旋转。
+3. 附加一个带 `.lua` 文件的 Script 组件，在其中定义其视觉属性与事件。
+
+## 2. 完整示例：从零构建交互式按钮
+
+要让一个矩形表现为悬停变色、点击执行动作的按钮，只需在 Lua 中声明其属性与事件：
+
+```lua
+isolation(0)
+reach(0)
+
+-- 1. Position and size (bidirectionally synced with the 2D Gizmo)
+position = { 100.0, 100.0 }
+size     = { 220.0, 60.0 }
+rotation = 0.0
+
+-- 2. Visual appearance (rounded SDF panel + centered text)
+visible = true
+enabled = true
+
+-- Colors accept either indexed tables `{ r, g, b, a }` or named tables `{ r = ..., g = ..., b = ..., a = ... }`, values 0..1:
+background_color = { 0.14, 0.18, 0.28, 0.95 }
+border_color     = { 0.35, 0.55, 0.95, 1.0 }
+border_width     = 2.0
+corner_radius    = 12.0
+
+text             = "Play"
+font_size        = 20
+color            = { r = 1, g = 1, b = 1, a = 1 }
+alignment        = "center"
+
+-- 3. Interaction events
+function on_hover_enter()
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+end
+
+function on_hover_exit()
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
+end
+
+function on_click()
+    log.info("Button pressed!")
+end
+```
+
+> 在事件处理函数内 (`on_hover_enter`、`on_click` 等) 使用 `ui.` 前缀 (`ui.background_color = ...`)。在脚本头部 (函数外) 无前缀声明 (`background_color = { ... }`)。
+
+> 索引表 `{ r, g, b, a }` 与命名表 `{ r = ..., g = ..., b = ..., a = ... }` 均有效；缺失的通道默认为 `0` (或 `a` 为 `1`)。
+
+## 3. 存在感：Incidental (HUD) vs Diegetic (3D 世界)
+
+在 UI 组件中你可以选择界面如何、在哪里存在：
+
+- **Incidental (默认)：** 直接投影到屏幕的界面 (HUD、菜单、生命标记、库存)。
+  - 即使用 `F6` 暂停 3D 世界也保持活动与可交互。
+  - 接收鼠标点击具有最高优先级。
+- **Diegetic：** 作为 3D 世界内部真实平面投影的界面 (XY、XZ 或 ZY)，适合电脑屏幕、标牌、控制面板或物体上的指示器。
+  - 可作为 3D 实体的子节点，以跟随其在世界中的位置。
+  - 被墙壁与 3D 物体遮挡，通过 3D 射线检测响应点击，并在用 `F6` 暂停时与世界一起冻结。
+
+## 4. 层、层级与裁剪 (`clip_children`)
+
+- **层 (`layer`)：** 定义绘制与交互的宏观顺序 (1..∞)。`layer = 2` 的元素始终绘制在上层，并先于 `layer = 1` 的元素捕获点击。同层时，层级中更低的元素胜出。
+- **容器与裁剪 (`clip_children = true`)：** 若将一个 UI 实体设为另一个的子节点，并在父节点上启用 `clip_children = true`，则超出父矩形的部分在视觉与点击上都会被裁剪 (适合可滚动列表)。
+
+## 5. 响应式设计 (`anchor` 与 `dock`) 与键盘
+
+- **锚点 (`anchor`)：** 在分辨率变化时将元素固定到窗口或容器的相对点 (`"top_left"`、`"top_center"`、`"top_right"`、`"center"`、`"bottom_left"`、`"bottom_right"` 等)。
+- **停靠 (`dock`)：** 自动将元素调整到某一边 (`"top"`、`"bottom"`、`"left"`、`"right"`) 或填满整个容器 (`"fill"`)。
+- **键盘导航：** 启用 `tab_stop = true` 并分配 `tab_index`，即可用 Tab / Shift+Tab 遍历控件 (触发 `on_focus()` 与 `on_blur()`)，用 Enter 或 Space 激活 (触发 `on_click()`)。
+
+## 6. Viewport 中的快捷控制
+
+- **全局「Show UI」开关：** 在 Viewport 顶部栏中，编辑 3D 场景时可隐藏或显示整个 UI 预览。
+- **单独可见性 (Show in Viewport)：** 每个 UI 组件都有自己的复选框，可在编辑器中隐藏它而不影响游戏中的外观。

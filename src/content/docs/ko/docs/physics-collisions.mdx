@@ -1,0 +1,33 @@
+---
+title: 3D 물리와 충돌
+description: '무게, 중력, 강성, Rapier 3D 접촉 감지.'
+---
+
+세계가 엔티티, 모델, 텍스처로 채워지면, 다음 단계는 그것들에 무게, 중력, 강성, 접촉 감지를 부여하는 것입니다.
+
+## 1. Zenith Engine에서 물리가 작동하는 방식
+
+- 시뮬레이션은 **1/60초 고정 스텝**으로 진행되며, **Rapier 3D**에 의해 구동되고, 중력은 아래 방향 (9.81 m/s²)입니다.
+- 물리와 콜라이더는 두 개의 서로 다른 컴포넌트로 나뉩니다: `Collider` (충돌 형태)와 `Physics` (강체 동역학).
+- `Collider`가 형태를 정의하고, `Physics` 컴포넌트가 그것이 어떻게 움직이는지를 정의합니다.
+
+## 2. Collider 컴포넌트 (충돌 형태)
+
+- **빠른 해석 형태:** `Box` (단위 큐브), `Sphere` (단위 구), `Capsule` (지름 0.5, 높이 1.0), `Mesh` (엔티티의 mesh, trimesh 또는 convex hull), `Plane` (유한 quad).
+- 실제 크기는 단위 형태에 `Transform`의 스케일을 곱한 것입니다.
+- **핵심 속성:** `offset` (로컬 변위), `rotation`, `scale` (승수), `friction`, `restitution` (반발), `is_trigger` (보이지 않는 감지 영역).
+- **Trigger:** 이동을 차단하지 않고 겹침을 감지합니다; 체크포인트, 함정, 목표에 이상적입니다.
+
+## 3. Physics 컴포넌트 (강체)
+
+- **세 가지 바디 타입:**
+  - `Dynamic`: 중력과 힘의 영향을 받음.
+  - `Kinematic`: 코드로 움직이며, 다른 것을 밀지만 밀리지 않음.
+  - `Static`: 움직이지 않음 (바닥과 벽).
+- **물리 파라미터:** `mass` (최소 0.01), `use_gravity`, `pushable` (false면, `Dynamic`은 다른 것에 의해 밀리지 않으며, 중력이나 스크립트로만 움직임), `freeze_rotation` (축 X/Y/Z별 잠금, 캡슐 캐릭터가 옆으로 쓰러지지 않게 하는 데 필수).
+
+## 4. Lua에서의 접촉 이벤트
+
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`.
+  - `other` 인수는 다른 엔티티의 **이름을 담은 문자열**이며, 완전한 엔티티 객체가 아닙니다. `.name`이나 `:send()`를 갖지 않습니다. 다른 엔티티에 접근해야 하면 `world.find(other)`를 사용하세요.
+- 힘과 임펄스 적용: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

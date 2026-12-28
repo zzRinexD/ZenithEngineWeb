@@ -1,0 +1,128 @@
+---
+title: 스크립트 간 보안과 통신
+description: 'isolation과 reach: Lua 스크립트 간 제어된 통신.'
+---
+
+많은 게임 엔진에서 어떤 스크립트든 씬의 임의 객체를 찾아 그 내부 변수를 무제한으로 수정할 수 있습니다. 처음에는 편해 보이지만, 중대형 프로젝트에서 조용한 버그, 숨겨진 의존성, 유지보수 어려운 코드를 유발합니다. Zenith Engine은 최소 권한 원칙에 기반한 양방향 보안 모델로 근본에서 해결합니다: 모든 스크립트는 완전히 격리된 블랙박스로 시작하며, 명시적으로 인가한 통신만 허용합니다.
+
+## 1. 이중 키 모델
+
+Script A (송신자)가 Script B (수신자)와 상호작용하려면 두 개의 독립 조건이 충족되어야 합니다:
+
+1. **출력 권한 (`reach`, 송신자):** Script A가 자신 밖을 보거나 행동할 권한이 있어야 합니다.
+2. **입력 권한 (`isolation`, 수신자):** Script B가 해당 작업에 필요한 수준으로 문을 열어야 합니다.
+
+어느 한쪽이 권한을 부여하지 않으면, 작업은 안전하게 거부되며 게임 실행이 깨지지 않습니다.
+
+## 2. 입력 권한: `isolation(0..4)`
+
+`isolation(level)` 함수는 일반적으로 수신자 스크립트의 `start()` 내에서 선언되며, 다른 스크립트가 그것으로 무엇을 할 수 있는지 결정합니다:
+
+| 레벨 | 이름 | 외부 스크립트에 허용하는 것 | 권장 용도 |
+|---|---|---|---|
+| 0 (기본) | 밀폐 | 아무것도 허용하지 않음: 누구도 그 변수를 읽거나, 메시지를 보내거나, 함수를 호출할 수 없음. | 중요한 내부 로직, 플레이어 컨트롤러, 변경되어서는 안 되는 UI 버튼. |
+| 1 | 읽기 전용 | 외부에서 공개 변수를 읽는 것을 허용 (`other.life`), 하지만 모든 쓰기는 차단. | 다른 스크립트가 조회만 하는 센서, 점수 마커, 상태 바. |
+| 2 | 메시징 | 변수 읽기와 `on_message`에서 `entity:send(message, data)`를 통한 분리된 명령 수신을 허용. | 내부 변수를 노출하지 않고 이벤트에 반응하는 문, 적, UI 패널, 시스템. |
+| 3 | 공개 호출 | 위 모든 것에 더해 스크립트의 공개 함수를 직접 호출 허용 (`other:activate()`), 단 직접 변수 쓰기는 차단. | 오디오 매니저, 스위치, 제어된 메서드 API를 가진 시스템. |
+| 4 | 개방 (읽기/쓰기) | 전체 접근: 변수 직접 읽기/쓰기, 메시징, 함수 호출. | 디버그 도구, 빠른 프로토타이핑, 완전히 신뢰할 수 있는 보조 컴포넌트. |
+
+> 스크립트가 `isolation(...)`을 호출하지 않으면, 그 기본 레벨은 항상 `0` (밀폐)입니다.
+
+## 3. 출력 권한: `reach(0..2)`
+
+`reach(level)` 함수는 송신자 스크립트에서 선언되며, 씬의 나머지에 대한 도달 범위를 정의합니다:
+
+| 레벨 | 이름 | 다른 엔티티에 대한 동작 | 권장 용도 |
+|---|---|---|---|
+| 0 (기본) | 로컬 | 자신의 엔티티에서만 작동. 외부 스크립트 접근 시도는 거부. | 자율 스크립트 (코인 회전, 움직이는 플랫폼, 시각 효과). |
+| 1 | 리스펙트풀 | 엔티티 검색 (`world.find`), 스크립트 읽기, 메시지 전송, 함수 호출 가능 (각 대상의 `isolation`을 항상 존중). | 대부분의 게임 스크립트 (플레이어, 무기, UI 버튼, 트리거). |
+| 2 | 소버린 | 대상 스크립트의 `isolation` 제한을 무시하고, 씬의 어떤 엔티티에도 전체 접근. | 마스터 게임 컨트롤러, 컷씬, 디버그 도구. |
+
+## 4. 호환성 테이블 (송신자 vs. 수신자)
+
+이 테이블은 `reach`를 가진 스크립트가 상대의 `isolation`에 따라 다른 스크립트와 상호작용하려 할 때 무엇이 일어나는지 보여줍니다:
+
+| 송신자가 요청한 액션 | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + 임의 `iso` |
+|---|---|---|---|---|---|---|---|
+| 참조 얻기 (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 공개 변수 읽기 | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 메시지 전송 (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| 공개 함수 호출 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 변수 직접 쓰기 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## 5. 실전 예시
+
+### 예시 A: 함수를 통한 안전한 통신 (`isolation(3)` + `reach(1)`)
+
+다른 스크립트가 중지시킬 수 있지만, 누구도 내부 볼륨을 실수로 변경할 수 없는 음악 매니저:
+
+```lua
+-- File: music_manager.lua (attached to the "Music" entity)
+isolation(3) -- Allows reading variables, receiving messages and calling public functions
+
+volume = 0.8
+local channel_id = nil
+
+function start()
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
+end
+
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
+    end
+end
+```
+
+UI 버튼이 깨끗하고 제어된 방식으로 음악 중지를 요청합니다:
+
+```lua
+-- File: mute_button.lua (attached to a UI Entity)
+isolation(0) -- Nobody external can alter this button
+reach(1)     -- Can interact with the world respecting permissions
+
+function on_click()
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
+        end
+    end
+end
+```
+
+### 예시 B: 메시지를 통한 완전한 디커플링 (`isolation(2)`)
+
+송신자가 대상의 `.lua` 파일 이름조차 알 필요가 없을 때, `isolation(2)`와 함께 `send(message, data)`를 사용합니다:
+
+```lua
+-- File: door.lua (Receiver)
+isolation(2) -- Only accepts reading and messages
+
+function on_message(message, data)
+    if message == "open" then
+        entity.position.y = entity.position.y + 3.0
+        log.info("Door opened by: " .. tostring(data))
+    end
+end
+```
+
+```lua
+-- File: lever.lua (Emitter)
+reach(1)
+
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
+    end
+end
+```
+
+## 6. 베스트 프랙티스
+
+- 항상 `isolation(0)`과 `reach(0)`으로 시작하세요: 실제 상호작용이 필요할 때만 레벨을 올리세요.
+- `isolation(4)`보다 `isolation(2)` 또는 `isolation(3)`을 우선하세요: 직접 쓰기 (`isolation(4)`) 대신 메시지나 함수를 노출하면, 내부 상태의 모든 변경을 스크립트 자체가 검증함을 보장합니다.
+- `reach(2)`는 글로벌 시스템을 위해 예약하세요: 레벨 매니저, 컷씬, 디버그 도구에서만 사용하세요.

@@ -1,0 +1,86 @@
+---
+title: ユーザーインターフェース
+description: 'UI Entities と Lua スクリプトを組み合わせて 2D インターフェースを構築。'
+---
+
+Zenith Engine では、ユーザーインターフェースはエンジンの他の部分と同じ哲学に従います: 「ボタン」「体力バー」「パネル」といった、魔法のようなコードを内部に隠した堅い型や既製ウィジェットはありません。代わりに、UI Entities (UI + Transform2D) と、ビジュアルの外観、レスポンシブなアンカー、クリック/キー/フォーカス時の挙動を宣言する Lua スクリプトを組み合わせてインターフェースを構築します。
+
+## 1. 最初の UI 要素の作り方
+
+1. 階層パネルでエンティティを作成をクリックし、**UI Entity** を選択します (または空のエンティティに UI と Transform2D コンポーネントを追加します)。
+   - 注: UI エンティティは厳密に 2D であり、Mesh、Collider、Physics などの 3D コンポーネントと混在できません。
+2. Inspector (または Viewport で 2D Gizmo を直接ドラッグ) で位置 (X, Y)、サイズ (Width, Height)、回転を調整します。
+3. ビジュアルプロパティとイベントを定義する `.lua` ファイルを持つ Script コンポーネントをアタッチします。
+
+## 2. 完全な例: ゼロからインタラクティブなボタンを構築
+
+ホバーで色が変わり、クリックでアクションを実行する矩形を作るには、Lua でプロパティとイベントを宣言するだけです:
+
+```lua
+isolation(0)
+reach(0)
+
+-- 1. Position and size (bidirectionally synced with the 2D Gizmo)
+position = { 100.0, 100.0 }
+size     = { 220.0, 60.0 }
+rotation = 0.0
+
+-- 2. Visual appearance (rounded SDF panel + centered text)
+visible = true
+enabled = true
+
+-- Colors accept either indexed tables `{ r, g, b, a }` or named tables `{ r = ..., g = ..., b = ..., a = ... }`, values 0..1:
+background_color = { 0.14, 0.18, 0.28, 0.95 }
+border_color     = { 0.35, 0.55, 0.95, 1.0 }
+border_width     = 2.0
+corner_radius    = 12.0
+
+text             = "Play"
+font_size        = 20
+color            = { r = 1, g = 1, b = 1, a = 1 }
+alignment        = "center"
+
+-- 3. Interaction events
+function on_hover_enter()
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+end
+
+function on_hover_exit()
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
+end
+
+function on_click()
+    log.info("Button pressed!")
+end
+```
+
+> イベントハンドラ内 (`on_hover_enter`、`on_click` など) では `ui.` プレフィックスを使ってください (`ui.background_color = ...`)。スクリプトのヘッダ (関数外) ではプレフィックスなしで宣言します (`background_color = { ... }`)。
+
+> インデックス付きテーブル `{ r, g, b, a }` と名前付きテーブル `{ r = ..., g = ..., b = ..., a = ... }` の両方が有効です; 欠けているチャンネルはデフォルト `0` (または `a` は `1`) になります。
+
+## 3. プレゼンス: Incidental (HUD) vs Diegetic (3D 世界)
+
+UI コンポーネントでは、インターフェースがどのようにどこに存在するかを選べます:
+
+- **Incidental (デフォルト):** 画面に直接投影されるインターフェース (HUD、メニュー、ライフマーカー、インベントリ)。
+  - `F6` で 3D 世界を一時停止してもアクティブでインタラクティブなままです。
+  - マウスクリックの受信に最高優先度を持ちます。
+- **Diegetic:** 3D 世界内部の実際の平面として投影されるインターフェース (XY、XZ、ZY)。コンピュータ画面、看板、制御パネル、オブジェクト上のインジケータに最適です。
+  - 3D エンティティの子にして、世界での位置に追従できます。
+  - 壁や 3D オブジェクトで遮蔽され、3D レイキャスティングでクリックに応答し、`F6` で一時停止すると世界と一緒に凍結します。
+
+## 4. レイヤー、階層、クリッピング (`clip_children`)
+
+- **レイヤー (`layer`):** 描画とインタラクションのマクロ順序 (1..∞) を定義します。`layer = 2` の要素は常に上に描画され、`layer = 1` の要素より先にクリックをキャプチャします。同じレイヤーでは、階層で下にある方が勝ちます。
+- **コンテナとクリッピング (`clip_children = true`):** UI エンティティを別の子にし、親で `clip_children = true` を有効にすると、親の矩形からはみ出すものは視覚的にもクリック的にもクリップされます (スクロール可能なリストに最適)。
+
+## 5. レスポンシブデザイン (`anchor` と `dock`) とキーボード
+
+- **アンカー (`anchor`):** 解像度が変わっても要素をウィンドウ/コンテナの相対ポイントに固定 (`"top_left"`、`"top_center"`、`"top_right"`、`"center"`、`"bottom_left"`、`"bottom_right"` など)。
+- **ドッキング (`dock`):** 要素を自動的に端に合わせる (`"top"`、`"bottom"`、`"left"`、`"right"`) か、コンテナ全体を埋める (`"fill"`)。
+- **キーボードナビゲーション:** `tab_stop = true` を有効にし、`tab_index` を割り当てて Tab / Shift+Tab でコントロールを巡回 (`on_focus()` と `on_blur()` を発火)、Enter または Space でアクティブ化 (`on_click()` を発火) します。
+
+## 6. Viewport のクイックコントロール
+
+- **グローバル「Show UI」トグル:** Viewport の上部バーで、3D シーン編集中に UI 全体のプレビューを非表示/表示できます。
+- **個別表示 (Show in Viewport):** 各 UI コンポーネントに独自のチェックボックスがあり、ゲーム中の見た目に影響せずエディタで非表示にできます。

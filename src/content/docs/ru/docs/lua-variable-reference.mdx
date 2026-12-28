@@ -1,0 +1,94 @@
+---
+title: Справочник переменных Lua
+description: 'Полный каталог переменных и свойств, доступных из Lua в Zenith Engine.'
+---
+
+Эта глава — полный каталог переменных и свойств, которые вы можете читать и изменять из Lua-скриптов Zenith Engine. Каждая запись описывает, что это, и приводит минимальный пример использования.
+
+## Сущность (`entity`)
+
+Векторы (`position`, `rotation`, `scale`) — это таблицы Lua `{x, y, z}`; глобального типа `Vec3` нет. Вы можете присвоить всю таблицу или изменять каждую ось по отдельности.
+
+| Переменная / свойство | Описание | Пример |
+|---|---|---|
+| `entity.name` | Имя сущности (чтение/запись). | `entity.name = "Player"` |
+| `entity.id` | Уникальный идентификатор. | `local id = entity.id` |
+| `entity.position` | Позиция (чтение/запись). Поддерживает полную таблицу `{x, y, z}` и изменение по осям. | `entity.position = { x = 0, y = 5, z = 0 }` или `entity.position.y = 5` |
+| `entity.rotation` | Вращение (чтение/запись). Поддерживает полную таблицу `{x, y, z}` и изменение по осям. | `entity.rotation = { x = 0, y = 90, z = 0 }` или `entity.rotation.y = 90` |
+| `entity.scale` | Масштаб (чтение/запись). Поддерживает полную таблицу `{x, y, z}` и изменение по осям. | `entity.scale = { x = 2, y = 2, z = 2 }` или `entity.scale.x = 2` |
+| `entity.world_position` | Позиция в мировом пространстве (чтение/запись). Поддерживает полную таблицу `{x, y, z}` и изменение по осям. | `entity.world_position = { x = 0, y = 5, z = 0 }` или `entity.world_position.y = 5` |
+| `entity.world_rotation` | Вращение в мировом пространстве в градусах (чтение/запись). Поддерживает полную таблицу `{x, y, z}` и изменение по осям. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` или `entity.world_rotation.y = 90` |
+| `entity.world_scale` | Масштаб в мировом пространстве (только чтение). | `local s = entity.world_scale` |
+| `entity.forward` | Нормализованный вектор направления forward (только чтение). | `local f = entity.forward` |
+| `entity.right` | Нормализованный вектор направления right (только чтение). | `local r = entity.right` |
+| `entity.up` | Нормализованный вектор направления up (только чтение). | `local u = entity.up` |
+| `entity.collider` | Подтаблица компонента Collider (чтение/запись). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | Форма коллизии (строка). Допустимые значения: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | Коэффициент трения (число). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | Упругость (0 = без отскока, 1 = идеальный отскок). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | Является ли коллайдер триггером (обнаруживает пересечение без блокировки). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | Локальное смещение `{ x, y, z }` относительно Transform сущности. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | Локальное вращение `[x, y, z]` в градусах (Эйлер, порядок YXZ). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | Локальный множитель масштаба `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | Пустой отступ вокруг коллайдера (метры). По умолчанию 0,01. | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Подтаблица компонента Light. Предоставляет `color`, `intensity` и `range` (range применяется к point-, spot- и area-светам). | `entity.light.intensity = 2.0` |
+| `entity.physics` | Подтаблица компонента Physics. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | Тип тела (строка). Допустимые значения: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | Масса в кг (минимум 0,01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | Применяется ли гравитация (булево). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | Могут ли другие тела толкать это (булево). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | Блокировка вращения по осям `[x, y, z]` (массив булевых). | `entity.physics.freeze_rotation = { false, true, false }` |
+
+## Время (`time`)
+
+| Переменная / свойство | Описание | Пример |
+|---|---|---|
+| `time.delta` | Дельта кадра в секундах. | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Накопленное время с начала режима Play. | `log.info(tostring(time.elapsed))` |
+
+## Текстура (`entity.texture`)
+
+| Переменная / свойство | Описание | Пример |
+|---|---|---|
+| `entity.texture.wrap_mode` | Режим маппирования текстуры (строка). Допустимые значения: `"repeat"` и `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV-tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV-смещение (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | Поворот UV в градусах (число). | `entity.texture.uv_rotation = 45` |
+
+Анимированный UV-скролл в `update(dt)`:
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
+## UI 2D (`entity.ui`)
+
+| Переменная / свойство | Описание | Пример |
+|---|---|---|
+| `entity.ui.presence` | Присутствие UI-элемента (строка). Допустимые значения: `"Incidental"` (HUD) и `"Diegetic"` (3D-мир). | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | Отображаемый текст (строка). | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | Локализуемый ключ текста (строка). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | Путь к текстуре (строка). | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | Выравнивание текста (строка). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | Слой отрисовки (число). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | Видимость (булево). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | Включён (булево). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | Цвет фона (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | Цвет рамки (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | Цвет тонирования (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | Основной цвет (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | Толщина рамки (число). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | Радиус углов (число). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | Размер шрифта (число). | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| Переменная / свойство | Описание | Пример |
+|---|---|---|
+| `entity.transform2d.position` | 2D-позиция (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D-размер (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | Вращение в градусах (число). | `entity.transform2d.rotation = 45` |
+
+> Декларативные UI-переменные (`visible`, `background_color`, `text` и др.) объявляются без префикса `entity.ui.` в заголовке UI-скрипта и документированы в главе **Справочник функций Lua** (`## Variables declarativas de UI`).

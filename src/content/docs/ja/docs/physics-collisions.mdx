@@ -1,0 +1,33 @@
+---
+title: 3D 物理と衝突
+description: '重さ、重力、剛性、Rapier 3D による接触検出。'
+---
+
+世界がエンティティ、モデル、テクスチャで埋まったら、次のステップはそれらに重さ、重力、剛性、接触検出を与えることです。
+
+## 1. Zenith Engine での物理の仕組み
+
+- シミュレーションは **1/60 秒の固定ステップ**で進行し、**Rapier 3D** に駆動され、重力は下向き (9.81 m/s²) です。
+- 物理とコライダーは 2 つの異なるコンポーネントに分かれます: `Collider` (衝突形状) と `Physics` (剛体のダイナミクス)。
+- `Collider` が形状を定義し、`Physics` コンポーネントがその動き方を定義します。
+
+## 2. Collider コンポーネント (衝突形状)
+
+- **高速な解析形状:** `Box` (単位立方体)、`Sphere` (単位球)、`Capsule` (直径 0.5、高さ 1.0)、`Mesh` (エンティティの mesh、trimesh または convex hull)、`Plane` (有限 quad)。
+- 実際のサイズは、単位形状に `Transform` のスケールを掛けたものになります。
+- **主要プロパティ:** `offset` (ローカル変位)、`rotation`、`scale` (乗数)、`friction`、`restitution` (反発)、`is_trigger` (不可視の検出ゾーン)。
+- **Trigger:** 移動をブロックせず重なりを検出; チェックポイント、罠、ゴールに最適です。
+
+## 3. Physics コンポーネント (剛体)
+
+- **3 つのボディタイプ:**
+  - `Dynamic`: 重力と力の影響を受ける。
+  - `Kinematic`: コードで動かされ、他を押すが押されない。
+  - `Static`: 不動 (床と壁)。
+- **物理パラメータ:** `mass` (最小 0.01)、`use_gravity`、`pushable` (false の場合、`Dynamic` は他に押されない; 重力またはスクリプトでのみ動く)、`freeze_rotation` (軸 X/Y/Z ごとのロック、カプセルキャラクターが横倒れしないようにするのに不可欠)。
+
+## 4. Lua での接触イベント
+
+- `on_collision(other)`、`on_collision_exit(other)`、`on_trigger(other)`、`on_trigger_exit(other)`。
+  - `other` 引数は他のエンティティの **名前を含む文字列** であり、完全なエンティティオブジェクトではありません。`.name` も `:send()` も持ちません。他のエンティティにアクセスする必要がある場合は `world.find(other)` を使ってください。
+- 力とインパルスを適用: `physics.set_velocity`、`physics.apply_impulse`、`physics.apply_force`、`physics.get_velocity`。

@@ -1,0 +1,133 @@
+---
+title: Lua 函数参考
+description: 'Zenith Engine 中 Lua 可用函数与变量的完整目录。'
+---
+
+本章是 Zenith Engine 的 Lua 脚本可用函数与变量的完整目录。每条目说明其作用并给出最小使用例。
+
+## 生命周期
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `start()` | Play 模式开始时调用一次。适合初始化状态。 | `function start() isolation(2) end` |
+| `on_hover_enter()` | 光标进入实体时 (UI)。 | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | 光标离开实体时 (UI)。 | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | 实体被按下时 (UI)。 | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | 实体被释放时 (UI)。 | `function on_released() log.info("released") end` |
+| `on_click()` | 实体被点击时 (UI)。 | `function on_click() log.info("click") end` |
+| `on_focus()` | 实体获得焦点时 (UI)。 | `function on_focus() log.info("focus") end` |
+| `on_blur()` | 实体失去焦点时 (UI)。 | `function on_blur() log.info("blur") end` |
+| `update(dt)` | 每帧调用一次。用于移动、输入与游戏逻辑。 | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | 每个固定物理步 (1/60 秒) 调用。用于物理与稳定移动。 | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | 固体接触开始时。 | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | 固体接触结束时。 | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | 进入 trigger 时。 | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | 离开 trigger 时。 | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | 收到 `entity:send(message, data)` 时。 | `function on_message(message, data) if message == "open" then ... end end` |
+
+## 安全
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `isolation(0..4)` | 设置输入级别：0 密闭 (默认)，4 开放。 | `isolation(2)` |
+| `reach(0..2)` | 设置输出级别：0 不交互，1 尊重目标的 isolation，2 忽略。 | `reach(1)` |
+
+## 实体 (`entity`)
+
+| 函数 / 属性 | 说明 | 示例 |
+|---|---|---|
+| `entity.position` | 实体位置 (表 `{x, y, z}`)。 | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | 实体旋转 (度数表 `{x, y, z}`)。 | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | 实体缩放 (表 `{x, y, z}`)。 | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | 获取另一脚本的引用 (受 isolation/reach 约束)。 | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | 向另一实体发送解耦消息。 | `entity:send("open", "Lever")` |
+
+## 物理 (`physics`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | 设置线速度。 | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | 返回当前速度。 | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | 施加瞬时冲量。 | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | 施加持续力。 | `physics.apply_force(0, 0, 10)` |
+
+## 音频 (`audio`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `audio.play(path[, volume])` | 播放一次 (2D)。 | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | 循环 (2D)。 | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | 在固定世界位置播放 (3D)。 | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | 绑定到实体播放一次 (3D)。 | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | 绑定到实体循环 (3D)。 | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | 暂停通道 (保持位置)。 | `audio.pause(channel_id)` |
+| `audio.resume(id)` | 恢复暂停的通道。 | `audio.resume(channel_id)` |
+| `audio.stop(id)` | 停止通道。 | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | 实时改变音量 (0..1)。 | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | 停止所有通道。 | `audio.stop_all()` |
+
+## 输入 (`input`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `input.is_key_down(key)` | 键当前是否按下？有效键：单个字母/数字 (`"w"`、`"a"`、`"1"`)、`"space"`、`"shift"`、`"control"`/`"ctrl"`、`"up"`/`"arrowup"`、`"down"`/`"arrowdown"`、`"left"`/`"arrowleft"`、`"right"`/`"arrowright"`、`"enter"`/`"return"`、`"escape"`/`"esc"`、`"tab"`、`"backspace"`。 | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | 本帧是否按下该键？与 `is_key_down` 相同的有效键。 | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | 移动轴 (-1..1)。 | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | 自上一帧以来的鼠标位移。 | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | 鼠标按钮是否按下？有效按钮：`"left"` (默认)、`"right"`、`"middle"`。 | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | 将光标锁定到窗口中心 (`true`，默认隐藏) 或释放 (`false`)。适合轨道/FPS 相机。在编辑器中，用 F6 暂停或 Esc 停止会自动释放光标。 | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | 光标当前被捕获时返回 `true`。 | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | 显式显示 (`true`) 或隐藏 (`false`) 系统指针。 | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | 系统指针可见时返回 `true`。 | `local vis = input.is_cursor_visible()` |
+
+## 世界 (`world`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `world.find(name)` | 按名称查找实体；返回实体或 `nil`。 | `local door = world.find("MainDoor")` |
+
+## UI 声明式变量 (在脚本头部不带 `ui.` 前缀声明)
+
+这些变量在 `.lua` 文件的顶层 (函数外) **不带** `ui.` 前缀声明，例如 `background_color = { r = 0.14, ... }`。在函数内通过 `ui.` 前缀读写，例如 `ui.background_color`。它们与 Inspector 同步。
+
+| 变量 (头部) | 函数内访问 | 说明 |
+|---|---|---|
+| `visible` | `ui.visible` | 显示/隐藏元素。 |
+| `enabled` | `ui.enabled` | 元素是否接收输入。 |
+| `position` | `ui.position` | 位置 `{ x, y }` (像素)。 |
+| `size` | `ui.size` | 尺寸 `{ width, height }` (像素)。 |
+| `rotation` | `ui.rotation` | 度数旋转。 |
+| `layer` | `ui.layer` | 绘制/交互顺序 (1..∞)。 |
+| `clip_children` | `ui.clip_children` | 裁剪子元素溢出。 |
+| `background_color` | `ui.background_color` | 背景 RGBA `{ r, g, b, a }` 或 `{ r = ..., g = ..., b = ..., a = ... }`，0..1。 |
+| `border_color` | `ui.border_color` | 边框 RGBA。 |
+| `border_width` | `ui.border_width` | 边框厚度 (像素)。 |
+| `corner_radius` | `ui.corner_radius` | 圆角半径 (像素)。 |
+| `text` | `ui.text` | 文本内容。 |
+| `font_size` | `ui.font_size` | 字号 (像素)。 |
+| `color` | `ui.color` | 文本颜色 RGBA。 |
+| `alignment` | `ui.alignment` | 文本对齐 (`"center"`、`"left"`、`"right"`)。 |
+| `anchor` | `ui.anchor` | 锚点名称 (`"top_left"`、`"center"`、...) 或表 `{ x, y }`。 |
+| `dock` | `ui.dock` | 停靠边 (`"none"`、`"top"`、`"bottom"`、`"left"`、`"right"`、`"fill"`)。 |
+| `tab_stop` | `ui.tab_stop` | 元素是否可通过 Tab 获得焦点。 |
+| `tab_index` | `ui.tab_index` | Tab 导航顺序。 |
+| `presence` | `ui.presence` | UI 元素的存在感 (`"Incidental"` HUD 或 `"Diegetic"` 3D 世界)。 |
+| `text_key` | `ui.text_key` | 可本地化文本键。 |
+| `texture` | `ui.texture` | 纹理路径。 |
+| `tint_color` | `ui.tint_color` | 着色 (r, g, b, a)。 |
+
+> 在脚本头部 (函数外) 无 `ui.` 前缀声明：`background_color = { r = 0.14, ... }`。在事件处理函数内 (`on_hover_enter`、`on_click` 等) 用 `ui.` 前缀读写：`ui.background_color = { ... }`。从其他实体使用 `entity.ui.background_color`。
+
+## Log (`log`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `log.info(text)` | 信息消息。 | `log.info("Hello")` |
+| `log.warn(text)` | 警告。 | `log.warn("Caution")` |
+| `log.error(text)` | 错误。 | `log.error("Failure")` |
+
+## 游戏 (`game`)
+
+| 函数 | 说明 | 示例 |
+|---|---|---|
+| `game.quit()` | 请求编辑器停止 Play 模式。 | `game.quit()` |

@@ -1,0 +1,133 @@
+---
+title: Справочник функций Lua
+description: 'Полный каталог функций и переменных, доступных из Lua в Zenith Engine.'
+---
+
+Эта глава — полный каталог функций и переменных, которые вы можете использовать из Lua-скриптов Zenith Engine. Каждая запись описывает, что она делает, и приводит минимальный пример использования.
+
+## Жизненный цикл
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `start()` | Вызывается один раз при старте режима Play. Идеально для инициализации состояния. | `function start() isolation(2) end` |
+| `on_hover_enter()` | Вызывается, когда курсор входит в сущность (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | Вызывается, когда курсор покидает сущность (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | Вызывается, когда сущность нажата (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | Вызывается, когда сущность отпущена (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | Вызывается, когда по сущности кликнули (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | Вызывается, когда сущность получает фокус (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | Вызывается, когда сущность теряет фокус (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | Вызывается один раз за кадр. Используйте для движения, ввода и игровой логики. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | Вызывается на каждом фиксированном шаге физики (1/60 с). Используйте для физики и стабильного движения. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | Вызывается, когда начинается твёрдый контакт. | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | Вызывается, когда твёрдый контакт заканчивается. | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | Вызывается при входе в триггер. | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | Вызывается при выходе из триггера. | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | Вызывается при получении `entity:send(message, data)`. | `function on_message(message, data) if message == "open" then ... end end` |
+
+## Безопасность
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `isolation(0..4)` | Задаёт уровень ввода: 0 герметичный (по умолчанию), 4 открытый. | `isolation(2)` |
+| `reach(0..2)` | Задаёт уровень вывода: 0 не взаимодействует, 1 уважает isolation назначения, 2 игнорирует. | `reach(1)` |
+
+## Сущность (`entity`)
+
+| Функция / свойство | Описание | Пример |
+|---|---|---|
+| `entity.position` | Позиция сущности (таблица `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Вращение сущности (таблица `{x, y, z}` в градусах). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Масштаб сущности (таблица `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | Получает ссылку на другой скрипт (подчиняется isolation/reach). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | Отправляет расцепленное сообщение другой сущности. | `entity:send("open", "Lever")` |
+
+## Физика (`physics`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | Задаёт линейную скорость. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | Возвращает текущую скорость. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | Применяет мгновенный импульс. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | Применяет непрерывную силу. | `physics.apply_force(0, 0, 10)` |
+
+## Аудио (`audio`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `audio.play(path[, volume])` | Воспроизводит один раз (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | Зацикливает (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | Воспроизводит в фиксированной мировой позиции (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | Воспроизводит один раз, привязанно к сущности (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | Зацикливает, привязанно к сущности (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | Ставит канал на паузу (сохраняет позицию). | `audio.pause(channel_id)` |
+| `audio.resume(id)` | Возобновляет приостановленный канал. | `audio.resume(channel_id)` |
+| `audio.stop(id)` | Останавливает канал. | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | Меняет громкость на лету (0..1). | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | Останавливает все каналы. | `audio.stop_all()` |
+
+## Ввод (`input`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `input.is_key_down(key)` | Клавиша сейчас нажата? Допустимые клавиши: одиночные буквы/цифры (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | Клавиша была нажата в этом кадре? Те же допустимые клавиши, что у `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | Ось движения (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | Смещение мыши с прошлого кадра. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | Кнопка мыши нажата? Допустимые кнопки: `"left"` (по умолчанию), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | Блокирует курсор в центре окна (`true`, по умолчанию скрыт) или освобождает (`false`). Идеально для орбитальных или FPS-камер. В редакторе пауза через F6 или остановка через Esc освобождают курсор автоматически. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | Возвращает `true`, если курсор сейчас захвачен. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | Явно показывает (`true`) или скрывает (`false`) системный указатель. | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | Возвращает `true`, если системный указатель видим. | `local vis = input.is_cursor_visible()` |
+
+## Мир (`world`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `world.find(name)` | Ищет сущность по имени; возвращает сущность или `nil`. | `local door = world.find("MainDoor")` |
+
+## Декларативные UI-переменные (объявляются без префикса `ui.` в заголовке скрипта)
+
+Эти переменные объявляются на верхнем уровне файла `.lua` (вне функций) **без** префикса `ui.`, например `background_color = { r = 0.14, ... }`. Внутри функций они читаются/записываются с префиксом `ui.`, например `ui.background_color`. Они синхронизируются с Inspector.
+
+| Переменная (заголовок) | Доступ в функциях | Описание |
+|---|---|---|
+| `visible` | `ui.visible` | Показать/скрыть элемент. |
+| `enabled` | `ui.enabled` | Получает ли элемент ввод. |
+| `position` | `ui.position` | Позиция `{ x, y }` в пикселях. |
+| `size` | `ui.size` | Размер `{ width, height }` в пикселях. |
+| `rotation` | `ui.rotation` | Вращение в градусах. |
+| `layer` | `ui.layer` | Порядок отрисовки/взаимодействия (1..∞). |
+| `clip_children` | `ui.clip_children` | Обрезка выхода за пределы дочерних элементов. |
+| `background_color` | `ui.background_color` | Фон RGBA `{ r, g, b, a }` или `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | Рамка RGBA. |
+| `border_width` | `ui.border_width` | Толщина рамки в пикселях. |
+| `corner_radius` | `ui.corner_radius` | Радиус скругления углов в пикселях. |
+| `text` | `ui.text` | Содержимое текста. |
+| `font_size` | `ui.font_size` | Размер шрифта в пикселях. |
+| `color` | `ui.color` | Цвет текста RGBA. |
+| `alignment` | `ui.alignment` | Выравнивание текста (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | Имя точки привязки (`"top_left"`, `"center"`, ...) или таблица `{ x, y }`. |
+| `dock` | `ui.dock` | Край прикрепления (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Может ли элемент получить фокус через Tab. |
+| `tab_index` | `ui.tab_index` | Порядок навигации Tab. |
+| `presence` | `ui.presence` | Присутствие UI-элемента (`"Incidental"` HUD или `"Diegetic"` 3D-мир). |
+| `text_key` | `ui.text_key` | Локализуемый ключ текста. |
+| `texture` | `ui.texture` | Путь к текстуре. |
+| `tint_color` | `ui.tint_color` | Цвет тонирования (r, g, b, a). |
+
+> В заголовке скрипта (вне функций) объявляйте их без префикса `ui.`: `background_color = { r = 0.14, ... }`. В обработчиках событий (`on_hover_enter`, `on_click` и др.) читайте/записывайте с префиксом `ui.`: `ui.background_color = { ... }`. Из другой сущности используйте `entity.ui.background_color`.
+
+## Log (`log`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `log.info(text)` | Информационное сообщение. | `log.info("Hello")` |
+| `log.warn(text)` | Предупреждение. | `log.warn("Caution")` |
+| `log.error(text)` | Ошибка. | `log.error("Failure")` |
+
+## Игра (`game`)
+
+| Функция | Описание | Пример |
+|---|---|---|
+| `game.quit()` | Просит редактор остановить режим Play. | `game.quit()` |

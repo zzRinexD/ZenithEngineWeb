@@ -1,0 +1,15 @@
+---
+title: 什麼是 Zenith Engine
+description: 'Zenith Engine 是什麼、從何而來、目標是什麼。'
+---
+
+Zenith Engine 是一個開源、輕量、高效能的 3D 遊戲引擎，從零用 Rust 與 Vulkan 構建，目標明確：讓你做遊戲時不必與引擎搏鬥。它是 **MIT 許可證**下的開源軟件：100% 免費，無版稅，適用於個人與商業項目。
+
+Zenith Engine 沒有拖着幾十年繼承的工具、無盡的菜單或數 GB 不必要的依賴，而是押注於乾淨、直接、可預測的架構，其中每一塊都有明確目的。
+
+## 核心支柱
+
+- **場景與組件 (封裝的 ECS)：** 一切從空實體開始，通過顯式組件 (`Transform`、`MeshRenderer`、`Light`、`Camera`、`UI`、`Script`、`Collider`、`Physics`) 獲得身份。實體可以有父子層級 (`Parent`/`Children`)，名稱在場景內唯一。引擎內部封裝 `hecs`，不在公開 API 中暴露其類型。
+- **Lua 5.4 腳本：** 腳本也是組件。要給實體行爲，添加 Script 組件並指向對應的 `.lua` 檔案。從那裏你可以快速、安全地編寫場景與界面邏輯，具備雙向腳本隔離 (`isolation` 與 `reach`)。
+- **純 Vulkan 1.3 算繪：** 快速 3D 圖形，帶動態陰影 (最多 8 盞燈，同時 4 盞投射陰影：directional、point、spot、area)、glTF/GLB 模型與集成 2D SDF 管線，針對在 modest 硬件上流暢運行優化。
+- **平臺：** Windows x64 (版本 0.9-beta)。Linux 與 Android 計劃在未來版本支持。

@@ -1,0 +1,62 @@
+---
+title: 비주얼 에디터
+description: 'GameDitor 해부: 패널, 내비게이션, Play 모드.'
+---
+
+Lua 코드나 물리 이야기 전에, 에디터 창 내에서 오리엔테이션을 잡는 것이 가치 있습니다. 인터페이스가 어떻게 구성되어 있는지, 카메라를 어떻게 움직이는지, 각 부분이 무엇을 하는지 여기에 보여주어, 길을 잃지 않고 작업할 수 있게 합니다.
+
+## 인터페이스 구성 (4개 패널 + 상태 바)
+
+GameDitor는 윈도우를 고정으로 5개 구역으로 나눕니다: 상단 메뉴 바, 왼쪽 계층, 오른쪽 컴포넌트/Inspector, 중앙 Viewport, Viewport 아래에만 있는 Explorer. 하단에는 상태 바도 있습니다.
+
+- **메뉴 바 (상단):** 애플리케이션 명령 (파일 등).
+- **계층 (왼쪽):** 현재 씬의 활성 엔티티 트리. 부모-자식 관계 추적, 엔티티 생성 (빈, 폴더, 카메라, UI 엔티티, Cube, Sphere, Capsule, Plane, Light), 이름 변경 또는 삭제.
+- **Explorer (하단, Viewport 아래):** 프로젝트 폴더의 실제 파일 브라우저 (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`), 그리고 프리미티브 prefab (Cube, Sphere, Capsule, Plane) 빠른 생성.
+- **컴포넌트 / Inspector (오른쪽):** 선택한 엔티티의 편집 가능한 속성 (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script). 완전한 Undo/Redo 히스토리 (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (중앙):** 그리드, 충돌, UI 미리보기를 전환하는 상단 토글이 있는 라이브 작업 영역.
+
+## Viewport 표시 토글
+
+Viewport 상단 바는 `game.zenproj`에 저장되는 가시성 스위치를 제공합니다:
+
+- **Collisions** — 콜라이더 기즈모 표시/숨김.
+- **UI** — UI 엔티티 표시/숨김.
+- **Logical entities** — 렌더링되지 않는 (로직만) 엔티티 표시/숨김.
+- **Lighting** — 씬 조명 토글.
+- **Grid** — 작업 그리드 표시/숨김.
+
+## 통합 콘솔
+
+하단 패널은 **Explorer**와 **Console**을 전환합니다; Play 모드 (F5)에 들어가면 자동으로 Console로 전환됩니다. Console에는 2개의 탭이 있습니다:
+
+- **Errors / Logs:** 필터 (All, Warnings, Errors, Info)가 있는 카드, 검색 상자, 확장 가능한 스택 트레이스백, `.lua` 파일의 문제 라인으로 직접 점프하는 **Open in editor** 버튼.
+- **Terminal:** `zenith` CLI 실행 파일에 직접 접근할 수 있는 실제 시스템 터미널 (PowerShell / bash).
+
+## Viewport에서의 내비게이션과 조작
+
+- **자유 카메라:** Viewport 위에서 `Right-click`을 누른 채 (놓지 않고) 카메라를 캡처합니다. 키로 이동과 시점 변경이 가능합니다:
+  - `W` / `S`: 전진 / 후진.
+  - `A` / `D`: 좌 / 우 이동.
+  - `Space`: 위; `Ctrl` 또는 `C`: 아래.
+  - `Shift`: 빠르게.
+  - 오른쪽 버튼을 누른 채 마우스로 드래그하여 카메라 회전.
+- **인터랙티브 기즈모:** 월드의 3D 객체와 화면의 2D UI 엔티티에서, 기즈모로 이동, 회전, 스케일이 가능합니다. 기즈모를 클릭하여 해당 객체에 작용합니다.
+- **Local / Global space:** Inspector는 자식 엔티티를 로컬 또는 월드 공간에서 편집하는 Local/Global 토글을 제공합니다; 3D 기즈모는 같은 공간에서 작동합니다.
+
+## Play 모드와 즉시 테스트
+
+- **F5 (Play):** 에디터 내에서 물리, 오디오, Lua 스크립트를 즉시 시작합니다. `F6`으로 일시 정지.
+- **Esc (Stop):** Play를 중지하고 Play를 누르기 전과 정확히 같은 상태로 씬을 복원합니다.
+- **Viewport의 커서 제어:** 스크립트가 `input.set_cursor_locked(true)`를 호출하면, Viewport 내부를 클릭하여 커서를 캡처하고 게임 카메라를 제어할 수 있습니다; `Esc`로 시뮬레이션을 중지하지 않고 해제할 수 있습니다. 게임이 커서를 잠그지 않으면, UI와 상호작용할 수 있도록 자유롭게 유지되며, 게임 실행 중에도 Viewport 내에서 오른쪽 드래그를 유지하여 자유 카메라로 씬을 검사할 수 있습니다.
+- **GPU 자동 저장 (Edit 모드):** Edit 모드에서 Viewport는 유휴 시 자동 GPU 절약 모드로 들어가고, Inspector, 계층, `zenith` CLI에서 변경이 발생할 때마다 즉시 새로고침합니다.
+
+## 통합 Lua 코드 에디터
+
+프로젝트의 각 `.lua` 파일 (예: `scripts/` 또는 `assets/scripts/` 폴더)은 Viewport 옆 중앙 영역에 자체 탭으로 열립니다.
+
+- **코드 탭:** `.lua` 열기 (Explorer에서 더블클릭, 또는 계층 메뉴를 통해)는 파일 이름과 미저장 변경이 있으면 점이 있는 탭을 표시합니다. 탭은 닫기 버튼으로 닫힙니다.
+- **임베디드 에디터:** 텍스트는 키보드로 편집 (Tab은 4스페이스 삽입, Enter는 블록 들여쓰기 유지), 구문 하이라이팅이 Lua 토큰 (함수, 테이블, 숫자 등)을 색칠합니다.
+- **저장:** `Ctrl+S`로 문서를 프로젝트 경로에 저장하여, 디스크의 파일이 업데이트됩니다.
+- **Inspector와 동기화 (Lua → Inspector/Viewport):** 통합 코드 에디터에서 작성한 변경은 파일 저장 (`Ctrl+S`) 시에만 Inspector와 엔티티 트랜스폼에 적용되어, 입력 중 실수 변경을 방지합니다.
+- **Inspector와 동기화 (Inspector/2D Gizmo → Lua):** Inspector에서 변수 변경이나 2D Gizmo 드래그는 `.lua` 파일을 업데이트하고 즉시 자동 저장합니다.
+- **UI 트랜스폼:** `.lua`가 2D UI 엔티티의 트랜스폼 (위치, 크기, 회전)을 정의하면, Viewport나 Inspector에서 트랜스폼이 변경될 때 그 리터럴이 자동으로 다시 작성됩니다.

@@ -1,0 +1,133 @@
+---
+title: Lua 함수 레퍼런스
+description: 'Zenith Engine의 Lua에서 사용 가능한 함수와 변수의 완전한 카탈로그.'
+---
+
+이 장은 Zenith Engine의 Lua 스크립트에서 사용할 수 있는 함수와 변수의 완전한 카탈로그입니다. 각 항목은 그것이 무엇을 하는지와 최소 사용 예를 보여줍니다.
+
+## 라이프사이클
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `start()` | Play 모드 시작 시 한 번 호출됩니다. 상태 초기화에 이상적입니다. | `function start() isolation(2) end` |
+| `on_hover_enter()` | 커서가 엔티티에 들어올 때 (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | 커서가 엔티티에서 나올 때 (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | 엔티티가 눌렸을 때 (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | 엔티티가 놓였을 때 (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | 엔티티가 클릭되었을 때 (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | 엔티티가 포커스를 얻었을 때 (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | 엔티티가 포커스를 잃었을 때 (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | 프레임마다 한 번 호출됩니다. 이동, 입력, 게임 로직에 사용합니다. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | 고정 물리 스텝 (1/60초)마다 호출됩니다. 물리와 안정적인 이동에 사용합니다. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | 고체 접촉이 시작될 때. | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | 고체 접촉이 끝날 때. | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | 트리거에 들어갈 때. | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | 트리거에서 나올 때. | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | `entity:send(message, data)`를 수신할 때. | `function on_message(message, data) if message == "open" then ... end end` |
+
+## 보안
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `isolation(0..4)` | 입력 레벨 설정: 0 밀폐 (기본), 4 개방. | `isolation(2)` |
+| `reach(0..2)` | 출력 레벨 설정: 0은 상호작용 안 함, 1은 대상의 isolation 존중, 2는 무시. | `reach(1)` |
+
+## 엔티티 (`entity`)
+
+| 함수 / 속성 | 설명 | 예 |
+|---|---|---|
+| `entity.position` | 엔티티 위치 (테이블 `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | 엔티티 회전 (도 단위 테이블 `{x, y, z}`). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | 엔티티 스케일 (테이블 `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | 다른 스크립트에 대한 참조 획득 (isolation/reach 적용). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | 다른 엔티티에 디커플된 메시지 전송. | `entity:send("open", "Lever")` |
+
+## 물리 (`physics`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | 선형 속도 설정. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | 현재 속도 반환. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | 즉시 임펄스 적용. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | 지속적인 힘 적용. | `physics.apply_force(0, 0, 10)` |
+
+## 오디오 (`audio`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `audio.play(path[, volume])` | 한 번 재생 (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | 루프 (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | 고정 월드 위치에서 재생 (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | 엔티티에 묶여 한 번 재생 (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | 엔티티에 묶여 루프 (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | 채널 일시 정지 (위치 유지). | `audio.pause(channel_id)` |
+| `audio.resume(id)` | 일시 정지된 채널 재개. | `audio.resume(channel_id)` |
+| `audio.stop(id)` | 채널 정지. | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | 라이브로 볼륨 변경 (0..1). | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | 모든 채널 정지. | `audio.stop_all()` |
+
+## 입력 (`input`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `input.is_key_down(key)` | 키가 지금 눌려 있는가? 유효한 키: 단일 문자/숫자 (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | 이번 프레임에 키가 눌렸는가? `is_key_down`과 동일한 유효 키. | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | 이동 축 (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | 지난 프레임 이후 마우스 이동량. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | 마우스 버튼이 눌려 있는가? 유효한 버튼: `"left"` (기본), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | 커서를 윈도우 중앙에 잠금 (`true`, 기본 숨김) 또는 해제 (`false`). 오비탈/FPS 카메라에 이상적. 에디터에서는 F6으로 일시 정지 또는 Esc로 중지 시 커서가 자동 해제됩니다. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | 커서가 현재 캡처되어 있으면 `true` 반환. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | 시스템 포인터를 명시적으로 표시 (`true`) 또는 숨김 (`false`). | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | 시스템 포인터가 보이면 `true` 반환. | `local vis = input.is_cursor_visible()` |
+
+## 월드 (`world`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `world.find(name)` | 이름으로 엔티티 찾기; 엔티티 또는 `nil` 반환. | `local door = world.find("MainDoor")` |
+
+## UI 선언적 변수 (스크립트 헤더에서 `ui.` 접두사 없이 선언)
+
+이 변수들은 `.lua` 파일의 최상위 (함수 밖)에서 **`ui.` 접두사 없이** 선언됩니다. 예: `background_color = { r = 0.14, ... }`. 함수 내에서는 `ui.` 접두사로 읽기/쓰기합니다. 예: `ui.background_color`. Inspector와 동기화됩니다.
+
+| 변수 (헤더) | 함수 내 접근 | 설명 |
+|---|---|---|
+| `visible` | `ui.visible` | 요소 표시/숨김. |
+| `enabled` | `ui.enabled` | 요소가 입력을 받는지. |
+| `position` | `ui.position` | 픽셀 단위 위치 `{ x, y }`. |
+| `size` | `ui.size` | 픽셀 단위 크기 `{ width, height }`. |
+| `rotation` | `ui.rotation` | 도 단위 회전. |
+| `layer` | `ui.layer` | 그리기/상호작용 순서 (1..∞). |
+| `clip_children` | `ui.clip_children` | 자식 요소의 overflow 클리핑. |
+| `background_color` | `ui.background_color` | 배경 RGBA `{ r, g, b, a }` 또는 `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | 테두리 RGBA. |
+| `border_width` | `ui.border_width` | 테두리 두께 (픽셀). |
+| `corner_radius` | `ui.corner_radius` | 모서리 둥글기 반경 (픽셀). |
+| `text` | `ui.text` | 텍스트 내용. |
+| `font_size` | `ui.font_size` | 폰트 크기 (픽셀). |
+| `color` | `ui.color` | 텍스트 색 RGBA. |
+| `alignment` | `ui.alignment` | 텍스트 정렬 (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | 앵커 포인트 이름 (`"top_left"`, `"center"`, ...) 또는 테이블 `{ x, y }`. |
+| `dock` | `ui.dock` | 도킹 엣지 (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Tab으로 포커스를 받을 수 있는지. |
+| `tab_index` | `ui.tab_index` | Tab 내비게이션 순서. |
+| `presence` | `ui.presence` | UI 요소의 프레즌스 (`"Incidental"` HUD 또는 `"Diegetic"` 3D 세계). |
+| `text_key` | `ui.text_key` | 로컬라이즈 가능한 텍스트 키. |
+| `texture` | `ui.texture` | 텍스처 경로. |
+| `tint_color` | `ui.tint_color` | 틴트 색 (r, g, b, a). |
+
+> 스크립트 헤더 (함수 밖)에서는 `ui.` 접두사 없이 선언: `background_color = { r = 0.14, ... }`. 이벤트 핸들러 내 (`on_hover_enter`, `on_click` 등)에서는 `ui.` 접두사로 읽기/쓰기: `ui.background_color = { ... }`. 다른 엔티티에서는 `entity.ui.background_color`를 사용합니다.
+
+## Log (`log`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `log.info(text)` | 정보 메시지. | `log.info("Hello")` |
+| `log.warn(text)` | 경고. | `log.warn("Caution")` |
+| `log.error(text)` | 오류. | `log.error("Failure")` |
+
+## 게임 (`game`)
+
+| 함수 | 설명 | 예 |
+|---|---|---|
+| `game.quit()` | 에디터에 Play 모드 중지를 요청. | `game.quit()` |

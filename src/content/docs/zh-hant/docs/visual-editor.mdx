@@ -1,0 +1,62 @@
+---
+title: 視覺化編輯器
+description: 'GameDitor 解析：面板、導航與 Play 模式。'
+---
+
+在討論 Lua 代碼或物理之前，先熟悉編輯器窗口很有幫助。
+
+## 界面構成 (4 個面板 + 狀態欄)
+
+GameDitor 將窗口固定分爲五個區域：頂部菜單欄、左側層級、右側組件/Inspector、中央 Viewport，以及僅位於 Viewport 下方的 Explorer。底部還有狀態欄。
+
+- **菜單欄 (頂部)：** 應用命令 (檔案等)。
+- **層級 (左側)：** 當前場景中活動實體的樹。可跟蹤父子關係、創建實體 (空、檔案夾、相機、UI 實體、立方體、球體、膠囊、平面、燈光) 並重命名或刪除。
+- **Explorer (下方，Viewport 之下)：** 項目檔案夾的真實檔案瀏覽器 (`scenes/`、`assets/models/`、`textures/`、`audio/`、`scripts/`)，以及快速創建基本體 prefab (立方體、球體、膠囊、平面)。
+- **組件 / Inspector (右側)：** 所選實體的可編輯屬性 (Transform、Mesh、Texture、Collider、Physics、Light、Camera、UI、Script)，帶完整撤銷/重做歷史 (`Ctrl+Z` / `Ctrl+Y`)。
+- **Viewport (中央)：** 實時工作區，頂部有切換網格、碰撞與 UI 預覽的開關。
+
+## Viewport 顯示開關
+
+Viewport 頂部欄提供保存在 `game.zenproj` 中的可見性開關：
+
+- **Collisions** — 顯示/隱藏碰撞體 gizmo。
+- **UI** — 顯示/隱藏 UI 實體。
+- **Logical entities** — 顯示/隱藏不可算繪 (僅邏輯) 的實體。
+- **Lighting** — 切換場景光照。
+- **Grid** — 顯示/隱藏工作網格。
+
+## 集成控制檯
+
+底部面板在 **Explorer** 與 **Console** 之間切換；進入 Play 模式 (F5) 時自動切換到 Console。Console 有兩個標籤頁：
+
+- **Errors / Logs：** 帶過濾器 (All、Warnings、Errors、Info) 的卡片、搜索框、可展開的棧回溯，以及 **Open in editor** 按鈕，直接跳轉到 `.lua` 檔案中的問題行。
+- **Terminal：** 真實的系統終端 (PowerShell / bash)，可直接訪問 `zenith` CLI 可執行檔案。
+
+## Viewport 中的導航與操作
+
+- **自由相機：** 在 Viewport 上按住 `Right-click` (不鬆開) 以捕獲相機。用按鍵移動與改變視角：
+  - `W` / `S`：前進 / 後退。
+  - `A` / `D`：左移 / 右移。
+  - `Space`：上；`Ctrl` 或 `C`：下。
+  - `Shift`：更快。
+  - 按住右鍵時拖動鼠標旋轉相機。
+- **交互式 gizmo：** 世界中的 3D 對象與屏幕上的 2D UI 實體上，gizmo 允許移動、旋轉與縮放。點擊 gizmo 以作用於對應對象。
+- **Local / Global space：** Inspector 提供 Local/Global 切換，以在區域或世界空間中編輯子實體；3D gizmo 在相同空間工作。
+
+## Play 模式與即時測試
+
+- **F5 (Play)：** 在編輯器內即時啓動物理、音頻與 Lua 腳本。`F6` 暫停。
+- **Esc (Stop)：** 停止 Play 並精確恢復按下 Play 前的場景。
+- **Viewport 中的光標控制：** 當腳本調用 `input.set_cursor_locked(true)` 時，點擊 Viewport 內部捕獲光標並控制遊戲相機；按 `Esc` 釋放而不停止模擬。當遊戲不鎖定光標時，它保持自由以與 UI 交互，你仍可在遊戲運行時在 Viewport 內按住右鍵拖動，用自由相機檢視場景。
+- **GPU 自動保存 (Edit 模式)：** 在 Edit 模式下，Viewport 在空閒時進入自動 GPU 節約，並在 Inspector、層級或 `zenith` CLI 發生任何更改時即時刷新。
+
+## 集成 Lua 代碼編輯器
+
+項目內的每個 `.lua` 檔案 (例如 `scripts/` 或 `assets/scripts/` 檔案夾) 都在中央區域 (Viewport 旁邊) 以獨立標籤頁打開。
+
+- **代碼標籤頁：** 打開 `.lua` (在 Explorer 中雙擊，或通過層級菜單) 會顯示帶檔案名的標籤頁，若有未保存更改則帶點。標籤頁可通過關閉按鈕關閉。
+- **嵌入式編輯器：** 文本用鍵盤編輯 (Tab 插入四個空格，Enter 保持塊縮進)，語法高亮爲 Lua 令牌 (函式、表、數字等) 着色。
+- **保存：** `Ctrl+S` 將文檔保存到項目路徑，更新磁盤上的檔案。
+- **與 Inspector 同步 (Lua → Inspector/Viewport)：** 在集成代碼編輯器中寫入的更改僅在保存檔案 (`Ctrl+S`) 時應用到 Inspector 與實體變換，避免輸入時的意外更改。
+- **與 Inspector 同步 (Inspector/2D Gizmo → Lua)：** 在 Inspector 中修改變數或拖動 2D Gizmo 會更新 `.lua` 檔案並立即自動保存。
+- **UI 變換：** 若 `.lua` 定義了 2D UI 實體的變換 (位置、大小、旋轉)，這些字面量會在 Viewport 或 Inspector 中更改變換時自動重寫。
