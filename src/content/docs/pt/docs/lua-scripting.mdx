@@ -1,0 +1,30 @@
+---
+title: Scripting em Lua
+description: 'Cada Script tem sua própria VM Lua 5.4: ciclo de vida, variáveis públicas e controle de entidade.'
+---
+
+Cada componente `Script` de uma entidade executa seu próprio código Lua 5.4 em uma máquina virtual independente. Assim, um arquivo `.lua` não pode colidir acidentalmente com outro, e cada um tem seu próprio ambiente e estado.
+
+## 1. Arquitetura de execução
+
+- Cada `Script` tem sua **própria máquina virtual Lua 5.4**: zero colisões acidentais entre arquivos `.lua`.
+- Os scripts rodam apenas no **modo Play** (F5): pressionar Esc (Stop) restaura a cena e destrói as máquinas.
+
+## 2. Fluxo de execução (Ciclo de vida)
+
+- **`start()`**: chamada uma vez quando o modo Play inicia. Ideal para inicializar estado.
+- **`update(dt)`**: chamada uma vez por frame. Use para movimento, entrada e lógica de jogo.
+- **`fixed_update(dt)`**: chamada por passo fixo de física (1/60 s). Use para física e movimento estável.
+- **Eventos:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, mais eventos de UI (`on_click`, etc.).
+
+## 3. Variáveis públicas no Inspector
+
+- As variáveis públicas de um script (campos numéricos, booleanos e de string no topo) são detectadas automaticamente e exibidas no Inspector.
+- Elas podem ser ajustadas no editor sem tocar no código: por exemplo `velocidad = 5.0` ou `activo = true`.
+- As alterações aplicam-se ao vivo durante o modo Play e são registradas no histórico de desfazer/refazer.
+
+## 4. Controle da própria entidade
+
+- Cada script tem acesso a `entity` (sua entidade) e seus componentes: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Também aos namespaces como `physics`, `input`, `audio`, `world`, `time`, `log` e `game`.
+- Para o catálogo completo de variáveis e funções, veja os capítulos **Referência de Variáveis** e **Referência de Funções**.

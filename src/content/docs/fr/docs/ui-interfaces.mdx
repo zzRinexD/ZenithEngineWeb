@@ -1,0 +1,86 @@
+---
+title: Interfaces utilisateur
+description: 'Construisez des interfaces 2D en combinant les UI Entities et les scripts Lua.'
+---
+
+Dans Zenith Engine, les interfaces utilisateur suivent exactement la même philosophie que le reste du moteur : pas de types rigides ni de widgets préfabriqués comme « Bouton », « Barre de vie » ou « Panneau » cachant du code magique en dessous. À la place, une interface se construit en combinant des UI Entities (UI + Transform2D) avec un script Lua où vous déclarez son apparence visuelle, son ancrage réactif et son comportement lors des clics, des touches ou du focus.
+
+## 1. Comment créer votre premier élément d'UI
+
+1. Dans le panneau Hiérarchie, cliquez sur créer une entité et sélectionnez **UI Entity** (ou ajoutez les composants UI et Transform2D à une entité vide).
+   - Note : une entité d'UI est strictement 2D et ne peut pas être mélangée avec des composants 3D comme Mesh, Collider ou Physics.
+2. Dans l'Inspector (ou en faisant glisser directement le Gizmo 2D dans le Viewport), ajustez sa position (X, Y), sa taille (Width, Height) et sa rotation.
+3. Attachez un composant Script avec un fichier `.lua` où vous définissez ses propriétés visuelles et ses événements.
+
+## 2. Exemple complet : construire un bouton interactif de zéro
+
+Pour qu'un rectangle se comporte comme un bouton qui change de couleur au survol et exécute une action au clic, il suffit de déclarer ses propriétés et ses événements en Lua :
+
+```lua
+isolation(0)
+reach(0)
+
+-- 1. Position and size (bidirectionally synced with the 2D Gizmo)
+position = { 100.0, 100.0 }
+size     = { 220.0, 60.0 }
+rotation = 0.0
+
+-- 2. Visual appearance (rounded SDF panel + centered text)
+visible = true
+enabled = true
+
+-- Colors accept either indexed tables `{ r, g, b, a }` or named tables `{ r = ..., g = ..., b = ..., a = ... }`, values 0..1:
+background_color = { 0.14, 0.18, 0.28, 0.95 }
+border_color     = { 0.35, 0.55, 0.95, 1.0 }
+border_width     = 2.0
+corner_radius    = 12.0
+
+text             = "Play"
+font_size        = 20
+color            = { r = 1, g = 1, b = 1, a = 1 }
+alignment        = "center"
+
+-- 3. Interaction events
+function on_hover_enter()
+    ui.background_color = { r = 0.22, g = 0.30, b = 0.48, a = 0.98 }
+end
+
+function on_hover_exit()
+    ui.background_color = { 0.14, 0.18, 0.28, 0.95 }
+end
+
+function on_click()
+    log.info("Button pressed!")
+end
+```
+
+> À l'intérieur des gestionnaires d'événement (`on_hover_enter`, `on_click`, etc.) utilisez le préfixe `ui.` (`ui.background_color = ...`). Dans l'en-tête du script (hors des fonctions) déclarez-les sans préfixe (`background_color = { ... }`).
+
+> Les tables indexées `{ r, g, b, a }` et nommées `{ r = ..., g = ..., b = ..., a = ... }` sont toutes deux valides ; les canaux manquants prennent la valeur par défaut `0` (ou `1` pour `a`).
+
+## 3. Présence : Incidental (HUD) vs Diégétique (monde 3D)
+
+Dans le composant UI, vous pouvez choisir comment et où l'interface existe :
+
+- **Incidental (par défaut) :** interface projetée directement à l'écran (HUD, menus, marqueurs de vie, inventaire).
+  - Reste active et interactive même en mettant le monde 3D en pause avec `F6`.
+  - A la priorité maximale pour recevoir les clics de souris.
+- **Diégétique :** interface projetée comme un plan réel à l'intérieur du monde 3D (XY, XZ ou ZY), idéale pour les écrans d'ordinateur, les panneaux, les tableaux de bord ou les indicateurs sur des objets.
+  - Peut être un enfant d'une entité 3D pour suivre sa position dans le monde.
+  - Est occluse par les murs et les objets 3D, répond aux clics via le raycasting 3D et gèle avec le monde lors de la pause avec `F6`.
+
+## 4. Couches, hiérarchie et clipping (`clip_children`)
+
+- **Couches (`layer`) :** définit l'ordre macro de dessin et d'interaction (1..∞). Un élément avec `layer = 2` est toujours dessiné au-dessus et capture les clics avant un élément avec `layer = 1`. À couche égale, celui qui est le plus bas dans la Hiérarchie l'emporte.
+- **Conteneurs et clipping (`clip_children = true`) :** si vous faites d'une UI entity un enfant d'une autre et activez `clip_children = true` sur le parent, tout ce qui déborde du rectangle du parent est rogné à la fois visuellement et pour les clics (idéal pour les listes défilables).
+
+## 5. Design réactif (`anchor` et `dock`) et clavier
+
+- **Ancrages (`anchor`) :** garde l'élément épinglé à un point relatif de la fenêtre ou du conteneur lorsque la résolution change (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
+- **Ancrage aux bords (`dock`) :** ajuste automatiquement l'élément sur un bord (`"top"`, `"bottom"`, `"left"`, `"right"`) ou remplit tout le conteneur (`"fill"`).
+- **Navigation au clavier :** activez `tab_stop = true` et assignez `tab_index` pour parcourir vos contrôles avec Tab / Shift+Tab (déclenchant `on_focus()` et `on_blur()`) et les activer avec Entrée ou Espace (déclenchant `on_click()`).
+
+## 6. Contrôles rapides dans le Viewport
+
+- **Toggle global « Show UI » :** dans la barre supérieure du Viewport, vous pouvez masquer ou afficher l'aperçu de toute l'UI pendant l'édition de la scène 3D.
+- **Visibilité individuelle (Show in Viewport) :** chaque composant d'UI a sa propre case à cocher pour le masquer dans l'éditeur sans affecter son apparence pendant le jeu.

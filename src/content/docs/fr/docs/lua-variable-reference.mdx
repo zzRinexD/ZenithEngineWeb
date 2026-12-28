@@ -1,0 +1,94 @@
+---
+title: Référence des variables Lua
+description: 'Catalogue complet des variables et propriétés disponibles depuis Lua dans Zenith Engine.'
+---
+
+Ce chapitre est le catalogue complet des variables et des propriétés que vous pouvez lire et modifier depuis les scripts Lua de Zenith Engine. Chaque entrée indique ce qu'elle est et un exemple minimal d'utilisation.
+
+## Entité (`entity`)
+
+Les vecteurs (`position`, `rotation`, `scale`) sont des tableaux Lua `{x, y, z}` ; il n'existe pas de type global `Vec3`. Vous pouvez assigner le tableau complet ou modifier chaque axe individuellement.
+
+| Variable / propriété | Description | Exemple |
+|---|---|---|
+| `entity.name` | Nom de l'entité (lecture/écriture). | `entity.name = "Player"` |
+| `entity.id` | Identifiant unique. | `local id = entity.id` |
+| `entity.position` | Position (lecture/écriture). Supporte le tableau complet `{x, y, z}` et la modification par axe. | `entity.position = { x = 0, y = 5, z = 0 }` ou `entity.position.y = 5` |
+| `entity.rotation` | Rotation (lecture/écriture). Supporte le tableau complet `{x, y, z}` et la modification par axe. | `entity.rotation = { x = 0, y = 90, z = 0 }` ou `entity.rotation.y = 90` |
+| `entity.scale` | Échelle (lecture/écriture). Supporte le tableau complet `{x, y, z}` et la modification par axe. | `entity.scale = { x = 2, y = 2, z = 2 }` ou `entity.scale.x = 2` |
+| `entity.world_position` | Position dans l'espace du monde (lecture/écriture). Supporte le tableau complet `{x, y, z}` et la modification par axe. | `entity.world_position = { x = 0, y = 5, z = 0 }` ou `entity.world_position.y = 5` |
+| `entity.world_rotation` | Rotation dans l'espace du monde en degrés (lecture/écriture). Supporte le tableau complet `{x, y, z}` et la modification par axe. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` ou `entity.world_rotation.y = 90` |
+| `entity.world_scale` | Échelle dans l'espace du monde (lecture seule). | `local s = entity.world_scale` |
+| `entity.forward` | Vecteur de direction forward normalisé (lecture seule). | `local f = entity.forward` |
+| `entity.right` | Vecteur de direction right normalisé (lecture seule). | `local r = entity.right` |
+| `entity.up` | Vecteur de direction up normalisé (lecture seule). | `local u = entity.up` |
+| `entity.collider` | Sous-tableau du composant Collider (lecture/écriture). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | Forme de collision (chaîne). Valeurs valides : `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | Coefficient de frottement (nombre). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | Rebond (0 = pas de rebond, 1 = rebond parfait). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | Si le collider est un déclencheur (détecte le chevauchement sans bloquer). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | Décalage local `{ x, y, z }` relatif au Transform de l'entité. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | Rotation locale `[x, y, z]` en degrés (Euler, ordre YXZ). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | Multiplicateur d'échelle locale `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | Marge vide autour du collider (mètres). Par défaut 0,01. | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Sous-tableau du composant Light. Expose `color`, `intensity` et `range` (range s'applique aux lumières point, spot et area). | `entity.light.intensity = 2.0` |
+| `entity.physics` | Sous-tableau du composant Physics. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | Type de corps (chaîne). Valeurs valides : `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | Masse en kg (minimum 0,01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | Si la gravité s'applique (booléen). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | Si d'autres corps peuvent pousser celui-ci (booléen). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | Verrouillage de la rotation par axe `[x, y, z]` (tableau de booléens). | `entity.physics.freeze_rotation = { false, true, false }` |
+
+## Temps (`time`)
+
+| Variable / propriété | Description | Exemple |
+|---|---|---|
+| `time.delta` | Delta de frame en secondes. | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Temps accumulé depuis le démarrage du mode Play. | `log.info(tostring(time.elapsed))` |
+
+## Texture (`entity.texture`)
+
+| Variable / propriété | Description | Exemple |
+|---|---|---|
+| `entity.texture.wrap_mode` | Mode de mappage de la texture (chaîne). Valeurs valides : `"repeat"` et `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | Tiling UV (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | Offset UV (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | Rotation UV en degrés (nombre). | `entity.texture.uv_rotation = 45` |
+
+Scroll UV animé dans `update(dt)` :
+
+```lua
+function update(dt)
+    entity.texture.uv_offset.x = entity.texture.uv_offset.x + 0.5 * dt
+end
+```
+
+## UI 2D (`entity.ui`)
+
+| Variable / propriété | Description | Exemple |
+|---|---|---|
+| `entity.ui.presence` | Présence de l'élément d'UI (chaîne). Valeurs valides : `"Incidental"` (HUD) et `"Diegetic"` (monde 3D). | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | Texte affiché (chaîne). | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | Clé de texte localisable (chaîne). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | Chemin de la texture (chaîne). | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | Alignement du texte (chaîne). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | Couche de rendu (nombre). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | Visibilité (booléen). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | Activé (booléen). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | Couleur de fond (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | Couleur de bordure (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | Couleur de teinte (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | Couleur principale (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | Largeur de la bordure (nombre). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | Rayon des coins (nombre). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | Taille de la police (nombre). | `entity.ui.font_size = 16.0` |
+
+## Transform 2D (`entity.transform2d`)
+
+| Variable / propriété | Description | Exemple |
+|---|---|---|
+| `entity.transform2d.position` | Position 2D (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | Taille 2D (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | Rotation en degrés (nombre). | `entity.transform2d.rotation = 45` |
+
+> Les variables déclaratives d'UI (`visible`, `background_color`, `text`, etc.) sont déclarées sans le préfixe `entity.ui.` dans l'en-tête d'un script d'UI et sont documentées dans le chapitre **Référence des fonctions Lua** (`## Variables declarativas de UI`).

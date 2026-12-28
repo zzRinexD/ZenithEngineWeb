@@ -1,0 +1,128 @@
+---
+title: Segurança e Comunicação entre Scripts
+description: 'isolation e reach: comunicação controlada entre scripts Lua.'
+---
+
+Em muitos motores de jogo, qualquer script pode localizar qualquer objeto da cena e modificar suas variáveis internas sem restrições. A princípio parece conveniente, mas em projetos médios e grandes causa bugs silenciosos, dependências ocultas e código difícil de manter. O Zenith Engine resolve isso na raiz com um modelo de segurança bidirecional baseado no princípio do menor privilégio: todo script começa completamente isolado como uma caixa preta e só permite a comunicação que você autorizar explicitamente.
+
+## 1. O modelo de dupla chave
+
+Para que um Script A (emissor) interaja com um Script B (receptor), duas condições independentes devem valer:
+
+1. **Permissão de saída (`reach` no emissor):** o Script A deve estar autorizado a olhar ou agir fora de si mesmo.
+2. **Permissão de entrada (`isolation` no receptor):** o Script B deve abrir sua porta ao nível necessário para essa operação.
+
+Se qualquer lado não conceder permissão, a operação é rejeitada com segurança, sem quebrar a execução do jogo.
+
+## 2. Permissões de entrada: `isolation(0..4)`
+
+A função `isolation(level)` é normalmente declarada dentro de `start()` no script receptor e determina o que outros scripts podem fazer com ele:
+
+| Nível | Nome | O que permite a scripts externos | Uso recomendado |
+|---|---|---|---|
+| 0 (padrão) | Hermético | Nada: ninguém pode ler suas variáveis, enviar mensagens nem chamar suas funções. | Lógica interna crítica, controladores de jogador, botões de UI que não devem ser alterados. |
+| 1 | Somente leitura | Permite ler suas variáveis públicas de fora (`other.life`), mas bloqueia qualquer escrita. | Sensores, marcadores de pontuação, barras de status que outros scripts só precisam consultar. |
+| 2 | Mensagens | Permite ler suas variáveis e receber ordens desacopladas via `entity:send(message, data)` em `on_message`. | Portas, inimigos, painéis de UI ou sistemas que reagem a eventos sem expor suas variáveis internas. |
+| 3 | Invocação pública | Permite tudo acima mais chamar funções públicas do script diretamente (`other:activate()`), mantendo as escritas diretas de variáveis bloqueadas. | Gerenciadores de áudio, interruptores, sistemas com uma API de métodos controlada. |
+| 4 | Aberto (leitura/escrita) | Acesso total: leitura e escrita direta de variáveis, mensagens e chamadas de função. | Ferramentas de depuração, prototipagem rápida ou componentes auxiliares totalmente confiáveis. |
+
+> Se um script não chamar `isolation(...)`, seu nível padrão é sempre `0` (Hermético).
+
+## 3. Permissões de saída: `reach(0..2)`
+
+A função `reach(level)` é declarada no script emissor e define seu alcance em relação ao restante da cena:
+
+| Nível | Nome | Comportamento em relação a outras entidades | Uso recomendado |
+|---|---|---|---|
+| 0 (padrão) | Local | Só pode operar em sua própria entidade. Qualquer tentativa de acessar scripts externos é negada. | Scripts autônomos (rotação de moeda, plataformas móveis, efeitos visuais). |
+| 1 | Respeitoso | Pode localizar entidades (`world.find`), ler scripts, enviar mensagens e chamar funções, sempre respeitando a `isolation` de cada destino. | A grande maioria dos scripts de jogo (jogador, armas, botões de UI, gatilhos). |
+| 2 | Soberano | Ignora as restrições de `isolation` dos scripts de destino, com acesso total a qualquer entidade da cena. | Controladores mestres de jogo, cinemáticas ou ferramentas de depuração. |
+
+## 4. Tabela de compatibilidade (emissor vs. receptor)
+
+Esta tabela mostra o que acontece quando um script com `reach` tenta interagir com outro script dependendo de sua `isolation`:
+
+| Ação solicitada pelo emissor | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + qualquer `iso` |
+|---|---|---|---|---|---|---|---|
+| Obter referência (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Ler variável pública | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Enviar mensagem (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Chamar função pública | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Escrever variável diretamente | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## 5. Exemplos práticos
+
+### Exemplo A: comunicação segura por funções (`isolation(3)` + `reach(1)`)
+
+Um gerenciador de música que permite que outros scripts o interrompam, mas sem deixar que ninguém modifique seu volume interno por acidente:
+
+```lua
+-- File: music_manager.lua (attached to the "Music" entity)
+isolation(3) -- Allows reading variables, receiving messages and calling public functions
+
+volume = 0.8
+local channel_id = nil
+
+function start()
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
+end
+
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
+    end
+end
+```
+
+Um botão de UI pede para interromper a música de forma limpa e controlada:
+
+```lua
+-- File: mute_button.lua (attached to a UI Entity)
+isolation(0) -- Nobody external can alter this button
+reach(1)     -- Can interact with the world respecting permissions
+
+function on_click()
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
+        end
+    end
+end
+```
+
+### Exemplo B: desacoplamento total por mensagens (`isolation(2)`)
+
+Quando você não quer que o emissor sequer conheça o nome do arquivo `.lua` do destino, use `send(message, data)` com `isolation(2)`:
+
+```lua
+-- File: door.lua (Receiver)
+isolation(2) -- Only accepts reading and messages
+
+function on_message(message, data)
+    if message == "open" then
+        entity.position.y = entity.position.y + 3.0
+        log.info("Door opened by: " .. tostring(data))
+    end
+end
+```
+
+```lua
+-- File: lever.lua (Emitter)
+reach(1)
+
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
+    end
+end
+```
+
+## 6. Boas práticas
+
+- Sempre comece com `isolation(0)` e `reach(0)`: só aumente o nível quando uma interação real precisar.
+- Prefira `isolation(2)` ou `isolation(3)` em vez de `isolation(4)`: expor mensagens ou funções em vez de escritas diretas (`isolation(4)`) garante que o próprio script valide qualquer alteração em seu estado interno.
+- Reserve `reach(2)` para sistemas globais: use-o apenas em gerenciadores de nível, cinemáticas ou ferramentas de depuração.

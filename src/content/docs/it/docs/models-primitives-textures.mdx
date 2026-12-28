@@ -1,0 +1,36 @@
+---
+title: Modelli 3D, primitive e texture
+description: 'Primitive integrate, importazione di modelli glTF/GLB, texture e gestione della VRAM.'
+---
+
+Dopo aver organizzato entità e gerarchia, il passo successivo è dare una forma visiva al tuo mondo 3D.
+
+## 1. Primitive integrate
+
+- **Cubo, Sfera, Capsula e Piano:** forme geometriche generate dal motore a partire dal codice; ideali per prototipare livelli in pochi secondi.
+- Vengono create dalla Gerarchia e assegnate al componente `MeshRenderer`.
+
+## 2. Importazione di modelli 3D (glTF / GLB)
+
+- Posiziona i file `.glb` o `.gltf` in `assets/models/`.
+- Assegna il modello al componente `MeshRenderer` di un'entità.
+- Un modello può contenere diverse primitive (mesh); tutte vengono istanziate nell'entità.
+- Convenzioni glTF: destrorso, `Y` verso l'alto, origine UV in alto a sinistra.
+
+## 3. Texture e gestione della VRAM (Texture)
+
+- Applica immagini (`.png`, `.jpg`) al materiale di una mesh (il suo componente `Texture`).
+- Anche le texture incorporate in un `.glb` vengono caricate.
+- La gestione delle texture è per contenuto (hash): se 100 oggetti condividono la stessa texture, viene caricata in VRAM una sola volta.
+- **Mappatura UV avanzata:** l'Inspector espone controlli UV per texture:
+  - **Modalità di mappatura:** `Repeat` o `Clamp`.
+  - **Tiling (U/V):** numero di ripetizioni su ciascun asse.
+  - **Offset (U/V):** spostamento delle coordinate UV.
+  - **Rotazione UV:** rotazione in gradi.
+- **Compressione GPU automatica:** in fase di esportazione il motore comprime le texture in formati nativi di blocchi GPU — **BC1 per le texture opache (risparmio VRAM 8×)** e **BC3 per le texture con trasparenza (risparmio VRAM 4×)**. I mipmap sono pre-generati e il risultato viene impacchettato come `.ztex` all'interno di `game.zpak`, così il runtime le carica direttamente in VRAM senza decompressione e con avvio istantaneo.
+
+## 4. Ottimizzazione visiva
+
+- Usa dimensioni di texture ragionevoli: i mipmap sono generati automaticamente dalla dimensione (livelli di mip per dimensione), mantenendo alto il frame rate.
+- Riutilizza mesh e modelli identici (il caricamento per chiave di contenuto deduplica).
+- Luci dinamiche con ombre (fino a 8 luci, 4 che proiettano ombre contemporaneamente) per dare profondità senza costi eccessivi.

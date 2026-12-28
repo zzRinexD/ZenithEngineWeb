@@ -1,0 +1,39 @@
+---
+title: Scene, entità e gerarchia
+description: 'Come si costruisce un mondo dall''interno: ECS, gerarchia, spazi di coordinate, illuminazione/camere e file .zen.'
+---
+
+Un mondo in Zenith Engine non è un insieme di oggetti sparsi: tutto ciò che vedi è un'entità, e ogni entità è fondamentalmente un contenitore vuoto a cui aggiungi componenti.
+
+## 1. Il principio della Single-Entity (ECS)
+
+- Ogni entità inizia vuota nella scena: non esiste una classe separata di « nemico », « luce » o « elemento UI ». La differenza è nei componenti che possiede.
+- I componenti di identità sono: `Transform` (posizione, rotazione e scala locali), `MeshRenderer` (rendering di mesh + materiale), `Light` (luce direzionale, puntuale, spot o area), `Camera` (camera della scena), `UI` (entità 2D) e `Script` (logica Lua). A qualsiasi entità possono essere aggiunti un `Collider` (forma di collisione) e `Physics` (dinamica del corpo rigido).
+- Senza componenti, l'entità esiste ma non fa nulla di visibile.
+
+## 2. Gerarchia padre-figlio ed ereditarietà
+
+- Le relazioni sono gestite con `Parent`/`Children`; nell'editor si creano trascinando le entità o creando la gerarchia dal pannello Gerarchia.
+- Quando un figlio viene parentato a un genitore, le sue trasformazioni sono interpretate nello spazio del genitore: i figli seguono automaticamente il movimento, la rotazione e la scala del genitore.
+- La gerarchia rifiuta i cicli e il parentamento su se stessa; `remove_parent` stacca il figlio, e `despawn` distrugge ricorsivamente l'entità e i suoi discendenti.
+- Le cartelle (entità vuote) aiutano a organizzare le scene grandi e a mantenere l'albero leggibile.
+- I nomi delle entità sono strettamente unici all'interno di una scena: creare o rinominare un'entità con un nome esistente viene rifiutato.
+- `Ctrl + D` duplica l'entità selezionata (o la cartella) mantenendo il genitore/cartella originale, con una denominazione intelligente: `Plane` → `Plane 2` → `Plane 3`, e `Player` → `Player (2)` → `Player (3)`.
+- Facendo clic con il pulsante destro su una cartella si ottengono Rinomina e Crea prefab direttamente al suo interno.
+
+## 3. I tre spazi di coordinate
+
+- **Locale:** la trasformazione propria dell'entità (`Transform`).
+- **Parentale/globale:** la composizione con il genitore (`Global = parent × local`, in ordine topologico, con una correzione per inverso del genitore quando necessario).
+- In breve: le modifiche a un genitore si propagano ai figli che lo seguono, così la gerarchia muove la scena come un unico pezzo.
+
+## 4. Illuminazione e camere della scena
+
+- Le luci si declinano in quattro tipi, selezionabili per entità: **direzione** (luce infinita tipo sole, senza attenuazione, direzione -Z nello spazio locale), **puntuale** (emette in tutte le direzioni dalla propria posizione, con una portata), **spot** (cono intorno a -Z nello spazio locale, con angoli interno ed esterno in gradi più una portata) e **area** (emettitore quadrato di lato `size` nel piano XY locale, con una portata). Ogni luce ha colore, intensità e un flag `casts_shadow`. Più luci possono coesistere (fino a 8) e i loro contributi si sommano; le ombre dinamiche funzionano simultaneamente, ma solo le **prime 4 luci contrassegnate con `casts_shadow`** proiettano una shadow map (le altre illuminano senza ombra).
+- Le camere attive (`Camera`) definiscono ciò che il giocatore vede all'avvio del gioco.
+- **Suggerimento pratico per le camere in prima/terza persona:** posiziona la `Camera` (o un'entità pivot vuota) come **figlio diretto** dell'entità del giocatore. Erediterà automaticamente posizione e rotazione del giocatore, ottenendo così una telecamera in prima o in terza persona senza scrivere alcuno script di inseguimento. Regola l'offset locale del figlio (ad esempio `0, 1.6, 0` per l'altezza degli occhi) per rifinire la vista.
+
+## 5. File di scena (.zen)
+
+- Le scene sono salvate come testo leggibile (JSON) in `scenes/`, quindi puoi modificare il file con qualsiasi editor di testo.
+- Un progetto può contenere più scene, una per file.

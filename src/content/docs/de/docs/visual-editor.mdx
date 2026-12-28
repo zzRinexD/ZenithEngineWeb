@@ -1,0 +1,62 @@
+---
+title: Der visuelle Editor
+description: 'Anatomie von GameDitor: Panels, Navigation und Play-Modus.'
+---
+
+Bevor wir über Lua-Code oder Physik sprechen, ist es sinnvoll, sich im Editor-Fenster zu orientieren. Hier ist beschrieben, wie die Oberfläche aufgebaut ist, wie Sie die Kamera bewegen und was jedes Teil macht, damit Sie ohne Verwirrung arbeiten können.
+
+## Anatomie der Oberfläche (4 Panels + Statusleiste)
+
+GameDitor teilt das Fenster fest in fünf Zonen: die Menüleiste oben, die Hierarchie links, die Komponenten/Inspector rechts, den Viewport in der Mitte und den Explorer nur unterhalb des Viewports. Unten gibt es außerdem eine Statusleiste.
+
+- **Menüleiste (oben):** Anwendungsbefehle (Datei usw.).
+- **Hierarchie (links):** der Baum der aktiven Entitäten in der aktuellen Szene. Lässt Sie Eltern-Kind-Beziehungen verfolgen, Entitäten erstellen (leer, Ordner, Kamera, UI-Entität, Würfel, Kugel, Kapsel, Ebene und Licht) sowie umbenennen oder löschen.
+- **Explorer (unten, unter dem Viewport):** echter Dateibrowser für die Ordner Ihres Projekts (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) und schnelles Erstellen von primitiven Prefabs (Würfel, Kugel, Kapsel, Ebene).
+- **Komponenten / Inspector (rechts):** bearbeitbare Eigenschaften der ausgewählten Entität (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script) mit vollständiger Undo/Redo-Historie (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (Mitte):** der Live-Arbeitsbereich, mit oberen Umschaltern zum Wechseln von Grid, Kollisionen und UI-Vorschau.
+
+## Viewport-Anzeigeumschalter
+
+Die obere Leiste des Viewports bietet Sichtbarkeitsschalter, die in `game.zenproj` persistiert werden:
+
+- **Collisions** — Collider-Gizmos ein-/ausblenden.
+- **UI** — UI-Entitäten ein-/ausblenden.
+- **Logical entities** — nicht renderbare (nur-logik-)Entitäten ein-/ausblenden.
+- **Lighting** — Szenenbeleuchtung umschalten.
+- **Grid** — Arbeitsebene ein-/ausblenden.
+
+## Integrierte Konsole
+
+Das untere Panel wechselt zwischen **Explorer** und **Console**; im Play-Modus (F5) wechselt es automatisch zur Console. Die Console hat zwei Tabs:
+
+- **Errors / Logs:** Karten mit Filtern (All, Warnings, Errors, Info), Suchfeld, erweiterbare Stack-Traceback und ein **Open in editor**-Button, der direkt in der `.lua`-Datei zur fehlerhaften Zeile springt.
+- **Terminal:** echtes Systemterminal (PowerShell / bash) mit direktem Zugriff auf die `zenith`-CLI-ausführbare Datei.
+
+## Navigation und Manipulation im Viewport
+
+- **Freie Kamera:** halten Sie `Right-click` über dem Viewport (ohne loszulassen), um die Kamera zu erfassen. Mit den Tasten können Sie sich bewegen und den Blickwinkel ändern:
+  - `W` / `S`: vorwärts / rückwärts.
+  - `A` / `D`: nach links / rechts bewegen.
+  - `Space`: hoch; `Ctrl` oder `C`: runter.
+  - `Shift`: schneller.
+  - Während die rechte Taste gehalten wird, ziehen Sie mit der Maus, um die Kamera zu drehen.
+- **Interaktive Gizmos:** an 3D-Objekten in der Welt und an 2D-UI-Entitäten auf dem Bildschirm lassen die Gizmos Sie bewegen, rotieren und skalieren. Klicken Sie auf ein Gizmo, um auf das entsprechende Objekt zu wirken.
+- **Local / Global Space:** der Inspector stellt einen Local/Global-Umschalter bereit, um Kind-Entitäten im lokalen oder Welt-Raum zu bearbeiten; die 3D-Gizmos arbeiten im selben Raum.
+
+## Play-Modus und sofortiges Testen
+
+- **F5 (Play):** startet Physik, Audio und Lua-Skripte sofort im Editor. Mit `F6` pausieren.
+- **Esc (Stop):** stoppt das Play und stellt die Szene genau so wieder her, wie sie vor dem Drücken von Play war.
+- **Cursor-Kontrolle im Viewport:** wenn ein Skript `input.set_cursor_locked(true)` aufruft, klicken Sie im Viewport, um den Cursor zu erfassen und die Spielkamera zu steuern; drücken Sie `Esc`, um ihn freizugeben, ohne die Simulation zu stoppen. Wenn das Spiel den Cursor nicht sperrt, bleibt er frei, um mit der UI zu interagieren, und Sie können weiterhin per Rechtsklick-Ziehen im Viewport die Szene mit der freien Kamera inspizieren, während das Spiel läuft.
+- **GPU-Auto-Save (Edit-Modus):** im Edit-Modus geht der Viewport bei Inaktivität in automatische GPU-Einsparung und aktualisiert sofort bei jeder Änderung im Inspector, der Hierarchie oder über die `zenith`-CLI.
+
+## Integrierter Lua-Code-Editor
+
+Jede `.lua`-Datei im Projekt (z. B. die in den Ordnern `scripts/` oder `assets/scripts/`) öffnet sich in einem eigenen Tab im zentralen Bereich, neben dem Viewport.
+
+- **Code-Tabs:** das Öffnen einer `.lua` (Doppelklick im Explorer oder über das Hierarchie-Menü) zeigt einen Tab mit dem Dateinamen und einem Punkt, wenn ungespeicherte Änderungen vorhanden sind. Der Tab schließt mit seiner Schließen-Schaltfläche.
+- **Eingebetteter Editor:** Text wird mit der Tastatur bearbeitet (Tab fügt vier Leerzeichen ein, Enter behält die Block-Einrückung) und Syntax-Highlighting färbt Lua-Tokens (Funktionen, Tabellen, Zahlen usw.).
+- **Speichern:** `Ctrl+S` speichert das Dokument in seinen Projektpfad, sodass die Datei auf der Festplatte aktualisiert wird.
+- **Sync mit dem Inspector (Lua → Inspector/Viewport):** im integrierten Code-Editor geschriebene Änderungen gelten für Inspector und Transformation der Entität erst beim Speichern der Datei (`Ctrl+S`), um versehentliche Änderungen beim Tippen zu vermeiden.
+- **Sync mit dem Inspector (Inspector/2D-Gizmo → Lua):** das Ändern einer Variablen im Inspector oder das Ziehen eines 2D-Gizmos aktualisiert die `.lua`-Datei und speichert sie sofort automatisch.
+- **UI-Transformationen:** wenn eine `.lua` Transformationen (Position, Größe und Rotation) für 2D-UI-Entitäten definiert, werden diese Literale automatisch neu geschrieben, wenn Sie die Transformation im Viewport oder im Inspector ändern.

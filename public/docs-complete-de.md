@@ -1,13 +1,13 @@
-Zenith Engine is an open-source, lightweight, high-performance 3D game engine built from scratch in Rust and Vulkan with a clear goal: let you make games without fighting the engine. It is open-source software under the **MIT License**: 100% free, with no royalties, for both personal and commercial projects.
+Zenith Engine ist eine Open-Source-, leichtgewichtige und leistungsstarke 3D-Spiele-Engine, von Grund auf in Rust und Vulkan entwickelt, mit einem klaren Ziel: Ihnen ermöglichen, Spiele zu machen, ohne gegen die Engine kämpfen zu müssen. Es ist Open-Source-Software unter der **MIT-Lizenz**: 100 % kostenlos, ohne Royalties, für persönliche und kommerzielle Projekte.
 
-Instead of dragging along decades of inherited tooling, endless menus, or gigabytes of unnecessary dependencies, Zenith Engine bets on a clean, direct, and predictable architecture where every piece has a clear purpose.
+Statt jahrzehntelang gewachsener Tooling, endloser Menüs oder Gigabytes unnötiger Abhängigkeiten mitzuschleppen, setzt Zenith Engine auf eine saubere, direkte und vorhersehbare Architektur, bei der jedes Teil einen klaren Zweck hat.
 
-## Core pillars
+## Grundpfeiler
 
-- **Scene and components (ECS encapsulated):** Everything starts empty as an entity and gains identity through explicit components (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entities can have parent-child hierarchy (`Parent`/`Children`) and names are unique per scene. The engine wraps `hecs` internally without exposing its types in the public API.
-- **Lua 5.4 scripting:** Scripts are components too. To give an entity behavior, you add a Script component and point it to the corresponding `.lua` file. From there you can write the logic for your scenes and interfaces quickly and safely, with bidirectional script isolation (`isolation` and `reach`).
-- **Pure Vulkan 1.3 rendering:** Fast 3D graphics with dynamic shadows (up to 8 lights, 4 casting shadows at once: directional, point, spot and area), glTF/GLB models, and an integrated 2D SDF pipeline, optimized to run smoothly even on modest hardware.
-- **Platforms:** Windows x64 (version 0.9-beta). Linux and Android are planned for future versions.
+- **Szenen und Komponenten (verkapseltes ECS):** Alles beginnt leer als Entität und gewinnt Identität durch explizite Komponenten (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entitäten können eine Eltern-Kind-Hierarchie (`Parent`/`Children`) haben und Namen sind pro Szene eindeutig. Der Motor kapselt `hecs` intern ein, ohne dessen Typen in der öffentlichen API offenzulegen.
+- **Lua-5.4-Scripting:** Skripte sind ebenfalls Komponenten. Um einer Entität Verhalten zu geben, fügen Sie eine Script-Komponente hinzu und verweisen Sie auf die entsprechende `.lua`-Datei. Von dort aus können Sie schnell und sicher die Logik Ihrer Szenen und Interfaces schreiben, mit bidirektionaler Skriptisolation (`isolation` und `reach`).
+- **Reines Vulkan-1.3-Rendering:** schnelle 3D-Grafik mit dynamischen Schatten (bis zu 8 Lichter, 4 werfen gleichzeitig Schatten: directional, point, spot und area), glTF/GLB-Modellen und einer integrierten 2D-SDF-Pipeline, optimiert, um auch auf bescheidener Hardware flüssig zu laufen.
+- **Plattformen:** Windows x64 (Version 0.9-beta). Linux und Android sind für zukünftige Versionen geplant.
 
 
 
@@ -19,25 +19,25 @@ Instead of dragging along decades of inherited tooling, endless menus, or gigaby
 
 ## Installation
 
-Zenith Engine ships as a ready-to-use package. You don't need to install any development tools or compile anything: just download, extract, and run. It is open-source software under the **MIT License** (100% free, no royalties, for personal and commercial projects).
+Zenith Engine wird als einsatzbereites Paket ausgeliefert. Sie müssen keine Entwicklungswerkzeuge installieren oder etwas kompilieren: einfach herunterladen, entpacken und starten. Es ist Open-Source-Software unter der **MIT-Lizenz** (100 % kostenlos, ohne Royalties, für persönliche und kommerzielle Projekte).
 
-### Step by step
+### Schritt für Schritt
 
-1. **Download the package.** Go to [zenithengine.vercel.app](https://zenithengine.vercel.app) (or to the GitHub releases page) and click the **Download** button. A `.zip` file with everything you need will be downloaded.
-2. **Find the file.** Open the folder where the `.zip` was saved (usually the Downloads folder).
-3. **Extract the contents.** Right-click the `.zip` file and choose the extract option (for example, "Extract here" or "Extract to..."). A new folder will be created with the package contents.
-4. **Open the new folder.** Enter the folder that was created when extracting.
-5. **Run Zenith Engine.** Inside that folder you'll find the `Zenith.exe` file. Double-click it to open the engine.
-6. **Done.** Zenith Engine will open and you can start creating.
+1. **Das Paket herunterladen.** Gehen Sie zu [zenithengine.vercel.app](https://zenithengine.vercel.app) (oder zur GitHub-Releases-Seite) und klicken Sie auf den **Download**-Button. Eine `.zip`-Datei mit allem, was Sie brauchen, wird heruntergeladen.
+2. **Die Datei finden.** Öffnen Sie den Ordner, in dem die `.zip` gespeichert wurde (meist der Downloads-Ordner).
+3. **Den Inhalt entpacken.** Rechtsklicken Sie auf die `.zip`-Datei und wählen Sie die Entpack-Option (z. B. „Hier entpacken“ oder „Entpacken in...“). Es wird ein neuer Ordner mit dem Paketinhalt erstellt.
+4. **Den neuen Ordner öffnen.** Betreten Sie den beim Entpacken erstellten Ordner.
+5. **Zenith Engine starten.** In diesem Ordner finden Sie die Datei `Zenith.exe`. Doppelklicken Sie darauf, um die Engine zu öffnen.
+6. **Fertig.** Zenith Engine öffnet sich und Sie können mit dem Erstellen beginnen.
 
-> If Windows shows a security warning when running, choose "More info" → "Run anyway".
+> Wenn Windows beim Starten eine Sicherheitswarnung anzeigt, wählen Sie „Weitere Informationen“ → „Trotzdem ausführen“.
 
-## Minimum requirements
+## Mindestanforderungen
 
-- **GPU compatible with Vulkan 1.3** (with an up-to-date driver).
-- **Windows x64** (version 0.9-beta).
+- **GPU mit Vulkan-1.3-Unterstützung** (mit aktuellem Treiber).
+- **Windows x64** (Version 0.9-beta).
 
-> The package is self-contained: no additional runtimes or external dependencies are required.
+> Das Paket ist in sich geschlossen: keine zusätzlichen Runtimes oder externen Abhängigkeiten erforderlich.
 
 
 
@@ -47,64 +47,64 @@ Zenith Engine ships as a ready-to-use package. You don't need to install any dev
 
 
 
-Before we talk about Lua code or physics, it's worth orienting yourself inside the editor window. Here's how the interface is organized, how to move the camera and what each piece does, so you can work without getting lost.
+Bevor wir über Lua-Code oder Physik sprechen, ist es sinnvoll, sich im Editor-Fenster zu orientieren. Hier ist beschrieben, wie die Oberfläche aufgebaut ist, wie Sie die Kamera bewegen und was jedes Teil macht, damit Sie ohne Verwirrung arbeiten können.
 
-## Anatomy of the interface (4 panels + status bar)
+## Anatomie der Oberfläche (4 Panels + Statusleiste)
 
-GameDitor distributes the window fixed into five zones: the menu bar on top, the Hierarchy on the left, the Components/Inspector on the right, the Viewport in the center and the Explorer only below the Viewport. At the bottom there is also a status bar.
+GameDitor teilt das Fenster fest in fünf Zonen: die Menüleiste oben, die Hierarchie links, die Komponenten/Inspector rechts, den Viewport in der Mitte und den Explorer nur unterhalb des Viewports. Unten gibt es außerdem eine Statusleiste.
 
-- **Menu bar (top):** application commands (File, etc.).
-- **Hierarchy (left):** the tree of active entities in the current scene. Lets you follow parent-child relations, create entities (empty, folder, camera, UI entity, Cube, Sphere, Capsule, Plane and Light) and rename or delete them.
-- **Explorer (bottom, under the Viewport):** real file browser for your project's folders (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) and quick creation of primitive prefabs (Cube, Sphere, Capsule, Plane).
-- **Components / Inspector (right):** editable properties of the selected entity (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), with the full undo/redo history (`Ctrl+Z` / `Ctrl+Y`).
-- **Viewport (center):** the live work area, with top toggles to switch grid, collisions and UI preview.
+- **Menüleiste (oben):** Anwendungsbefehle (Datei usw.).
+- **Hierarchie (links):** der Baum der aktiven Entitäten in der aktuellen Szene. Lässt Sie Eltern-Kind-Beziehungen verfolgen, Entitäten erstellen (leer, Ordner, Kamera, UI-Entität, Würfel, Kugel, Kapsel, Ebene und Licht) sowie umbenennen oder löschen.
+- **Explorer (unten, unter dem Viewport):** echter Dateibrowser für die Ordner Ihres Projekts (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) und schnelles Erstellen von primitiven Prefabs (Würfel, Kugel, Kapsel, Ebene).
+- **Komponenten / Inspector (rechts):** bearbeitbare Eigenschaften der ausgewählten Entität (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script) mit vollständiger Undo/Redo-Historie (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (Mitte):** der Live-Arbeitsbereich, mit oberen Umschaltern zum Wechseln von Grid, Kollisionen und UI-Vorschau.
 
-## Viewport display toggles
+## Viewport-Anzeigeumschalter
 
-The top bar of the Viewport exposes visibility switches that persist in `game.zenproj`:
+Die obere Leiste des Viewports bietet Sichtbarkeitsschalter, die in `game.zenproj` persistiert werden:
 
-- **Collisions** — show/hide collider gizmos.
-- **UI** — show/hide UI entities.
-- **Logical entities** — show/hide non-renderable (logic-only) entities.
-- **Lighting** — toggle scene lighting.
-- **Grid** — show/hide the work grid.
+- **Collisions** — Collider-Gizmos ein-/ausblenden.
+- **UI** — UI-Entitäten ein-/ausblenden.
+- **Logical entities** — nicht renderbare (nur-logik-)Entitäten ein-/ausblenden.
+- **Lighting** — Szenenbeleuchtung umschalten.
+- **Grid** — Arbeitsebene ein-/ausblenden.
 
-## Integrated console
+## Integrierte Konsole
 
-The bottom panel alternates between **Explorer** and **Console**; it switches to Console automatically when entering Play mode (F5). The Console has two tabs:
+Das untere Panel wechselt zwischen **Explorer** und **Console**; im Play-Modus (F5) wechselt es automatisch zur Console. Die Console hat zwei Tabs:
 
-- **Errors / Logs:** cards with filters (All, Warnings, Errors, Info), a search box, an expandable stack traceback and an **Open in editor** button that jumps straight to the offending line in the `.lua` file.
-- **Terminal:** a real system terminal (PowerShell / bash) with direct access to the `zenith` CLI executable.
+- **Errors / Logs:** Karten mit Filtern (All, Warnings, Errors, Info), Suchfeld, erweiterbare Stack-Traceback und ein **Open in editor**-Button, der direkt in der `.lua`-Datei zur fehlerhaften Zeile springt.
+- **Terminal:** echtes Systemterminal (PowerShell / bash) mit direktem Zugriff auf die `zenith`-CLI-ausführbare Datei.
 
-## Navigation and manipulation in the Viewport
+## Navigation und Manipulation im Viewport
 
-- **Free camera:** hold `Right-click` over the Viewport (without releasing it) to capture the camera. With the keys you can move and change the viewpoint:
-  - `W` / `S`: forward / back.
-  - `A` / `D`: move left / right.
-  - `Space`: up; `Ctrl` or `C`: down.
-  - `Shift`: faster.
-  - While the right button is held, drag with the mouse to rotate the camera.
+- **Freie Kamera:** halten Sie `Right-click` über dem Viewport (ohne loszulassen), um die Kamera zu erfassen. Mit den Tasten können Sie sich bewegen und den Blickwinkel ändern:
+  - `W` / `S`: vorwärts / rückwärts.
+  - `A` / `D`: nach links / rechts bewegen.
+  - `Space`: hoch; `Ctrl` oder `C`: runter.
+  - `Shift`: schneller.
+  - Während die rechte Taste gehalten wird, ziehen Sie mit der Maus, um die Kamera zu drehen.
+- **Interaktive Gizmos:** an 3D-Objekten in der Welt und an 2D-UI-Entitäten auf dem Bildschirm lassen die Gizmos Sie bewegen, rotieren und skalieren. Klicken Sie auf ein Gizmo, um auf das entsprechende Objekt zu wirken.
+- **Local / Global Space:** der Inspector stellt einen Local/Global-Umschalter bereit, um Kind-Entitäten im lokalen oder Welt-Raum zu bearbeiten; die 3D-Gizmos arbeiten im selben Raum.
 
-- **Interactive gizmos:** on 3D objects in the world and on 2D UI entities on screen, the gizmos let you move, rotate and scale. Click on a gizmo to act on the corresponding object.
-- **Local / Global space:** the Inspector exposes a Local/Global toggle to edit child entities in local or world space; the 3D gizmos operate in the same space.
+## Play-Modus und sofortiges Testen
 
-## Play mode and instant testing
+- **F5 (Play):** startet Physik, Audio und Lua-Skripte sofort im Editor. Mit `F6` pausieren.
+- **Esc (Stop):** stoppt das Play und stellt die Szene genau so wieder her, wie sie vor dem Drücken von Play war.
+- **Cursor-Kontrolle im Viewport:** wenn ein Skript `input.set_cursor_locked(true)` aufruft, klicken Sie im Viewport, um den Cursor zu erfassen und die Spielkamera zu steuern; drücken Sie `Esc`, um ihn freizugeben, ohne die Simulation zu stoppen. Wenn das Spiel den Cursor nicht sperrt, bleibt er frei, um mit der UI zu interagieren, und Sie können weiterhin per Rechtsklick-Ziehen im Viewport die Szene mit der freien Kamera inspizieren, während das Spiel läuft.
+- **GPU-Auto-Save (Edit-Modus):** im Edit-Modus geht der Viewport bei Inaktivität in automatische GPU-Einsparung und aktualisiert sofort bei jeder Änderung im Inspector, der Hierarchie oder über die `zenith`-CLI.
 
-- **F5 (Play):** starts physics, audio and Lua scripts instantly inside the editor. Press `F6` to pause.
-- **Esc (Stop):** stops the play and restores the scene exactly as it was before pressing Play.
-- **Cursor control in the Viewport:** when a script calls `input.set_cursor_locked(true)`, click inside the Viewport to capture the cursor and control the game camera; press `Esc` to release it without stopping the simulation. When the game does not lock the cursor, it stays free to interact with the UI, and you can still hold right-drag inside the Viewport to inspect the scene with the free camera while the game runs.
-- **GPU auto-save (Edit mode):** in Edit mode the Viewport enters automatic GPU savings when idle and refreshes instantly on any change in the Inspector, the Hierarchy or via the `zenith` CLI.
+## Integrierter Lua-Code-Editor
 
-## Integrated Lua code editor
+Jede `.lua`-Datei im Projekt (z. B. die in den Ordnern `scripts/` oder `assets/scripts/`) öffnet sich in einem eigenen Tab im zentralen Bereich, neben dem Viewport.
 
-Each `.lua` file in the project (for example, the ones in the `scripts/` or `assets/scripts/` folders) opens in its own tab in the central area, alongside the Viewport.
+- **Code-Tabs:** das Öffnen einer `.lua` (Doppelklick im Explorer oder über das Hierarchie-Menü) zeigt einen Tab mit dem Dateinamen und einem Punkt, wenn ungespeicherte Änderungen vorhanden sind. Der Tab schließt mit seiner Schließen-Schaltfläche.
+- **Eingebetteter Editor:** Text wird mit der Tastatur bearbeitet (Tab fügt vier Leerzeichen ein, Enter behält die Block-Einrückung) und Syntax-Highlighting färbt Lua-Tokens (Funktionen, Tabellen, Zahlen usw.).
+- **Speichern:** `Ctrl+S` speichert das Dokument in seinen Projektpfad, sodass die Datei auf der Festplatte aktualisiert wird.
+- **Sync mit dem Inspector (Lua → Inspector/Viewport):** im integrierten Code-Editor geschriebene Änderungen gelten für Inspector und Transformation der Entität erst beim Speichern der Datei (`Ctrl+S`), um versehentliche Änderungen beim Tippen zu vermeiden.
+- **Sync mit dem Inspector (Inspector/2D-Gizmo → Lua):** das Ändern einer Variablen im Inspector oder das Ziehen eines 2D-Gizmos aktualisiert die `.lua`-Datei und speichert sie sofort automatisch.
+- **UI-Transformationen:** wenn eine `.lua` Transformationen (Position, Größe und Rotation) für 2D-UI-Entitäten definiert, werden diese Literale automatisch neu geschrieben, wenn Sie die Transformation im Viewport oder im Inspector ändern.
 
-- **Code tabs:** opening a `.lua` (double-click in the Explorer or via the Hierarchy menu) shows a tab with the file name and a dot if it has unsaved changes. The tab closes with its close button.
-- **Embedded editor:** text is edited with the keyboard (Tab inserts four spaces, Enter keeps the block indentation) and syntax highlighting colors Lua tokens (functions, tables, numbers, etc.).
-- **Save:** `Ctrl+S` saves the document to its project path, so the file on disk is updated.
-- **Sync with the Inspector (Lua → Inspector/Viewport):** changes written in the integrated code editor only apply to the Inspector and to the entity's transform when saving the file (`Ctrl+S`), avoiding accidental changes while you type.
-- **Sync with the Inspector (Inspector/2D Gizmo → Lua):** modifying a variable in the Inspector or dragging a 2D Gizmo updates the `.lua` file and saves it automatically instantly.
-- **UI transforms:** if a `.lua` defines transforms (position, size and rotation) for 2D UI entities, those literals are rewritten automatically when you change the transform in the Viewport or the Inspector.
 
 
 
@@ -113,41 +113,41 @@ Each `.lua` file in the project (for example, the ones in the `scripts/` or `ass
 
 
 
+Eine Welt in Zenith Engine ist keine Sammlung loser Objekte: alles, was Sie sehen, ist eine Entität, und jede Entität ist im Grunde ein leerer Container, dem Sie Komponenten hinzufügen.
 
-A world in Zenith Engine is not a set of loose objects: every thing you see is an entity, and every entity is basically an empty container to which you add components.
+## 1. Das Single-Entity-Prinzip (ECS)
 
-## 1. The principle of Single-Entity (ECS)
+- Jede Entität startet leer in der Szene: es gibt keine separate Klasse von „Feind“, „Licht“ oder „UI-Element“. Der Unterschied liegt in den Komponenten, die sie hat.
+- Die Identitätskomponenten sind: `Transform` (lokale Position, Rotation und Skalierung), `MeshRenderer` (Mesh- und Material-Rendering), `Light` (directional-, point-, spot- oder area-Licht), `Camera` (Szenenkamera), `UI` (2D-Entität) und `Script` (Lua-Logik). Einer beliebigen Entität können ein `Collider` (Kollisionsform) und `Physics` (starre-Körper-Dynamik) hinzugefügt werden.
+- Ohne Komponenten existiert die Entität, tut aber nichts Sichtbares.
 
-- Every entity starts empty in the scene: there is no separate class of "enemy", "light" or "UI element". The difference is in the components it has.
-- The identity components are: `Transform` (local position, rotation and scale), `MeshRenderer` (mesh + material rendering), `Light` (directional, point, spot or area light), `Camera` (scene camera), `UI` (2D entity) and `Script` (Lua logic). A `Collider` (collision shape) and `Physics` (rigid body dynamics) can be added to any entity.
-- Without components, the entity exists but does nothing visible.
+## 2. Eltern-Kind-Hierarchie und Vererbung
 
-## 2. Parent-Child Hierarchy and Inheritance
+- Beziehungen werden mit `Parent`/`Children` verwaltet; im Editor werden sie durch Ziehen von Entitäten oder durch Erstellen der Hierarchie aus dem Hierarchie-Panel erstellt.
+- Wenn ein Kind an ein Elternteil gehängt wird, werden seine Transformationen im Raum des Elternteils interpretiert: Kinder folgen automatisch der Bewegung, Rotation und Skalierung des Elternteils.
+- Die Hierarchie lehnt Zyklen und Selbst-Parenting ab; `remove_parent` löst das Kind, und `despawn` zerstört rekursiv die Entität und ihre Nachkommen.
+- Ordner (leere Entitäten) helfen, große Szenen zu organisieren und den Baum lesbar zu halten.
+- Entitätsnamen sind innerhalb einer Szene strikt eindeutig: das Erstellen oder Umbenennen einer Entität auf einen vorhandenen Namen wird abgelehnt.
+- `Ctrl + D` dupliziert die ausgewählte Entität (oder den Ordner) unter Beibehaltung des ursprünglichen Elternteils/Ordners, mit intelligentem Naming: `Plane` → `Plane 2` → `Plane 3`, und `Player` → `Player (2)` → `Player (3)`.
+- Rechtsklick auf einen Ordner bietet Umbenennen und Prefab direkt darin erstellen.
 
-- Relations are managed with `Parent`/`Children`; in the editor they are created by dragging entities or creating hierarchy from the Hierarchy panel.
-- When a child is parented to a parent, its transforms are interpreted in the parent's space: children follow their parent's movement, rotation and scale automatically.
-- The hierarchy rejects cycles and self-parenting; `remove_parent` detaches the child, and `despawn` recursively destroys the entity and its descendants.
-- Folders (empty entities) help organize large scenes and keep the tree readable.
-- Entity names are strictly unique within a scene: creating or renaming an entity to an existing name is rejected.
-- `Ctrl + D` duplicates the selected entity (or folder) keeping its original parent/folder, with smart naming: `Plane` → `Plane 2` → `Plane 3`, and `Player` → `Player (2)` → `Player (3)`.
-- Right-clicking a folder offers Rename and Create prefab directly inside it.
+## 3. Die drei Koordinatenräume
 
-## 3. The three coordinate spaces
+- **Lokal:** die eigene Transformation der Entität (`Transform`).
+- **Parental/global:** die Komposition mit dem Elternteil (`Global = parent × local`, in topologischer Reihenfolge, mit einer Eltern-Invers-Korrektur, falls nötig).
+- Kurz: Änderungen an einem Elternteil propagieren zu den Kindern, die ihm folgen, sodass die Hierarchie die Szene wie ein einziges Stück bewegt.
 
-- **Local:** the entity's own transform (`Transform`).
-- **Parental/global:** the composition with the parent (`Global = parent × local`, in topological order, with a parent-inverse correction when needed).
-- In short: changes in a parent propagate to the children that follow it, so the hierarchy moves the scene as one piece.
+## 4. Beleuchtung und Szenenkameras
 
-## 4. Lighting and scene cameras
+- Lichter gibt es in vier Arten, pro Entität wählbar: **directional** (unendliches Sonnenlicht, keine Abschwächung, Richtung -Z im lokalen Raum), **point** (strahlt in alle Richtungen von seiner Position, mit Reichweite), **spot** (Kegel um -Z im lokalen Raum, mit innerem und äußerem Winkel in Grad plus Reichweite) und **area** (quadratischer Emitter der Seite `size` in der lokalen XY-Ebene, mit Reichweite). Jedes Licht hat Farbe, Intensität und ein `casts_shadow`-Flag. Mehrere Lichter können koexistieren (bis zu 8) und ihre Beiträge addieren sich; dynamische Schatten funktionieren gleichzeitig, aber nur die **ersten 4 mit `casts_shadow` markierten Lichter** werfen eine Shadow Map (die restlichen leuchten ohne Schatten).
+- Aktive Kameras (`Camera`) definieren, was der Spieler beim Start des Spiels sieht.
+- **Praktischer Tipp für Erste-/Dritte-Person-Kameras:** platzieren Sie die `Camera` (oder eine leere Pivot-Entität) als **direktes Kind** der Spielerentität. Sie erbt automatisch Position und Rotation des Spielers, sodass Sie eine Erste- oder Dritte-Person-Kamera ohne Follow-Skript erhalten. Passen Sie den lokalen Offset des Kindes (z. B. `0, 1.6, 0` für Augenhöhe) an, um die Sicht zu verfeinern.
 
-- Lights come in four kinds, selectable per entity: **directional** (infinite sun-like light, no attenuation, direction is -Z in local space), **point** (emits in all directions from its position, with a range), **spot** (cone around -Z in local space, with inner and outer angles in degrees plus a range) and **area** (square emitter of side `size` in the local XY plane, with a range). Each light has color, intensity and a `casts_shadow` flag. Several lights can coexist (up to 8) and their contributions add up; dynamic shadows work simultaneously, but only the **first 4 lights marked with `casts_shadow`** cast a shadow map (the rest light without shadows).
-- Active cameras (`Camera`) define what the player sees when starting the game.
-- **Practical tip for first/third person cameras:** place the `Camera` (or an empty pivot entity) as a **direct child** of the player entity. It will automatically inherit the player's position and rotation, so you get a first- or third-person camera without writing any follow script. Adjust the child's local offset (for example `0, 1.6, 0` for eye height) to fine-tune the view.
+## 5. Szenendateien (.zen)
 
-## 5. Scene files (.zen)
+- Szenen werden als lesbarer Text (JSON) in `scenes/` gespeichert, sodass Sie die Datei mit jedem Texteditor bearbeiten können.
+- Ein Projekt kann mehrere Szenen enthalten, eine pro Datei.
 
-- Scenes are saved as readable text (JSON) inside `scenes/`, so you can edit the file with any text editor.
-- A single project can contain several scenes, one per file.
 
 
 
@@ -156,38 +156,38 @@ A world in Zenith Engine is not a set of loose objects: every thing you see is a
 
 
 
+Nachdem Entitäten und Hierarchie organisiert sind, folgt der nächste Schritt: der 3D-Welt eine visuelle Form geben.
 
-After organizing entities and hierarchy, the next step is to give your 3D world visual form.
+## 1. Integrierte Primitive
 
-## 1. Built-in primitives
+- **Cube, Sphere, Capsule und Plane:** geometrische Formen, die der Motor aus Code generiert; ideal, um Level in Sekunden zu prototypen.
+- Sie werden über die Hierarchie erstellt und der `MeshRenderer`-Komponente zugewiesen.
 
-- **Cube, Sphere, Capsule and Plane:** geometric shapes generated by the engine from code; ideal for prototyping levels in seconds.
-- They are created from the Hierarchy and assigned to the `MeshRenderer` component.
+## 2. 3D-Modellimport (glTF / GLB)
 
-## 2. 3D model import (glTF / GLB)
+- Legen Sie `.glb`- oder `.gltf`-Dateien in `assets/models/`.
+- Weisen Sie das Modell der `MeshRenderer`-Komponente einer Entität zu.
+- Ein Modell kann mehrere Primitive (Meshes) enthalten; alle werden in der Entität instanziiert.
+- glTF-Konventionen: rechtshändig, `Y` nach oben, UV-Ursprung oben links.
 
-- Place `.glb` or `.gltf` files in `assets/models/`.
-- Assign the model to the `MeshRenderer` component of an entity.
-- A model can contain several primitives (meshes); all are instantiated in the entity.
-- glTF conventions: right-handed, `Y` up, UV origin at the top-left.
+## 3. Texturen und VRAM-Verwaltung (Texture)
 
-## 3. Textures and VRAM management (Texture)
+- Wenden Sie Bilder (`.png`, `.jpg`) auf das Material eines Meshs an (dessen `Texture`-Komponente).
+- Auch in einem `.glb` eingebettete Texturen werden geladen.
+- Die Texturverwaltung erfolgt nach Inhalt (Hash): wenn 100 Objekte dieselbe Textur teilen, wird sie nur einmal in den VRAM geladen.
+- **Erweitertes UV-Mapping:** der Inspector bietet UV-Steuerungen pro Textur:
+  - **Mapping-Modus:** `Repeat` oder `Clamp`.
+  - **Tiling (U/V):** Wiederholungszahl auf jeder Achse.
+  - **Offset (U/V):** Verschiebung der UV-Koordinaten.
+  - **UV-Rotation:** Rotation in Grad.
+- **Automatische GPU-Kompression:** beim Export komprimiert der Motor Texturen in native GPU-Blockformate — **BC1 für opake Texturen (8× VRAM-Einsparung)** und **BC3 für Texturen mit Transparenz (4× VRAM-Einsparung)**. Mipmaps werden vorab erzeugt und das Ergebnis als `.ztex` in `game.zpak` verpackt, sodass die Runtime sie direkt in den VRAM ohne Dekompression und mit sofortigem Start lädt.
 
-- Apply images (`.png`, `.jpg`) to the material of a mesh (its `Texture` component).
-- Textures embedded in a `.glb` are also loaded.
-- Texture management is by content (hash): if 100 objects share the same texture, it is loaded only once into VRAM.
-- **Advanced UV mapping:** the Inspector exposes per-texture UV controls:
-  - **Mapping mode:** `Repeat` or `Clamp`.
-  - **Tiling (U/V):** repetition count on each axis.
-  - **Offset (U/V):** displacement of the UV coordinates.
-  - **UV rotation:** rotation in degrees.
-- **Automatic GPU compression:** on export the engine compresses textures to native GPU block formats — **BC1 for opaque textures (8× VRAM savings)** and **BC3 for textures with transparency (4× VRAM savings)**. Mipmaps are pre-generated and the result is packed as `.ztex` inside `game.zpak`, so the runtime loads them directly into VRAM with no decompression and instant startup.
+## 4. Visuelle Optimierung
 
-## 4. Visual optimization
+- Verwenden Sie vernünftige Texturgrößen: Mipmaps werden automatisch aus der Größe erzeugt (Mip-Level pro Dimension), was die FPS hoch hält.
+- Identische Meshes und Modelle wiederverwenden (Content-Keyed Loading dedupliziert).
+- Dynamische Lichter mit Schatten (bis zu 8 Lichter, 4 werfen gleichzeitig Schatten) für Tiefe ohne übermäßige Kosten.
 
-- Use reasonable texture sizes: mipmaps are generated automatically from the size (mip levels per dimension), which keeps FPS high.
-- Reuse identical meshes and models (content-keyed loading deduplicates).
-- Dynamic lights with shadows (up to 8 lights, 4 casting shadows at once) for depth without excessive cost.
 
 
 
@@ -196,35 +196,35 @@ After organizing entities and hierarchy, the next step is to give your 3D world 
 
 
 
+Sobald die Welt mit Entitäten, Modellen und Texturen bevölkert ist, folgt der nächste Schritt: ihr Gewicht, Schwerkraft, Solidität und Kontakterkennung zu geben.
 
-Once the world is populated with entities, models and textures, the next step is to give them weight, gravity, solidity and contact detection.
+## 1. Wie Physik in Zenith Engine funktioniert
 
-## 1. How physics works in Zenith Engine
+- Die Simulation schreitet in **festen Schritten von 1/60 s** voran, gesteuert von **Rapier 3D**, mit Schwerkraft nach unten (9,81 m/s²).
+- Physik und Collider sind in zwei verschiedene Komponenten geteilt: `Collider` (die Kollisionsform) und `Physics` (die Dynamik des starren Körpers).
+- Der `Collider` definiert die Form; die `Physics`-Komponente definiert, wie sie sich bewegt.
 
-- The simulation advances at a **fixed step of 1/60 s**, driven by **Rapier 3D**, with gravity pointing down (9.81 m/s²).
-- Physics and colliders are split into two distinct components: `Collider` (the collision shape) and `Physics` (the rigid-body dynamics).
-- The `Collider` defines the shape; the `Physics` component defines how it moves.
+## 2. Die Collider-Komponente (Kollisionsformen)
 
-## 2. The Collider component (collision shapes)
+- **Schnelle analytische Formen:** `Box` (Einheitswürfel), `Sphere` (Einheitskugel), `Capsule` (Durchmesser 0,5 und Höhe 1,0), `Mesh` (Mesh der Entität, Trimesh oder Convex Hull) und `Plane` (endliches Quad).
+- Die tatsächliche Größe ergibt sich aus der Multiplikation der Einheitsform mit dem `Transform`-Scale.
+- **Schlüsseleigenschaften:** `offset` (lokale Verschiebung), `rotation`, `scale` (Multiplikator), `friction`, `restitution` (Elastizität) und `is_trigger` (unsichtbare Erkennungszone).
+- **Trigger:** erkennt Überlappung, ohne Bewegung zu blockieren; ideal für Checkpoints, Fallen oder Ziele.
 
-- **Fast analytic shapes:** `Box` (unit cube), `Sphere` (unit sphere), `Capsule` (0.5 diameter and 1.0 height), `Mesh` (entity mesh, trimesh or convex hull) and `Plane` (finite quad).
-- The real size comes from multiplying the unit shape by the `Transform` scale.
-- **Key properties:** `offset` (local displacement), `rotation`, `scale` (multiplier), `friction`, `restitution` (bounciness) and `is_trigger` (invisible detection zone).
-- **Trigger:** detects overlap without blocking movement; ideal for checkpoints, traps or goals.
+## 3. Die Physics-Komponente (starre Körper)
 
-## 3. The Physics component (rigid bodies)
+- **Drei Körpertypen:**
+  - `Dynamic`: von Schwerkraft und Kräften beeinflusst.
+  - `Kinematic`: durch Code bewegt, stößt andere, ohne selbst gestoßen zu werden.
+  - `Static`: unbeweglich (Böden und Wände).
+- **Physikalische Parameter:** `mass` (Minimum 0,01), `use_gravity`, `pushable` (wenn false, wird ein `Dynamic` nicht von anderen gestoßen; er bewegt sich nur durch Schwerkraft oder Skripte) und `freeze_rotation` (Sperre pro Achse X/Y/Z, lebenswichtig, damit die Kapsel des Charakters nicht seitlich umfällt).
 
-- **Three body types:**
-  - `Dynamic`: affected by gravity and forces.
-  - `Kinematic`: moved by code, pushes others without receiving.
-  - `Static`: immovable (floors and walls).
-- **Physical parameters:** `mass` (minimum 0.01), `use_gravity`, `pushable` (if false, a `Dynamic` is not pushed by others; it only moves by gravity or scripts) and `freeze_rotation` (lock per axis X/Y/Z, vital so the capsule character does not fall sideways).
+## 4. Kontaktevents in Lua
 
-## 4. Contact events in Lua
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` und `on_trigger_exit(other)`.
+  - Das Argument `other` ist ein **String** mit dem Namen der anderen Entität, kein vollständiges Entitätsobjekt. Es hat kein `.name` und kein `:send()`. Verwenden Sie `world.find(other)`, wenn Sie auf die andere Entität zugreifen müssen.
+- Kräfte und Impulse anwenden: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
-- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` and `on_trigger_exit(other)`.
-  - The `other` argument is a **string** with the name of the other entity, not a full entity object. It does not have `.name` or `:send()`. Use `world.find(other)` if you need to access the other entity.
-- Apply forces and impulses: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.
 
 
 
@@ -233,34 +233,34 @@ Once the world is populated with entities, models and textures, the next step is
 
 
 
+Der Sound des Spiels wird aufgebaut, indem aus Lua heraus Klänge ausgelöst werden, wenn Ereignisse stattfinden: Musik, Effekte und räumlicher 3D-Sound, an Entitäten gebunden.
 
-The sound of the game is built by triggering sounds from Lua when events happen: music, effects and spatial 3D sound tied to entities.
+## 1. Die Audio-auf-Abruf-Philosophie
 
-## 1. The on-demand audio philosophy
+- In Zenith Engine gibt es keine Audio-Entitäten, die die Hierarchie zustellen: Klänge sind Ressourcen in `assets/audio/` (`.wav`, `.ogg`, `.mp3`), die direkt aus Lua ausgelöst werden, wenn Ereignisse stattfinden.
+- Der Motor verwaltet einen Mixer, einen Sample-Cache im RAM und einen Listener; Sie müssen keine „Lautsprecher“ in der Szene platzieren. Samples werden einmal von der Festplatte gelesen und wiederverwendet, und ohne Ausgabegerät läuft der Motor im stillen Modus (kein Panic).
+- Der Listener folgt der aktiven `Camera` der Szene (Position und Ausrichtung), mit zwei Ohren, 0,18 m entlang der rechten Achse der Kamera auseinander.
 
-- In Zenith Engine there are no audio entities cluttering the Hierarchy: sounds are resources in `assets/audio/` (`.wav`, `.ogg`, `.mp3`) that are triggered directly from Lua when events happen.
-- The engine manages a mixer, a sample cache in RAM and a listener; you don't need to place "speakers" in the scene. Samples are read once from disk and reused, and without an output device the engine runs in silent mode (no panic).
-- The listener follows the active `Camera` of the scene (position and orientation), with two ears 0.18 m apart along the camera's right axis.
+## 2. 2D-Audio (Musik und globale Effekte)
 
-## 2. 2D Audio (Music and Global Effects)
+- **Einmalige Wiedergabe:** `audio.play(path, volume)` für Buttons, Warnungen oder positionslose Effekte.
+- **Loopende Hintergrundmusik:** `audio.play_loop(path, volume)` für kontinuierliches Looping.
+- `volume` ist optional (Standard 1,0) und wird auf 0..1 begrenzt.
 
-- **One-shot playback:** `audio.play(path, volume)` for buttons, alerts or positionless effects.
-- **Looping background music:** `audio.play_loop(path, volume)` for continuous looping.
-- `volume` is optional (defaults to 1.0) and is clamped to 0..1.
+## 3. Räumliches 3D-Audio (positionsbezogen und an Entitäten gebunden)
 
-## 3. Spatial 3D Audio (Positional and Tied to Entities)
+- **Distanzdämpfung:** linear, mit Volume 1 am Listener und 0 bei maximaler Distanz (Standard 25 m).
+- **Feste Position:** `audio.play_at(path, position, options)` löst einen Klang an Weltkoordinaten aus.
+- **An eine Entität gebunden:** `audio.play_on(path, entity, options)` (einmalig) und `audio.loop_on(path, entity, options)` (loopend), ideal für Motoren, Fackeln oder Schritte. Der Klang folgt der Entität, während sie sich bewegt.
+- `options` ist eine optionale Tabelle mit `volume` (0..1) und `max_dist` (maximal hörbare Distanz).
 
-- **Distance attenuation:** linear, with volume 1 at the listener and 0 at the maximum distance (default 25 m).
-- **Fixed position:** `audio.play_at(path, position, options)` fires a sound at world coordinates.
-- **Tied to an entity:** `audio.play_on(path, entity, options)` (one-shot) and `audio.loop_on(path, entity, options)` (looping), ideal for engines, torches or footsteps. The sound follows the entity as it moves.
-- `options` is an optional table with `volume` (0..1) and `max_dist` (maximum audible distance).
+## 4. Steuerung pro Kanal
 
-## 4. Per-channel control
+- Jede Wiedergabe gibt eine opake `id` (gültig innerhalb des Play-Modus) zurück, mit der der Kanal gesteuert wird.
+- `audio.pause(id)`, `audio.resume(id)` (behält die Position), `audio.set_volume(id, volume)` und `audio.stop(id)`.
+- `audio.stop_all()` stoppt alle Kanäle auf einmal.
+- Während der globalen Pause des Play-Modus (`F6`) wird auch Audio pausiert und bei Fortsetzung des Plays fortgesetzt.
 
-- Each playback returns an opaque `id` (valid within Play mode) used to control the channel.
-- `audio.pause(id)`, `audio.resume(id)` (keeps position), `audio.set_volume(id, volume)` and `audio.stop(id)`.
-- `audio.stop_all()` stops all channels at once.
-- During the global pause of Play mode (`F6`), audio is also paused and resumes when play resumes.
 
 
 
@@ -269,32 +269,32 @@ The sound of the game is built by triggering sounds from Lua when events happen:
 
 
 
+Jede `Script`-Komponente einer Entität führt ihren eigenen Lua-5.4-Code in einer unabhängigen virtuellen Maschine aus. Auf diese Weise kann eine `.lua`-Datei nicht versehentlich mit einer anderen kollidieren, und jede hat ihre eigene Umgebung und ihren eigenen Zustand.
 
-Each `Script` component of an entity runs its own Lua 5.4 code in an independent virtual machine. This way, one `.lua` file cannot accidentally collide with another, and each has its own environment and state.
+## 1. Ausführungsarchitektur
 
-## 1. Execution architecture
+- Jedes `Script` hat seine **eigene Lua-5.4-virtuelle Maschine**: keine versehentlichen Kollisionen zwischen `.lua`-Dateien.
+- Skripte laufen nur im **Play-Modus** (F5): Drücken von Esc (Stop) stellt die Szene wieder her und zerstört die Maschinen.
 
-- Each `Script` has its **own Lua 5.4 virtual machine**: zero accidental collisions between `.lua` files.
-- Scripts run only in **Play mode** (F5): pressing Esc (Stop) restores the scene and destroys the machines.
+## 2. Ausführungsfluss (Lebenszyklus)
 
-## 2. Execution flow (Lifecycle)
+- **`start()`**: einmal beim Start des Play-Modus aufgerufen. Ideal, um Zustand zu initialisieren.
+- **`update(dt)`**: einmal pro Frame aufgerufen. Verwenden Sie es für Bewegung, Eingabe und Spiellogik.
+- **`fixed_update(dt)`**: pro festem Physik-Schritt (1/60 s) aufgerufen. Verwenden Sie es für Physik und stabile Bewegung.
+- **Events:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus UI-Events (`on_click` usw.).
 
-- **`start()`**: called once when Play mode starts. Ideal for initializing state.
-- **`update(dt)`**: called once per frame. Use for movement, input and game logic.
-- **`fixed_update(dt)`**: called per fixed physics step (1/60 s). Use for physics and stable movement.
-- **Events:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus UI events (`on_click`, etc.).
+## 3. Öffentliche Variablen im Inspector
 
-## 3. Public variables in the Inspector
+- Die öffentlichen Variablen eines Scripts (numerische, boolesche und String-Felder oben) werden automatisch erkannt und im Inspector angezeigt.
+- Sie können im Editor ohne Codeänderung angepasst werden: z. B. `velocidad = 5.0` oder `activo = true`.
+- Änderungen gelten live während des Play-Modus und werden in der Undo/Redo-Historie erfasst.
 
-- The public variables of a script (top-level number, boolean and string fields) are detected automatically and shown in the Inspector.
-- They can be tuned from the editor without touching the code: for example `velocidad = 5.0` or `activo = true`.
-- Changes apply live during Play mode and are recorded in the undo/redo history.
+## 4. Kontrolle der Entität selbst
 
-## 4. Controlling the entity itself
+- Jedes Script hat Zugriff auf `entity` (seine Entität) und deren Komponenten: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Ebenso auf Namespaces wie `physics`, `input`, `audio`, `world`, `time`, `log` und `game`.
+- Für den vollständigen Katalog der Variablen und Funktionen siehe die Kapitel **Variablen-Referenz** und **Funktions-Referenz**.
 
-- Each script has access to `entity` (its entity) and its components: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
-- Also to namespaces such as `physics`, `input`, `audio`, `world`, `time`, `log` and `game`.
-- For the full catalog of variables and functions, see the **Variable Reference** and **Function Reference** chapters.
 
 
 
@@ -303,59 +303,58 @@ Each `Script` component of an entity runs its own Lua 5.4 code in an independent
 
 
 
+In vielen Spiele-Engines kann jedes Skript jedes Objekt der Szene finden und seine internen Variablen ohne Einschränkung verändern. Das wirkt zunächst bequem, führt in mittleren und großen Projekten aber zu stillen Bugs, versteckten Abhängigkeiten und schwer wartbarem Code. Zenith Engine löst das Problem an der Wurzel mit einem bidirektionalen Sicherheitsmodell, das auf dem Prinzip der geringsten Privilegien basiert: jedes Skript startet völlig isoliert als Black Box und erlaubt nur die Kommunikation, die Sie explizit autorisieren.
 
-In many game engines, any script can look up any object in the scene and modify its internal variables without restrictions. At first it seems convenient, but in medium and large projects it causes silent bugs, hidden dependencies and hard-to-maintain code. Zenith Engine solves this at the root with a bidirectional security model based on the principle of least privilege: every script starts completely isolated as a black box and only allows the communication you explicitly authorize.
+## 1. Das Doppelschlüssel-Modell
 
-## 1. The double-key model
+Damit ein Script A (Sender) mit einem Script B (Empfänger) interagieren kann, müssen zwei unabhängige Bedingungen erfüllt sein:
 
-For a Script A (emitter) to interact with a Script B (receiver), two independent conditions must hold:
+1. **Ausgabeberechtigung (`reach` im Sender):** Script A muss berechtigt sein, außerhalb seiner selbst zu schauen oder zu agieren.
+2. **Eingabeberechtigung (`isolation` im Empfänger):** Script B muss seine Tür zum für diese Operation nötigen Level öffnen.
 
-1. **Output permission (`reach` in the emitter):** Script A must be authorized to look at or act outside itself.
-2. **Input permission (`isolation` in the receiver):** Script B must open its door to the level required for that operation.
+Wenn eine Seite die Berechtigung nicht erteilt, wird die Operation sicher abgelehnt, ohne die Ausführung des Spiels zu unterbrechen.
 
-If either side does not grant permission, the operation is rejected safely without breaking the game's execution.
+## 2. Eingabeberechtigungen: `isolation(0..4)`
 
-## 2. Input permissions: `isolation(0..4)`
+Die Funktion `isolation(level)` wird normalerweise in `start()` des Empfänger-Skripts deklariert und bestimmt, was andere Skripte mit ihm tun dürfen:
 
-The `isolation(level)` function is normally declared inside `start()` in the receiver script and determines what other scripts can do with it:
-
-| Level | Name | What it allows external scripts | Recommended use |
+| Level | Name | Was sie externen Skripten erlaubt | Empfohlene Verwendung |
 |---|---|---|---|
-| 0 (default) | Hermetic | Nothing: nobody can read its variables, send it messages or call its functions. | Critical internal logic, player controllers, UI buttons that must not be altered. |
-| 1 | Read-only | Allows reading its public variables from outside (`other.life`), but blocks any write. | Sensors, score markers, status bars that other scripts only need to query. |
-| 2 | Messaging | Allows reading its variables and receiving decoupled orders via `entity:send(message, data)` into `on_message`. | Doors, enemies, UI panels or systems that react to events without exposing their internal variables. |
-| 3 | Public invocation | Allows everything above plus calling public functions of the script directly (`other:activate()`), while keeping direct variable writes blocked. | Audio managers, switches, systems with a controlled method API. |
-| 4 | Open (read/write) | Full access: direct read and write of variables, messaging and function calls. | Debug tools, rapid prototyping or fully trusted auxiliary components. |
+| 0 (Standard) | Hermetisch | Nichts: niemand kann seine Variablen lesen, ihm Nachrichten senden oder seine Funktionen aufrufen. | Kritische interne Logik, Spieler-Controller, UI-Buttons, die nicht verändert werden dürfen. |
+| 1 | Nur lesen | Erlaubt das Lesen seiner öffentlichen Variablen von außen (`other.life`), blockiert aber jede Schreiboperation. | Sensoren, Punktemarker, Statusbalken, die andere Skripte nur abfragen müssen. |
+| 2 | Messaging | Erlaubt das Lesen seiner Variablen und das Empfangen entkoppelter Befehle über `entity:send(message, data)` in `on_message`. | Türen, Gegner, UI-Panels oder Systeme, die auf Ereignisse reagieren, ohne interne Variablen offenzulegen. |
+| 3 | Öffentlicher Aufruf | Erlaubt alles oben Genannte plus das direkte Aufrufen öffentlicher Funktionen des Skripts (`other:activate()`), während direkte Variablen-Schreibvorgänge blockiert bleiben. | Audiomanager, Schalter, Systeme mit einer kontrollierten Methoden-API. |
+| 4 | Offen (Lesen/Schreiben) | Vollzugriff: direktes Lesen und Schreiben von Variablen, Messaging und Funktionsaufrufe. | Debug-Tools, schnelles Prototyping oder vollständig vertrauenswürdige Hilfskomponenten. |
 
-> If a script does not call `isolation(...)`, its default level is always `0` (Hermetic).
+> Wenn ein Skript `isolation(...)` nicht aufruft, ist sein Standard-Level immer `0` (Hermetisch).
 
-## 3. Output permissions: `reach(0..2)`
+## 3. Ausgabeberechtigungen: `reach(0..2)`
 
-The `reach(level)` function is declared in the emitter script and defines its reach toward the rest of the scene:
+Die Funktion `reach(level)` wird im Sender-Skript deklariert und definiert seine Reichweite in die restliche Szene:
 
-| Level | Name | Behavior toward other entities | Recommended use |
+| Level | Name | Verhalten gegenüber anderen Entitäten | Empfohlene Verwendung |
 |---|---|---|---|
-| 0 (default) | Local | Can only operate on its own entity. Any attempt to access external scripts is denied. | Autonomous scripts (coin rotation, moving platforms, visual effects). |
-| 1 | Respectful | Can find entities (`world.find`), read scripts, send messages and call functions, always respecting each destination's `isolation`. | The vast majority of game scripts (player, weapons, UI buttons, triggers). |
-| 2 | Sovereign | Ignores the `isolation` restrictions of destination scripts, with full access to any entity in the scene. | Master game controllers, cinematics or debug tools. |
+| 0 (Standard) | Lokal | Kann nur auf seiner eigenen Entität arbeiten. Jeder Versuch, auf externe Skripte zuzugreifen, wird abgelehnt. | Autonome Skripte (Münzrotation, bewegliche Plattformen, visuelle Effekte). |
+| 1 | Respektvoll | Kann Entitäten finden (`world.find`), Skripte lesen, Nachrichten senden und Funktionen aufrufen, wobei stets die `isolation` jedes Ziels respektiert wird. | Die große Mehrheit der Spiele-Skripte (Spieler, Waffen, UI-Buttons, Trigger). |
+| 2 | Souverän | Ignoriert die `isolation`-Einschränkungen der Ziel-Skripte mit Vollzugriff auf jede Entität der Szene. | Master-Spiel-Controller, Cinematics oder Debug-Tools. |
 
-## 4. Compatibility table (emitter vs. receiver)
+## 4. Kompatibilitätstabelle (Sender vs. Empfänger)
 
-This table shows what happens when a script with `reach` tries to interact with another script depending on its `isolation`:
+Diese Tabelle zeigt, was passiert, wenn ein Skript mit `reach` versucht, mit einem anderen Skript zu interagieren, abhängig von dessen `isolation`:
 
-| Action requested by the emitter | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + any `iso` |
+| Vom Sender angeforderte Aktion | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + jedes `iso` |
 |---|---|---|---|---|---|---|---|
-| Get reference (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Read public variable | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Send message (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Call public function | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
-| Write variable directly | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| Referenz holen (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Öffentliche Variable lesen | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Nachricht senden (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Öffentliche Funktion aufrufen | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Variable direkt schreiben | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
 
-## 5. Practical examples
+## 5. Praktische Beispiele
 
-### Example A: safe communication through functions (`isolation(3)` + `reach(1)`)
+### Beispiel A: sichere Kommunikation über Funktionen (`isolation(3)` + `reach(1)`)
 
-A music manager that lets other scripts stop it, but without letting anyone modify its internal volume by accident:
+Ein Musikmanager, der anderen Skripten erlaubt, ihn zu stoppen, aber niemandem erlaubt, versehentlich sein internes Volume zu verändern:
 
 ```lua
 -- File: music_manager.lua (attached to the "Music" entity)
@@ -376,7 +375,7 @@ function stop_music()
 end
 ```
 
-A UI button asks to stop the music cleanly and in a controlled way:
+Ein UI-Button bittet sauber und kontrolliert darum, die Musik zu stoppen:
 
 ```lua
 -- File: mute_button.lua (attached to a UI Entity)
@@ -394,9 +393,9 @@ function on_click()
 end
 ```
 
-### Example B: total decoupling through messages (`isolation(2)`)
+### Beispiel B: vollständige Entkopplung über Nachrichten (`isolation(2)`)
 
-When you don't want the emitter to even know the name of the destination's `.lua` file, use `send(message, data)` with `isolation(2)`:
+Wenn Sie nicht wollen, dass der Sender auch nur den Namen der `.lua`-Datei des Ziels kennt, verwenden Sie `send(message, data)` mit `isolation(2)`:
 
 ```lua
 -- File: door.lua (Receiver)
@@ -422,13 +421,11 @@ function on_trigger(other_entity)
 end
 ```
 
-## 6. Best practices
+## 6. Best Practices
 
-- Always start with `isolation(0)` and `reach(0)`: only raise the level when a real interaction needs it.
-- Prefer `isolation(2)` or `isolation(3)` over `isolation(4)`: exposing messages or functions instead of direct writes (`isolation(4)`) guarantees that the script itself validates any change to its internal state.
-- Reserve `reach(2)` for global systems: use it only in level managers, cinematics or debug tools.
-
-
+- Beginnen Sie immer mit `isolation(0)` und `reach(0)`: erhöhen Sie das Level nur, wenn eine echte Interaktion es benötigt.
+- Bevorzugen Sie `isolation(2)` oder `isolation(3)` statt `isolation(4)`: das Offenlegen von Nachrichten oder Funktionen statt direkter Schreibvorgänge (`isolation(4)`) garantiert, dass das Skript selbst jede Änderung seines internen Zustands validiert.
+- Reservieren Sie `reach(2)` für globale Systeme: verwenden Sie es nur in Level-Managern, Cinematics oder Debug-Tools.
 
 
 
@@ -436,18 +433,20 @@ end
 
 
 
-In Zenith Engine, user interfaces follow exactly the same philosophy as the rest of the engine: there are no rigid types or prefabricated widgets like "Button", "Health bar" or "Panel" hiding magic code underneath. Instead, an interface is built by combining UI Entities (UI + Transform2D) with a Lua Script where you declare its visual appearance, its responsive anchoring and its behavior on clicks, keys or focus.
 
-## 1. How to create your first UI element
 
-1. In the Hierarchy panel, click create entity and select **UI Entity** (or add the UI and Transform2D components to an empty entity).
-   - Note: a UI entity is strictly 2D and cannot be mixed with 3D components like Mesh, Collider or Physics.
-2. In the Inspector (or directly dragging the 2D Gizmo in the Viewport), adjust its position (X, Y), size (Width, Height) and rotation.
-3. Attach a Script component with a `.lua` file where you define its visual properties and events.
+In Zenith Engine folgen Benutzeroberflächen exakt derselben Philosophie wie der Rest der Engine: es gibt keine starren Typen und keine vorgefertigten Widgets wie „Button“, „Health bar“ oder „Panel“, die darunter magischen Code verstecken. Stattdessen wird eine Interface aufgebaut, indem UI-Entities (UI + Transform2D) mit einem Lua-Skript kombiniert werden, in dem Sie Aussehen, responsives Anker und Verhalten bei Klicks, Tasten oder Fokus deklarieren.
 
-## 2. Complete example: build an interactive button from scratch
+## 1. So erstellen Sie Ihr erstes UI-Element
 
-For a rectangle to behave like a button that changes color on hover and runs an action on click, just declare its properties and events in Lua:
+1. Klicken Sie im Hierarchie-Panel auf Entität erstellen und wählen Sie **UI Entity** (oder fügen Sie die Komponenten UI und Transform2D einer leeren Entität hinzu).
+   - Hinweis: eine UI-Entität ist strikt 2D und kann nicht mit 3D-Komponenten wie Mesh, Collider oder Physics vermischt werden.
+2. Passen Sie im Inspector (oder durch direktes Ziehen des 2D-Gizmos im Viewport) Position (X, Y), Größe (Width, Height) und Rotation an.
+3. Hängen Sie eine Script-Komponente mit einer `.lua`-Datei an, in der Sie visuelle Eigenschaften und Events definieren.
+
+## 2. Vollständiges Beispiel: einen interaktiven Button von Grund auf bauen
+
+Damit sich ein Rechteck wie ein Button verhält, der beim Hover die Farbe ändert und beim Klick eine Aktion ausführt, deklarieren Sie einfach Eigenschaften und Events in Lua:
 
 ```lua
 isolation(0)
@@ -487,38 +486,36 @@ function on_click()
 end
 ```
 
-> Inside event handlers (`on_hover_enter`, `on_click`, etc.) use the `ui.` prefix (`ui.background_color = ...`). In the script header (outside functions) declare them without prefix (`background_color = { ... }`).
+> Innerhalb von Event-Handlern (`on_hover_enter`, `on_click` usw.) verwenden Sie das Präfix `ui.` (`ui.background_color = ...`). Im Skript-Header (außerhalb von Funktionen) deklarieren Sie sie ohne Präfix (`background_color = { ... }`).
 
-> Both indexed `{ r, g, b, a }` and named `{ r = ..., g = ..., b = ..., a = ... }` tables are valid; missing channels default to `0` (or `1` for `a`).
+> Sowohl indizierte Tabellen `{ r, g, b, a }` als auch benannte Tabellen `{ r = ..., g = ..., b = ..., a = ... }` sind gültig; fehlende Kanäle verwenden den Standard `0` (oder `1` für `a`).
 
-## 3. Presence: Incidental (HUD) vs Diegetic (3D World)
+## 3. Präsenz: Incidental (HUD) vs. Diegetisch (3D-Welt)
 
-In the UI component you can choose how and where the interface exists:
+In der UI-Komponente können Sie wählen, wie und wo die Interface existiert:
 
-- **Incidental (default):** interface projected directly on screen (HUD, menus, health markers, inventory).
-  - Stays active and interactive even when pausing the 3D world with `F6`.
-  - Has top priority when receiving mouse clicks.
-- **Diegetic:** interface projected as a real plane inside the 3D world (XY, XZ or ZY), ideal for computer screens, signs, control panels or indicators on objects.
-  - Can be a child of a 3D entity to follow its position in the world.
-  - Is occluded by walls and 3D objects, responds to clicks via 3D raycasting and freezes together with the world when pausing with `F6`.
+- **Incidental (Standard):** Interface, die direkt auf den Bildschirm projiziert wird (HUD, Menüs, Lebensmarker, Inventar).
+  - Bleibt aktiv und interaktiv, selbst wenn die 3D-Welt mit `F6` pausiert wird.
+  - Hat höchste Priorität beim Empfangen von Mausklicks.
+- **Diegetisch:** Interface, die als reale Ebene innerhalb der 3D-Welt projiziert wird (XY, XZ oder ZY), ideal für Computerschirme, Schilder, Bedienpanels oder Indikatoren auf Objekten.
+  - Kann Kind einer 3D-Entität sein, um deren Position in der Welt zu folgen.
+  - Wird von Wänden und 3D-Objekten verdeckt, reagiert auf Klicks per 3D-Raycasting und friert zusammen mit der Welt beim Pausieren mit `F6` ein.
 
-## 4. Layers, Hierarchy and Clipping (`clip_children`)
+## 4. Ebenen, Hierarchie und Clipping (`clip_children`)
 
-- **Layers (`layer`):** defines the macro draw and interaction order (1..∞). An element with `layer = 2` is always drawn on top and captures clicks before one with `layer = 1`. At equal layer, the one lower in the Hierarchy wins.
-- **Containers and clipping (`clip_children = true`):** if you make a UI entity a child of another and enable `clip_children = true` on the parent, everything overflowing the parent rectangle is clipped both visually and for clicks (ideal for scrollable lists).
+- **Ebenen (`layer`):** definiert die makroebene Zeichen- und Interaktionsreihenfolge (1..∞). Ein Element mit `layer = 2` wird immer darüber gezeichnet und fängt Klicks vor einem mit `layer = 1` ab. Bei gleicher Ebene gewinnt das, das in der Hierarchie weiter unten steht.
+- **Container und Clipping (`clip_children = true`):** wenn Sie eine UI-Entity zu einem Kind einer anderen machen und `clip_children = true` beim Elternteil aktivieren, wird alles, was über das Eltern-Rechteck hinausragt, sowohl visuell als auch für Klicks beschnitten (ideal für scrollbare Listen).
 
-## 5. Responsive design (`anchor` and `dock`) and keyboard
+## 5. Responsives Design (`anchor` und `dock`) und Tastatur
 
-- **Anchors (`anchor`):** keep the element pinned to a relative point of the window or container when resolution changes (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"`, etc.).
-- **Docking (`dock`):** automatically adjusts the element to an edge (`"top"`, `"bottom"`, `"left"`, `"right"`) or fills the whole container (`"fill"`).
-- **Keyboard navigation:** enable `tab_stop = true` and assign `tab_index` to traverse your controls with Tab / Shift+Tab (firing `on_focus()` and `on_blur()`) and activate them with Enter or Space (firing `on_click()`).
+- **Anker (`anchor`):** hält das Element bei Auflösungsänderungen an einem relativen Punkt des Fensters oder Containers (`"top_left"`, `"top_center"`, `"top_right"`, `"center"`, `"bottom_left"`, `"bottom_right"` usw.).
+- **Docking (`dock`):** passt das Element automatisch an eine Kante an (`"top"`, `"bottom"`, `"left"`, `"right"`) oder füllt den ganzen Container (`"fill"`).
+- **Tastaturnavigation:** aktivieren Sie `tab_stop = true` und vergeben Sie `tab_index`, um Ihre Steuerelemente mit Tab / Shift+Tab zu durchlaufen (löst `on_focus()` und `on_blur()` aus) und mit Enter oder Leertaste zu aktivieren (löst `on_click()` aus).
 
-## 6. Quick controls in the Viewport
+## 6. Schnellsteuerung im Viewport
 
-- **Global "Show UI" toggle:** in the top bar of the Viewport you can hide or show the whole UI preview while editing the 3D scene.
-- **Individual visibility (Show in Viewport):** each UI component has its own checkbox to hide it in the editor without affecting its appearance during the game.
-
-
+- **Globale „Show UI“-Umschaltung:** in der oberen Leiste des Viewports können Sie die Vorschau der gesamten UI beim Bearbeiten der 3D-Szene ein- oder ausblenden.
+- **Individuelle Sichtbarkeit (Show in Viewport):** jede UI-Komponente hat ein eigenes Kontrollkästchen, um sie im Editor auszublenden, ohne ihr Aussehen während des Spiels zu beeinflussen.
 
 
 
@@ -526,134 +523,136 @@ In the UI component you can choose how and where the interface exists:
 
 
 
-This chapter is the complete catalog of the functions and variables you can use from Zenith Engine Lua scripts. Each entry states what it does and a minimal usage example.
 
-## Lifecycle
 
-| Function | Description | Example |
+Dieses Kapitel ist der vollständige Katalog der Funktionen und Variablen, die Sie aus Zenith-Engine-Lua-Skripten nutzen können. Jeder Eintrag nennt, was er tut, und gibt ein minimales Nutzungsbeispiel.
+
+## Lebenszyklus
+
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `start()` | Called once when Play mode starts. Ideal for initializing state. | `function start() isolation(2) end` |
-| `on_hover_enter()` | Called when the cursor enters the entity (UI). | `function on_hover_enter() log.info("hover enter") end` |
-| `on_hover_exit()` | Called when the cursor leaves the entity (UI). | `function on_hover_exit() log.info("hover exit") end` |
-| `on_pressed()` | Called when the entity is pressed (UI). | `function on_pressed() log.info("pressed") end` |
-| `on_released()` | Called when the entity is released (UI). | `function on_released() log.info("released") end` |
-| `on_click()` | Called when the entity is clicked (UI). | `function on_click() log.info("click") end` |
-| `on_focus()` | Called when the entity receives focus (UI). | `function on_focus() log.info("focus") end` |
-| `on_blur()` | Called when the entity loses focus (UI). | `function on_blur() log.info("blur") end` |
-| `update(dt)` | Called once per frame. Use for movement, input and game logic. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
-| `fixed_update(dt)` | Called per fixed physics step (1/60 s). Use for physics and stable movement. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
-| `on_collision(other)` | Called when a solid contact begins. | `function on_collision(other) log.info("hit") end` |
-| `on_collision_exit(other)` | Called when a solid contact ends. | `function on_collision_exit(other) log.info("left") end` |
-| `on_trigger(other)` | Called when entering a trigger. | `function on_trigger(other) log.info("trigger") end` |
-| `on_trigger_exit(other)` | Called when leaving a trigger. | `function on_trigger_exit(other) log.info("left trigger") end` |
-| `on_message(message, data)` | Called when receiving `entity:send(message, data)`. | `function on_message(message, data) if message == "open" then ... end end` |
+| `start()` | Wird einmal beim Start des Play-Modus aufgerufen. Ideal, um Zustand zu initialisieren. | `function start() isolation(2) end` |
+| `on_hover_enter()` | Wird aufgerufen, wenn der Cursor die Entität betritt (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | Wird aufgerufen, wenn der Cursor die Entität verlässt (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | Wird aufgerufen, wenn die Entität gedrückt wird (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | Wird aufgerufen, wenn die Entität losgelassen wird (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | Wird aufgerufen, wenn die Entität geklickt wird (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | Wird aufgerufen, wenn die Entität den Fokus erhält (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | Wird aufgerufen, wenn die Entität den Fokus verliert (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | Wird einmal pro Frame aufgerufen. Verwenden Sie es für Bewegung, Eingabe und Spiellogik. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | Wird pro festem Physik-Schritt (1/60 s) aufgerufen. Verwenden Sie es für Physik und stabile Bewegung. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | Wird aufgerufen, wenn ein solider Kontakt beginnt. | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | Wird aufgerufen, wenn ein solider Kontakt endet. | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | Wird aufgerufen, wenn ein Trigger betreten wird. | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | Wird aufgerufen, wenn ein Trigger verlassen wird. | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | Wird beim Empfang von `entity:send(message, data)` aufgerufen. | `function on_message(message, data) if message == "open" then ... end end` |
 
-## Security
+## Sicherheit
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `isolation(0..4)` | Sets the input level: 0 hermetic (default), 4 open. | `isolation(2)` |
-| `reach(0..2)` | Sets the output level: 0 does not interact, 1 respects the destination's isolation, 2 ignores it. | `reach(1)` |
+| `isolation(0..4)` | Setzt das Eingabe-Level: 0 hermetisch (Standard), 4 offen. | `isolation(2)` |
+| `reach(0..2)` | Setzt das Ausgabe-Level: 0 interagiert nicht, 1 respektiert die isolation des Ziels, 2 ignoriert sie. | `reach(1)` |
 
-## Entity (`entity`)
+## Entität (`entity`)
 
-| Function / property | Description | Example |
+| Funktion / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `entity.position` | Position of the entity (table `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
-| `entity.rotation` | Rotation of the entity (table `{x, y, z}` in degrees). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
-| `entity.scale` | Scale of the entity (table `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
-| `entity:get_script(path)` | Gets a reference to another script (subject to isolation/reach). | `local s = entity:get_script("player.lua")` |
-| `entity:send(message, data)` | Sends a decoupled message to another entity. | `entity:send("open", "Lever")` |
+| `entity.position` | Position der Entität (Tabelle `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Rotation der Entität (Tabelle `{x, y, z}` in Grad). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Skalierung der Entität (Tabelle `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | Holt eine Referenz auf ein anderes Skript (unterliegt isolation/reach). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | Sendet eine entkoppelte Nachricht an eine andere Entität. | `entity:send("open", "Lever")` |
 
-## Physics (`physics`)
+## Physik (`physics`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `physics.set_velocity(x, y, z)` | Sets the linear velocity. | `physics.set_velocity(0, 5, 0)` |
-| `physics.get_velocity()` | Returns the current velocity. | `local v = physics.get_velocity()` |
-| `physics.apply_impulse(x, y, z)` | Applies an instant impulse. | `physics.apply_impulse(0, 10, 0)` |
-| `physics.apply_force(x, y, z)` | Applies a continuous force. | `physics.apply_force(0, 0, 10)` |
+| `physics.set_velocity(x, y, z)` | Setzt die lineare Geschwindigkeit. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | Gibt die aktuelle Geschwindigkeit zurück. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | Wendet einen sofortigen Impuls an. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | Wendet eine kontinuierliche Kraft an. | `physics.apply_force(0, 0, 10)` |
 
 ## Audio (`audio`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `audio.play(path[, volume])` | Plays once (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
-| `audio.play_loop(path[, volume])` | Loops (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
-| `audio.play_at(path, position[, options])` | Plays at a fixed world position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
-| `audio.play_on(path, entity[, options])` | Plays once tied to an entity (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
-| `audio.loop_on(path, entity[, options])` | Loops tied to an entity (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
-| `audio.pause(id)` | Pauses a channel (keeps position). | `audio.pause(channel_id)` |
-| `audio.resume(id)` | Resumes a paused channel. | `audio.resume(channel_id)` |
-| `audio.stop(id)` | Stops a channel. | `audio.stop(channel_id)` |
-| `audio.set_volume(id, volume)` | Changes volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
-| `audio.stop_all()` | Stops all channels. | `audio.stop_all()` |
+| `audio.play(path[, volume])` | Spielt einmal (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | Looped (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | Spielt an einer festen Welt-Position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | Spielt einmal, an eine Entität gebunden (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | Looped, an eine Entität gebunden (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | Pausiert einen Kanal (behält die Position). | `audio.pause(channel_id)` |
+| `audio.resume(id)` | Setzt einen pausierten Kanal fort. | `audio.resume(channel_id)` |
+| `audio.stop(id)` | Stoppt einen Kanal. | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | Ändert das Volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | Stoppt alle Kanäle. | `audio.stop_all()` |
 
-## Input (`input`)
+## Eingabe (`input`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `input.is_key_down(key)` | Is the key held now? Valid keys: single letters/digits (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
-| `input.is_key_just_pressed(key)` | Was the key pressed this frame? Same valid keys as `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
-| `input.get_axis("horizontal" \| "vertical")` | Movement axis (-1..1). | `local h = input.get_axis("horizontal")` |
-| `input.mouse_delta()` | Mouse displacement since last frame. | `local d = input.mouse_delta()` |
-| `input.is_mouse_button_down(button)` | Is the mouse button held? Valid buttons: `"left"` (default), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
-| `input.set_cursor_locked(locked)` | Locks the cursor to the center of the window (`true`, hidden by default) or releases it (`false`). Ideal for orbital or FPS cameras. In the editor, pausing with F6 or stopping with Esc releases the cursor automatically. | `input.set_cursor_locked(true)` |
-| `input.is_cursor_locked()` | Returns `true` if the cursor is currently captured. | `if input.is_cursor_locked() then ... end` |
-| `input.set_cursor_visible(visible)` | Shows (`true`) or hides (`false`) the system pointer explicitly. | `input.set_cursor_visible(false)` |
-| `input.is_cursor_visible()` | Returns `true` if the system pointer is visible. | `local vis = input.is_cursor_visible()` |
+| `input.is_key_down(key)` | Ist die Taste gerade gedrückt? Gültige Tasten: einzelne Buchstaben/Ziffern (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | Wurde die Taste in diesem Frame gedrückt? Dieselben gültigen Tasten wie `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | Bewegungsachse (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | Mausbewegung seit dem letzten Frame. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | Ist die Maustaste gedrückt? Gültige Tasten: `"left"` (Standard), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | Sperrt den Cursor in der Fenstermitte (`true`, standardmäßig versteckt) oder gibt ihn frei (`false`). Ideal für Orbit- oder FPS-Kameras. Im Editor gibt Pause mit F6 oder Stop mit Esc den Cursor automatisch frei. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | Gibt `true` zurück, wenn der Cursor aktuell erfasst ist. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | Zeigt (`true`) oder versteckt (`false`) den Systemzeiger explizit. | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | Gibt `true` zurück, wenn der Systemzeiger sichtbar ist. | `local vis = input.is_cursor_visible()` |
 
-## World (`world`)
+## Welt (`world`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `world.find(name)` | Finds an entity by name; returns the entity or `nil`. | `local door = world.find("MainDoor")` |
+| `world.find(name)` | Findet eine Entität nach Name; gibt die Entität oder `nil` zurück. | `local door = world.find("MainDoor")` |
 
-## UI declarative variables (declared without `ui.` prefix in the script header)
+## Deklarative UI-Variablen (ohne das Präfix `ui.` im Skript-Header deklariert)
 
-These variables are declared at the top level of the `.lua` file (outside functions) **without** the `ui.` prefix, e.g. `background_color = { r = 0.14, ... }`. Inside functions they are read/write through the `ui.` prefix, e.g. `ui.background_color`. They are synced with the Inspector.
+Diese Variablen werden auf der obersten Ebene der `.lua`-Datei (außerhalb von Funktionen) **ohne** das Präfix `ui.` deklariert, z. B. `background_color = { r = 0.14, ... }`. Innerhalb von Funktionen werden sie mit dem Präfix `ui.` gelesen/geschrieben, z. B. `ui.background_color`. Sie werden mit dem Inspector synchronisiert.
 
-| Variable (header) | Accessed in functions | Description |
+| Variable (Header) | Zugriff in Funktionen | Beschreibung |
 |---|---|---|
-| `visible` | `ui.visible` | Show/hide the element. |
-| `enabled` | `ui.enabled` | Whether the element receives input. |
-| `position` | `ui.position` | Position `{ x, y }` in pixels. |
-| `size` | `ui.size` | Size `{ width, height }` in pixels. |
-| `rotation` | `ui.rotation` | Rotation in degrees. |
-| `layer` | `ui.layer` | Draw/interaction order (1..∞). |
-| `clip_children` | `ui.clip_children` | Clip overflow of child elements. |
-| `background_color` | `ui.background_color` | Background RGBA `{ r, g, b, a }` or `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
-| `border_color` | `ui.border_color` | Border RGBA. |
-| `border_width` | `ui.border_width` | Border thickness in pixels. |
-| `corner_radius` | `ui.corner_radius` | Corner rounding radius in pixels. |
-| `text` | `ui.text` | Text content. |
-| `font_size` | `ui.font_size` | Font size in pixels. |
-| `color` | `ui.color` | Text color RGBA. |
-| `alignment` | `ui.alignment` | Text alignment (`"center"`, `"left"`, `"right"`). |
-| `anchor` | `ui.anchor` | Anchor point name (`"top_left"`, `"center"`, ...) or `{ x, y }` table. |
-| `dock` | `ui.dock` | Dock edge (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
-| `tab_stop` | `ui.tab_stop` | Whether the element can receive Tab focus. |
-| `tab_index` | `ui.tab_index` | Tab navigation order. |
-| `presence` | `ui.presence` | Presence of the UI element (`"Incidental"` HUD or `"Diegetic"` 3D world). |
-| `text_key` | `ui.text_key` | Localizable text key. |
-| `texture` | `ui.texture` | Texture path. |
-| `tint_color` | `ui.tint_color` | Tint color (r, g, b, a). |
+| `visible` | `ui.visible` | Element anzeigen/ausblenden. |
+| `enabled` | `ui.enabled` | Ob das Element Eingabe erhält. |
+| `position` | `ui.position` | Position `{ x, y }` in Pixeln. |
+| `size` | `ui.size` | Größe `{ width, height }` in Pixeln. |
+| `rotation` | `ui.rotation` | Rotation in Grad. |
+| `layer` | `ui.layer` | Zeichen-/Interaktionsreihenfolge (1..∞). |
+| `clip_children` | `ui.clip_children` | Überlauf der Kind-Elemente abschneiden. |
+| `background_color` | `ui.background_color` | Hintergrund RGBA `{ r, g, b, a }` oder `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | Rand RGBA. |
+| `border_width` | `ui.border_width` | Randstärke in Pixeln. |
+| `corner_radius` | `ui.corner_radius` | Eckenrundungsradius in Pixeln. |
+| `text` | `ui.text` | Textinhalt. |
+| `font_size` | `ui.font_size` | Schriftgröße in Pixeln. |
+| `color` | `ui.color` | Textfarbe RGBA. |
+| `alignment` | `ui.alignment` | Textausrichtung (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | Name des Ankerpunkts (`"top_left"`, `"center"`, ...) oder Tabelle `{ x, y }`. |
+| `dock` | `ui.dock` | Andockkante (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Ob das Element per Tab Fokus erhalten kann. |
+| `tab_index` | `ui.tab_index` | Tab-Navigationsreihenfolge. |
+| `presence` | `ui.presence` | Präsenz des UI-Elements (`"Incidental"` HUD oder `"Diegetic"` 3D-Welt). |
+| `text_key` | `ui.text_key` | Lokalisierbarer Textschlüssel. |
+| `texture` | `ui.texture` | Texturpfad. |
+| `tint_color` | `ui.tint_color` | Tint-Farbe (r, g, b, a). |
 
-> In the script header (outside functions) declare them without the `ui.` prefix: `background_color = { r = 0.14, ... }`. Inside event handlers (`on_hover_enter`, `on_click`, etc.) read/write them with the `ui.` prefix: `ui.background_color = { ... }`. From another entity use `entity.ui.background_color`.
+> Im Skript-Header (außerhalb von Funktionen) deklarieren Sie sie ohne das Präfix `ui.`: `background_color = { r = 0.14, ... }`. In Event-Handlern (`on_hover_enter`, `on_click` usw.) lesen/schreiben Sie mit dem Präfix `ui.`: `ui.background_color = { ... }`. Von einer anderen Entität aus verwenden Sie `entity.ui.background_color`.
 
 ## Log (`log`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `log.info(text)` | Informational message. | `log.info("Hello")` |
-| `log.warn(text)` | Warning. | `log.warn("Caution")` |
-| `log.error(text)` | Error. | `log.error("Failure")` |
+| `log.info(text)` | Informationsnachricht. | `log.info("Hello")` |
+| `log.warn(text)` | Warnung. | `log.warn("Caution")` |
+| `log.error(text)` | Fehler. | `log.error("Failure")` |
 
-## Game (`game`)
+## Spiel (`game`)
 
-| Function | Description | Example |
+| Funktion | Beschreibung | Beispiel |
 |---|---|---|
-| `game.quit()` | Asks the editor to stop Play mode. | `game.quit()` |
+| `game.quit()` | Fordert den Editor auf, den Play-Modus zu stoppen. | `game.quit()` |
 
 
 
@@ -663,59 +662,59 @@ These variables are declared at the top level of the `.lua` file (outside functi
 
 
 
-This chapter is the complete catalog of the variables and properties you can read and modify from Zenith Engine Lua scripts. Each entry states what it is and a minimal usage example.
+Dieses Kapitel ist der vollständige Katalog der Variablen und Eigenschaften, die Sie aus Zenith-Engine-Lua-Skripten lesen und verändern können. Jeder Eintrag nennt, was es ist, und gibt ein minimales Nutzungsbeispiel.
 
-## Entity (`entity`)
+## Entität (`entity`)
 
-Vectors (`position`, `rotation`, `scale`) are Lua tables `{x, y, z}`; there is no global `Vec3` type. You can assign the full table or modify each axis individually.
+Vektoren (`position`, `rotation`, `scale`) sind Lua-Tabellen `{x, y, z}`; es gibt keinen globalen `Vec3`-Typ. Sie können die komplette Tabelle zuweisen oder jede Achse einzeln verändern.
 
-| Variable / property | Description | Example |
+| Variable / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `entity.name` | Entity name (read/write). | `entity.name = "Player"` |
-| `entity.id` | Unique identifier. | `local id = entity.id` |
-| `entity.position` | Position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.position = { x = 0, y = 5, z = 0 }` or `entity.position.y = 5` |
-| `entity.rotation` | Rotation (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.rotation = { x = 0, y = 90, z = 0 }` or `entity.rotation.y = 90` |
-| `entity.scale` | Scale (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.scale = { x = 2, y = 2, z = 2 }` or `entity.scale.x = 2` |
-| `entity.world_position` | World-space position (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_position = { x = 0, y = 5, z = 0 }` or `entity.world_position.y = 5` |
-| `entity.world_rotation` | World-space rotation in degrees (read/write). Supports full table `{x, y, z}` and per-axis modification. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` or `entity.world_rotation.y = 90` |
-| `entity.world_scale` | World-space scale (read-only). | `local s = entity.world_scale` |
-| `entity.forward` | Normalized forward direction vector (read-only). | `local f = entity.forward` |
-| `entity.right` | Normalized right direction vector (read-only). | `local r = entity.right` |
-| `entity.up` | Normalized up direction vector (read-only). | `local u = entity.up` |
-| `entity.collider` | Sub-table of the Collider component (read/write). | `entity.collider.is_trigger = true` |
-| `entity.collider.shape` | Collision shape (string). Valid values: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
-| `entity.collider.friction` | Friction coefficient (number). | `entity.collider.friction = 0.5` |
-| `entity.collider.restitution` | Bounciness (0 = no bounce, 1 = perfect bounce). | `entity.collider.restitution = 0.3` |
-| `entity.collider.is_trigger` | Whether the collider is a trigger (detects overlap without blocking). | `entity.collider.is_trigger = true` |
-| `entity.collider.offset` | Local offset `{ x, y, z }` relative to the entity Transform. | `entity.collider.offset.x = 1.0` |
-| `entity.collider.rotation` | Local rotation `[x, y, z]` in degrees (Euler, YXZ order). | `entity.collider.rotation = { 0, 45, 0 }` |
-| `entity.collider.scale` | Local scale multiplier `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
-| `entity.collider.contact_offset` | Empty margin around the collider (meters). Default 0.01. | `entity.collider.contact_offset = 0.1` |
-| `entity.light` | Sub-table of the Light component. Exposes `color`, `intensity` and `range` (range applies to point, spot and area lights). | `entity.light.intensity = 2.0` |
-| `entity.physics` | Sub-table of the Physics component. | `entity.physics.mass = 5.0` |
-| `entity.physics.body_type` | Body type (string). Valid values: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
-| `entity.physics.mass` | Mass in kg (minimum 0.01). | `entity.physics.mass = 5.0` |
-| `entity.physics.use_gravity` | Whether gravity applies (boolean). | `entity.physics.use_gravity = true` |
-| `entity.physics.pushable` | Whether other bodies can push this one (boolean). | `entity.physics.pushable = false` |
-| `entity.physics.freeze_rotation` | Lock rotation per axis `[x, y, z]` (boolean array). | `entity.physics.freeze_rotation = { false, true, false }` |
+| `entity.name` | Name der Entität (lesen/schreiben). | `entity.name = "Player"` |
+| `entity.id` | Eindeutige Kennung. | `local id = entity.id` |
+| `entity.position` | Position (lesen/schreiben). Unterstützt komplette Tabelle `{x, y, z}` und Änderung pro Achse. | `entity.position = { x = 0, y = 5, z = 0 }` oder `entity.position.y = 5` |
+| `entity.rotation` | Rotation (lesen/schreiben). Unterstützt komplette Tabelle `{x, y, z}` und Änderung pro Achse. | `entity.rotation = { x = 0, y = 90, z = 0 }` oder `entity.rotation.y = 90` |
+| `entity.scale` | Skalierung (lesen/schreiben). Unterstützt komplette Tabelle `{x, y, z}` und Änderung pro Achse. | `entity.scale = { x = 2, y = 2, z = 2 }` oder `entity.scale.x = 2` |
+| `entity.world_position` | Position im Welt-Raum (lesen/schreiben). Unterstützt komplette Tabelle `{x, y, z}` und Änderung pro Achse. | `entity.world_position = { x = 0, y = 5, z = 0 }` oder `entity.world_position.y = 5` |
+| `entity.world_rotation` | Rotation im Welt-Raum in Grad (lesen/schreiben). Unterstützt komplette Tabelle `{x, y, z}` und Änderung pro Achse. | `entity.world_rotation = { x = 0, y = 90, z = 0 }` oder `entity.world_rotation.y = 90` |
+| `entity.world_scale` | Skalierung im Welt-Raum (nur lesen). | `local s = entity.world_scale` |
+| `entity.forward` | Normalisierter Forward-Richtungsvektor (nur lesen). | `local f = entity.forward` |
+| `entity.right` | Normalisierter Right-Richtungsvektor (nur lesen). | `local r = entity.right` |
+| `entity.up` | Normalisierter Up-Richtungsvektor (nur lesen). | `local u = entity.up` |
+| `entity.collider` | Untertabelle der Collider-Komponente (lesen/schreiben). | `entity.collider.is_trigger = true` |
+| `entity.collider.shape` | Kollisionsform (String). Gültige Werte: `"box"`, `"sphere"`, `"capsule"`, `"mesh"`, `"plane"`. | `entity.collider.shape = "box"` |
+| `entity.collider.friction` | Reibungskoeffizient (Zahl). | `entity.collider.friction = 0.5` |
+| `entity.collider.restitution` | Elastizität (0 = kein Bounce, 1 = perfekter Bounce). | `entity.collider.restitution = 0.3` |
+| `entity.collider.is_trigger` | Ob der Collider ein Trigger ist (erkennt Überlappung, ohne zu blockieren). | `entity.collider.is_trigger = true` |
+| `entity.collider.offset` | Lokaler Offset `{ x, y, z }` relativ zum Transform der Entität. | `entity.collider.offset.x = 1.0` |
+| `entity.collider.rotation` | Lokale Rotation `[x, y, z]` in Grad (Euler, Reihenfolge YXZ). | `entity.collider.rotation = { 0, 45, 0 }` |
+| `entity.collider.scale` | Lokaler Skalierungs-Multiplikator `{ x, y, z }`. | `entity.collider.scale = { 2, 2, 2 }` |
+| `entity.collider.contact_offset` | Leerer Rand um den Collider (Meter). Standard 0,01. | `entity.collider.contact_offset = 0.1` |
+| `entity.light` | Untertabelle der Light-Komponente. Exponiert `color`, `intensity` und `range` (range gilt für point-, spot- und area-Lichter). | `entity.light.intensity = 2.0` |
+| `entity.physics` | Untertabelle der Physics-Komponente. | `entity.physics.mass = 5.0` |
+| `entity.physics.body_type` | Körpertyp (String). Gültige Werte: `"dynamic"`, `"static"`, `"kinematic"`. | `entity.physics.body_type = "dynamic"` |
+| `entity.physics.mass` | Masse in kg (Minimum 0,01). | `entity.physics.mass = 5.0` |
+| `entity.physics.use_gravity` | Ob Schwerkraft gilt (Boolesch). | `entity.physics.use_gravity = true` |
+| `entity.physics.pushable` | Ob andere Körper diesen stoßen können (Boolesch). | `entity.physics.pushable = false` |
+| `entity.physics.freeze_rotation` | Rotationssperre pro Achse `[x, y, z]` (Boolesch-Array). | `entity.physics.freeze_rotation = { false, true, false }` |
 
-## Time (`time`)
+## Zeit (`time`)
 
-| Variable / property | Description | Example |
+| Variable / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `time.delta` | Frame delta in seconds. | `entity.position.x = entity.position.x + 5 * time.delta` |
-| `time.elapsed` | Accumulated time since Play mode started. | `log.info(tostring(time.elapsed))` |
+| `time.delta` | Frame-Delta in Sekunden. | `entity.position.x = entity.position.x + 5 * time.delta` |
+| `time.elapsed` | Akkumulierte Zeit seit Start des Play-Modus. | `log.info(tostring(time.elapsed))` |
 
-## Texture (`entity.texture`)
+## Textur (`entity.texture`)
 
-| Variable / property | Description | Example |
+| Variable / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `entity.texture.wrap_mode` | Texture mapping mode (string). Valid values: `"repeat"` and `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
-| `entity.texture.uv_tiling` | UV tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
-| `entity.texture.uv_offset` | UV offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
-| `entity.texture.uv_rotation` | UV rotation in degrees (number). | `entity.texture.uv_rotation = 45` |
+| `entity.texture.wrap_mode` | Textur-Mapping-Modus (String). Gültige Werte: `"repeat"` und `"clamp"`. | `entity.texture.wrap_mode = "repeat"` |
+| `entity.texture.uv_tiling` | UV-Tiling (x, y). | `entity.texture.uv_tiling.x = 2.0` |
+| `entity.texture.uv_offset` | UV-Offset (x, y). | `entity.texture.uv_offset.x = 0.5` |
+| `entity.texture.uv_rotation` | UV-Rotation in Grad (Zahl). | `entity.texture.uv_rotation = 45` |
 
-Animated UV scroll in `update(dt)`:
+Animiertes UV-Scrolling in `update(dt)`:
 
 ```lua
 function update(dt)
@@ -725,35 +724,33 @@ end
 
 ## UI 2D (`entity.ui`)
 
-| Variable / property | Description | Example |
+| Variable / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `entity.ui.presence` | Presence of the UI element (string). Valid values: `"Incidental"` (HUD) and `"Diegetic"` (3D world). | `entity.ui.presence = "Incidental"` |
-| `entity.ui.text` | Displayed text (string). | `entity.ui.text = "Hello"` |
-| `entity.ui.text_key` | Localizable text key (string). | `entity.ui.text_key = "menu.start"` |
-| `entity.ui.texture` | Texture path (string). | `entity.ui.texture = "assets/ui/button.png"` |
-| `entity.ui.alignment` | Text alignment (string). | `entity.ui.alignment = "center"` |
-| `entity.ui.layer` | Render layer (number). | `entity.ui.layer = 2` |
-| `entity.ui.visible` | Visibility (boolean). | `entity.ui.visible = true` |
-| `entity.ui.enabled` | Enabled (boolean). | `entity.ui.enabled = false` |
-| `entity.ui.background_color` | Background color (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
-| `entity.ui.border_color` | Border color (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
-| `entity.ui.tint_color` | Tint color (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
-| `entity.ui.color` | Main color (r, g, b, a). | `entity.ui.color.b = 1.0` |
-| `entity.ui.border_width` | Border width (number). | `entity.ui.border_width = 2.0` |
-| `entity.ui.corner_radius` | Corner radius (number). | `entity.ui.corner_radius = 4.0` |
-| `entity.ui.font_size` | Font size (number). | `entity.ui.font_size = 16.0` |
+| `entity.ui.presence` | Präsenz des UI-Elements (String). Gültige Werte: `"Incidental"` (HUD) und `"Diegetic"` (3D-Welt). | `entity.ui.presence = "Incidental"` |
+| `entity.ui.text` | Angezeigter Text (String). | `entity.ui.text = "Hello"` |
+| `entity.ui.text_key` | Lokalisierbarer Textschlüssel (String). | `entity.ui.text_key = "menu.start"` |
+| `entity.ui.texture` | Texturpfad (String). | `entity.ui.texture = "assets/ui/button.png"` |
+| `entity.ui.alignment` | Textausrichtung (String). | `entity.ui.alignment = "center"` |
+| `entity.ui.layer` | Render-Ebene (Zahl). | `entity.ui.layer = 2` |
+| `entity.ui.visible` | Sichtbarkeit (Boolesch). | `entity.ui.visible = true` |
+| `entity.ui.enabled` | Aktiviert (Boolesch). | `entity.ui.enabled = false` |
+| `entity.ui.background_color` | Hintergrundfarbe (r, g, b, a). | `entity.ui.background_color.r = 1.0` |
+| `entity.ui.border_color` | Randfarbe (r, g, b, a). | `entity.ui.border_color.a = 0.5` |
+| `entity.ui.tint_color` | Tint-Farbe (r, g, b, a). | `entity.ui.tint_color.g = 0.8` |
+| `entity.ui.color` | Hauptfarbe (r, g, b, a). | `entity.ui.color.b = 1.0` |
+| `entity.ui.border_width` | Randbreite (Zahl). | `entity.ui.border_width = 2.0` |
+| `entity.ui.corner_radius` | Eckenradius (Zahl). | `entity.ui.corner_radius = 4.0` |
+| `entity.ui.font_size` | Schriftgröße (Zahl). | `entity.ui.font_size = 16.0` |
 
 ## Transform 2D (`entity.transform2d`)
 
-| Variable / property | Description | Example |
+| Variable / Eigenschaft | Beschreibung | Beispiel |
 |---|---|---|
-| `entity.transform2d.position` | 2D position (x, y). | `entity.transform2d.position.x = 100` |
-| `entity.transform2d.size` | 2D size (x, y). | `entity.transform2d.size.y = 40` |
-| `entity.transform2d.rotation` | Rotation in degrees (number). | `entity.transform2d.rotation = 45` |
+| `entity.transform2d.position` | 2D-Position (x, y). | `entity.transform2d.position.x = 100` |
+| `entity.transform2d.size` | 2D-Größe (x, y). | `entity.transform2d.size.y = 40` |
+| `entity.transform2d.rotation` | Rotation in Grad (Zahl). | `entity.transform2d.rotation = 45` |
 
-> The declarative UI variables (`visible`, `background_color`, `text`, etc.) are declared without the `entity.ui.` prefix in the header of a UI script and are documented in the **Lua Function Reference** chapter (`## Variables declarativas de UI`).
-
-
+> Die deklarativen UI-Variablen (`visible`, `background_color`, `text` usw.) werden ohne das Präfix `entity.ui.` im Header eines UI-Skripts deklariert und sind im Kapitel **Lua-Funktionsreferenz** (`## Variables declarativas de UI`) dokumentiert.
 
 
 
@@ -761,49 +758,51 @@ end
 
 
 
-Once your game works in Play mode in the editor, turning it into a standalone executable for distribution takes just a few seconds.
 
-## 1. How to export your project
 
-1. Open your project in the visual editor (`Zenith.exe`, GameDitor).
-2. In the top bar, go to **File → Export…**.
-3. Choose a clean destination folder and confirm the export.
+Sobald Ihr Spiel im Play-Modus im Editor funktioniert, dauert es nur wenige Sekunden, es in eine eigenständige ausführbare Datei für die Distribution umzuwandeln.
 
-**Instant export:** if you have `gn-runtime.exe` next to the editor executable (included by default in official downloads), the export copies the precompiled runtime and packages your scenes and assets in less than a second, without needing Rust or compilers installed on your machine.
+## 1. So exportieren Sie Ihr Projekt
 
-## 1.1 Game configuration (zen.config)
+1. Öffnen Sie Ihr Projekt im visuellen Editor (`Zenith.exe`, GameDitor).
+2. In der oberen Leiste gehen Sie zu **File → Export…**.
+3. Wählen Sie einen leeren Zielordner und bestätigen Sie den Export.
 
-Click the **gear icon** in the editor to open the game configuration panel (`zen.config`):
+**Sofort-Export:** Wenn Sie `gn-runtime.exe` neben der Editor-ausführbaren Datei haben (in offiziellen Downloads standardmäßig enthalten), kopiert der Export die vorkompilierte Runtime und packt Ihre Szenen und Assets in weniger als einer Sekunde, ohne dass Rust oder Compiler auf Ihrem Rechner installiert sein müssen.
 
-- **Executable name** (`.exe`).
-- **Window title**.
-- **Icon** (`.ico`).
-- **Window mode:** `Windowed`, `Maximized`, `BorderlessFullscreen` or `Fullscreen`.
-- **Resolution** and **starting scene**.
+## 1.1 Spielkonfiguration (zen.config)
 
-## 1.2 Export wizard
+Klicken Sie auf das **Zahnrad-Symbol** im Editor, um das Spielkonfigurationspanel (`zen.config`) zu öffnen:
 
-The new **Export wizard** lets you:
+- **Name der ausführbaren Datei** (`.exe`).
+- **Fenstertitel**.
+- **Symbol** (`.ico`).
+- **Fenstermodus:** `Windowed`, `Maximized`, `BorderlessFullscreen` oder `Fullscreen`.
+- **Auflösung** und **Startszene**.
 
-- **Select scenes** to include in the export.
-- Choose the packaging mode:
-  - **Binary package** (`game.zpak`) — default, packs everything into a single binary.
-  - **Open folder** — keeps `scenes/` and `assets/` as loose files (useful for mods).
+## 1.2 Export-Assistent
 
-## 1.3 CLI tool `zenith`
+Der neue **Export-Assistent** ermöglicht Ihnen:
 
-A command-line tool (`zenith`) ships alongside the editor for scripting and automation:
+- **Szenen auszuwählen**, die in den Export einbezogen werden sollen.
+- Den Verpackungsmodus zu wählen:
+  - **Binärpaket** (`game.zpak`) — Standard, packt alles in ein einzelnes Binär.
+  - **Offener Ordner** — behält `scenes/` und `assets/` als lose Dateien (nützlich für Mods).
 
-- `zenith create` — create a new entity.
-- `zenith move` — move an entity.
-- `zenith rotate` — rotate an entity.
-- `zenith scale` — scale an entity.
-- `zenith list` — list entities in a scene.
-- `zenith inspect` — inspect an entity or component.
+## 1.3 CLI-Werkzeug `zenith`
 
-## 2. Structure of the exported game
+Ein Kommandozeilenwerkzeug (`zenith`) wird zusammen mit dem Editor für Scripting und Automatisierung ausgeliefert:
 
-In the destination folder a clean structure is generated, ready to compress into a `.zip` and share:
+- `zenith create` — erstellt eine neue Entität.
+- `zenith move` — bewegt eine Entität.
+- `zenith rotate` — rotiert eine Entität.
+- `zenith scale` — skaliert eine Entität.
+- `zenith list` — listet Entitäten einer Szene.
+- `zenith inspect` — inspiziert eine Entität oder Komponente.
+
+## 2. Struktur des exportierten Spiels
+
+Im Zielordner wird eine saubere Struktur erzeugt, die bereit ist, in `.zip` komprimiert und geteilt zu werden:
 
 ```text
 MyGameExported/
@@ -818,10 +817,10 @@ MyGameExported/
    └─ scripts/         # Lua scripts of the game
 ```
 
-## 3. Distribution and Mod Support
+## 3. Distribution und Mod-Unterstützung
 
-- **No external dependencies:** the end user just needs to double-click `MyGame.exe` on any Vulkan 1.3 compatible PC (no additional installers).
-- **Automatic texture compression:** textures are pre-compressed to BC1 (opaque, 8× VRAM savings) or BC3 (transparent, 4× VRAM savings) and packed as `.ztex` inside `game.zpak`, so the exported game starts instantly and uses far less video memory.
-- **Mod friendly:** keeping `scenes/` and `assets/` in standard folders next to the executable lets the community modify levels, textures or Lua scripts easily if you choose to allow it.
-- **Window title:** when exporting, the executable's window title automatically takes the name of the starting scene (instead of the internal development project name).
-- **Native interactions in `gn-runtime`:** all mouse interactions, the 2D/3D UI and cursor capture work natively in the exported runtime.
+- **Keine externen Abhängigkeiten:** der Endbenutzer muss nur `MyGame.exe` auf einem beliebigen Vulkan-1.3-kompatiblen PC doppelklicken (keine zusätzlichen Installer).
+- **Automatische Texturkompression:** Texturen werden vorab zu BC1 (opak, 8× VRAM-Einsparung) oder BC3 (transparent, 4× VRAM-Einsparung) komprimiert und als `.ztex` in `game.zpak` verpackt, sodass das exportierte Spiel sofort startet und viel weniger Videospeicher nutzt.
+- **Mod-freundlich:** das Beibehalten von `scenes/` und `assets/` in Standardordnern neben der ausführbaren Datei ermöglicht es der Community, Level, Texturen oder Lua-Skripte leicht zu verändern, falls Sie dies erlauben.
+- **Fenstertitel:** beim Export übernimmt der Fenstertitel der ausführbaren Datei automatisch den Namen der Startszene (statt des internen Entwicklungsnamens des Projekts).
+- **Native Interaktionen in `gn-runtime`:** alle Mausinteraktionen, die 2D/3D-UI und die Cursor-Erfassung funktionieren nativ in der exportierten Runtime.

@@ -1,0 +1,30 @@
+---
+title: Lua-Scripting
+description: 'Jedes Script hat seine eigene Lua-5.4-VM: Lebenszyklus, öffentliche Variablen und Entitätskontrolle.'
+---
+
+Jede `Script`-Komponente einer Entität führt ihren eigenen Lua-5.4-Code in einer unabhängigen virtuellen Maschine aus. Auf diese Weise kann eine `.lua`-Datei nicht versehentlich mit einer anderen kollidieren, und jede hat ihre eigene Umgebung und ihren eigenen Zustand.
+
+## 1. Ausführungsarchitektur
+
+- Jedes `Script` hat seine **eigene Lua-5.4-virtuelle Maschine**: keine versehentlichen Kollisionen zwischen `.lua`-Dateien.
+- Skripte laufen nur im **Play-Modus** (F5): Drücken von Esc (Stop) stellt die Szene wieder her und zerstört die Maschinen.
+
+## 2. Ausführungsfluss (Lebenszyklus)
+
+- **`start()`**: einmal beim Start des Play-Modus aufgerufen. Ideal, um Zustand zu initialisieren.
+- **`update(dt)`**: einmal pro Frame aufgerufen. Verwenden Sie es für Bewegung, Eingabe und Spiellogik.
+- **`fixed_update(dt)`**: pro festem Physik-Schritt (1/60 s) aufgerufen. Verwenden Sie es für Physik und stabile Bewegung.
+- **Events:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus UI-Events (`on_click` usw.).
+
+## 3. Öffentliche Variablen im Inspector
+
+- Die öffentlichen Variablen eines Scripts (numerische, boolesche und String-Felder oben) werden automatisch erkannt und im Inspector angezeigt.
+- Sie können im Editor ohne Codeänderung angepasst werden: z. B. `velocidad = 5.0` oder `activo = true`.
+- Änderungen gelten live während des Play-Modus und werden in der Undo/Redo-Historie erfasst.
+
+## 4. Kontrolle der Entität selbst
+
+- Jedes Script hat Zugriff auf `entity` (seine Entität) und deren Komponenten: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Ebenso auf Namespaces wie `physics`, `input`, `audio`, `world`, `time`, `log` und `game`.
+- Für den vollständigen Katalog der Variablen und Funktionen siehe die Kapitel **Variablen-Referenz** und **Funktions-Referenz**.

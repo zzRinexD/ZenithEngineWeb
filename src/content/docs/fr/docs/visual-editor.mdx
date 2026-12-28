@@ -1,0 +1,63 @@
+---
+title: "L'éditeur visuel"
+description: "Anatomie de GameDitor : panneaux, navigation et mode Play."
+---
+
+Avant de parler du code Lua ou de la physique, il vaut la peine de s'orienter dans la fenêtre de l'éditeur. Voici comment l'interface est organisée, comment déplacer la caméra et ce que fait chaque élément, afin que vous puissiez travailler sans vous perdre.
+
+## Anatomie de l'interface (4 panneaux + barre d'état)
+
+GameDitor répartit fixement la fenêtre en cinq zones : la barre de menu en haut, la Hiérarchie à gauche, les Composants/Inspecteur à droite, le Viewport au centre et l'Explorateur uniquement sous le Viewport. Tout en bas, il y a également une barre d'état.
+
+- **Barre de menu (haut) :** commandes de l'application (Fichier, etc.).
+- **Hiérarchie (gauche) :** l'arbre des entités actives dans la scène actuelle. Il permet de suivre les relations parent-enfant, de créer des entités (vide, dossier, caméra, entité UI, Cube, Sphère, Capsule, Plan et Lumière) et de les renommer ou de les supprimer.
+- **Explorateur (bas, sous le Viewport) :** véritable explorateur de fichiers pour les dossiers de votre projet (`scenes/`, `assets/models/`, `textures/`, `audio/`, `scripts/`) et création rapide de prefabs primitifs (Cube, Sphère, Capsule, Plan).
+- **Composants / Inspecteur (droite) :** propriétés modifiables de l'entité sélectionnée (Transform, Mesh, Texture, Collider, Physics, Light, Camera, UI, Script), avec l'historique complet d'annulation/rétablissement (`Ctrl+Z` / `Ctrl+Y`).
+- **Viewport (centre) :** la zone de travail en direct, avec des interrupteurs en haut pour basculer la grille, les collisions et l'aperçu de l'interface.
+
+## Interrupteurs d'affichage du Viewport
+
+La barre supérieure du Viewport expose des interrupteurs de visibilité qui sont conservés dans `game.zenproj` :
+
+- **Collisions** — afficher/masquer les gizmos de collider.
+- **UI** — afficher/masquer les entités UI.
+- **Entités logiques** — afficher/masquer les entités non rendables (logique uniquement).
+- **Éclairage** — activer/désactiver l'éclairage de la scène.
+- **Grille** — afficher/masquer la grille de travail.
+
+## Console intégrée
+
+Le panneau inférieur alterne entre **Explorateur** et **Console** ; il bascule automatiquement vers la Console à l'entrée en mode Play (F5). La Console comporte deux onglets :
+
+- **Erreurs / Logs :** cartes avec filtres (Tous, Avertissements, Erreurs, Info), champ de recherche, trace d'appel (stack traceback) dépliable et bouton **Ouvrir dans l'éditeur** qui se rend directement à la ligne fautive dans le fichier `.lua`.
+- **Terminal :** un véritable terminal système (PowerShell / bash) avec accès direct à l'exécutable CLI `zenith`.
+
+## Navigation et manipulation dans le Viewport
+
+- **Caméra libre :** maintenez `Right-click` au-dessus du Viewport (sans relâcher) pour capturer la caméra. Avec les touches, vous pouvez vous déplacer et changer de point de vue :
+  - `W` / `S` : avant / arrière.
+  - `A` / `D` : se déplacer à gauche / à droite.
+  - `Space` : haut ; `Ctrl` ou `C` : bas.
+  - `Shift` : plus rapide.
+  - Tandis que le bouton droit est maintenu, faites glisser la souris pour faire pivoter la caméra.
+
+- **Gizmos interactifs :** sur les objets 3D du monde et sur les entités UI 2D à l'écran, les gizmos permettent de déplacer, faire pivoter et mettre à l'échelle. Cliquez sur un gizmo pour agir sur l'objet correspondant.
+- **Espace local / global :** l'Inspecteur expose un commutateur Local/Global pour modifier les entités enfants dans l'espace local ou mondial ; les gizmos 3D opèrent dans le même espace.
+
+## Mode Play et test instantané
+
+- **F5 (Play) :** démarre instantanément la physique, l'audio et les scripts Lua dans l'éditeur. Appuyez sur `F6` pour mettre en pause.
+- **Esc (Stop) :** arrête la partie et restaure la scène exactement telle qu'elle était avant d'appuyer sur Play.
+- **Contrôle du curseur dans le Viewport :** lorsqu'un script appelle `input.set_cursor_locked(true)`, cliquez dans le Viewport pour capturer le curseur et contrôler la caméra du jeu ; appuyez sur `Esc` pour le libérer sans arrêter la simulation. Lorsque le jeu ne verrouille pas le curseur, celui-ci reste libre pour interagir avec l'interface, et vous pouvez toujours maintenir un glisser-clic droit dans le Viewport pour inspecter la scène avec la caméra libre pendant que le jeu s'exécute.
+- **Sauvegarde GPU automatique (mode Édition) :** en mode Édition, le Viewport entre en économie automatique de GPU au repos et se rafraîchit instantanément à tout changement dans l'Inspecteur, la Hiérarchie ou via la CLI `zenith`.
+
+## Éditeur de code Lua intégré
+
+Chaque fichier `.lua` du projet (par exemple, ceux des dossiers `scripts/` ou `assets/scripts/`) s'ouvre dans son propre onglet dans la zone centrale, à côté du Viewport.
+
+- **Onglets de code :** l'ouverture d'un `.lua` (double-clic dans l'Explorateur ou via le menu de la Hiérarchie) affiche un onglet avec le nom du fichier et un point s'il contient des modifications non enregistrées. L'onglet se ferme avec son bouton de fermeture.
+- **Éditeur intégré :** le texte se modifie au clavier (Tab insère quatre espaces, Entrée conserve l'indentation du bloc) et la coloration syntaxique colore les jetons Lua (fonctions, tables, nombres, etc.).
+- **Enregistrement :** `Ctrl+S` enregistre le document dans son chemin de projet, de sorte que le fichier sur le disque soit mis à jour.
+- **Synchronisation avec l'Inspecteur (Lua → Inspecteur/Viewport) :** les modifications écrites dans l'éditeur de code intégré ne s'appliquent à l'Inspecteur et à la transformation de l'entité qu'à l'enregistrement du fichier (`Ctrl+S`), ce qui évite les changements accidentels pendant que vous tapez.
+- **Synchronisation avec l'Inspecteur (Inspecteur/Gizmo 2D → Lua) :** modifier une variable dans l'Inspecteur ou faire glisser un Gizmo 2D met à jour le fichier `.lua` et l'enregistre automatiquement instantanément.
+- **Transformations UI :** si un `.lua` définit des transformations (position, taille et rotation) pour des entités UI 2D, ces littéraux sont réécrits automatiquement lorsque vous modifiez la transformation dans le Viewport ou l'Inspecteur.

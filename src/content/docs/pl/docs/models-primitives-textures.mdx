@@ -1,0 +1,36 @@
+---
+title: Modele 3D, prymitywy i tekstury
+description: 'Wbudowane prymitywy, import modeli glTF/GLB, tekstury i zarządzanie VRAM.'
+---
+
+Po uporządkowaniu encji i hierarchii kolejnym krokiem jest nadanie światu 3D formy wizualnej.
+
+## 1. Wbudowane prymitywy
+
+- **Sześcian, Kula, Kapsuła i Płaszczyzna:** kształty geometryczne generowane przez silnik z kodu; idealne do szybkiego prototypowania poziomów.
+- Tworzy się je z Hierarchii i przypisuje do komponentu `MeshRenderer`.
+
+## 2. Import modeli 3D (glTF / GLB)
+
+- Umieść pliki `.glb` lub `.gltf` w `assets/models/`.
+- Przypisz model do komponentu `MeshRenderer` encji.
+- Model może zawierać kilka prymitywów (siatek); wszystkie są instancjonowane w encji.
+- Konwencje glTF: układ prawoskrętny, `Y` w górę, początek UV w lewym górnym rogu.
+
+## 3. Tekstury i zarządzanie VRAM (Texture)
+
+- Stosuj obrazy (`.png`, `.jpg`) na materiał siatki (jej komponent `Texture`).
+- Tekstury osadzone w `.glb` również są ładowane.
+- Zarządzanie teksturami odbywa się po zawartości (hash): jeśli 100 obiektów współdzieli tę samą teksturę, ładowana jest ona do VRAM tylko raz.
+- **Zaawansowane mapowanie UV:** Inspector udostępnia sterowanie UV per tekstura:
+  - **Tryb mapowania:** `Repeat` lub `Clamp`.
+  - **Tiling (U/V):** liczba powtórzeń na każdej osi.
+  - **Offset (U/V):** przesunięcie współrzędnych UV.
+  - **Rotacja UV:** rotacja w stopniach.
+- **Automatyczna kompresja GPU:** przy eksporcie silnik kompresuje tekstury do natywnych formatów bloków GPU — **BC1 dla tekstur nieprzezroczystych (oszczędność VRAM 8×)** i **BC3 dla tekstur z przezroczystością (oszczędność VRAM 4×)**. Mipmappy są wstępnie generowane, a wynik pakowany jako `.ztex` wewnątrz `game.zpak`, dzięki czemu runtime ładuje je bezpośrednio do VRAM bez dekompresji i z natychmiastowym startem.
+
+## 4. Optymalizacja wizualna
+
+- Używaj rozsądnych rozmiarów tekstur: mipmappy generowane są automatycznie z rozmiaru (poziomy mip na wymiar), co utrzymuje wysokie FPS.
+- Ponownie używaj identycznych siatek i modeli (ładowanie po kluczu zawartości deduplikuje).
+- Dynamiczne światła z cieniami (do 8 świateł, 4 rzucające cienie jednocześnie) dla głębi bez nadmiernego kosztu.

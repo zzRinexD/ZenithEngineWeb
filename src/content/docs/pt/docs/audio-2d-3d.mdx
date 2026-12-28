@@ -1,0 +1,32 @@
+---
+title: Áudio 2D e Espacial 3D
+description: 'Som sob demanda: 2D global e 3D espacial vinculado a entidades.'
+---
+
+O som do jogo é construído disparando sons a partir de Lua quando eventos acontecem: música, efeitos e som 3D espacial vinculado a entidades.
+
+## 1. A filosofia do áudio sob demanda
+
+- No Zenith Engine não há entidades de áudio poluindo a Hierarquia: os sons são recursos em `assets/audio/` (`.wav`, `.ogg`, `.mp3`) disparados diretamente de Lua quando eventos acontecem.
+- O motor gerencia um mixer, um cache de amostras na RAM e um listener; você não precisa posicionar "alto-falantes" na cena. As amostras são lidas uma vez do disco e reutilizadas, e sem dispositivo de saída o motor roda em modo silencioso (sem panic).
+- O listener acompanha a `Camera` ativa da cena (posição e orientação), com duas orelhas separadas por 0,18 m ao longo do eixo direito da câmera.
+
+## 2. Áudio 2D (Música e Efeitos Globais)
+
+- **Reprodução one-shot:** `audio.play(path, volume)` para botões, alertas ou efeitos sem posição.
+- **Música de fundo em loop:** `audio.play_loop(path, volume)` para loop contínuo.
+- `volume` é opcional (padrão 1,0) e é limitado a 0..1.
+
+## 3. Áudio 3D Espacial (Posicional e Vinculado a Entidades)
+
+- **Atenuação por distância:** linear, com volume 1 no listener e 0 na distância máxima (padrão 25 m).
+- **Posição fixa:** `audio.play_at(path, position, options)` dispara um som em coordenadas do mundo.
+- **Vinculado a uma entidade:** `audio.play_on(path, entity, options)` (one-shot) e `audio.loop_on(path, entity, options)` (em loop), ideais para motores, tochas ou passos. O som acompanha a entidade enquanto ela se move.
+- `options` é uma tabela opcional com `volume` (0..1) e `max_dist` (distância máxima audível).
+
+## 4. Controle por canal
+
+- Cada reprodução retorna um `id` opaco (válido dentro do modo Play) usado para controlar o canal.
+- `audio.pause(id)`, `audio.resume(id)` (mantém a posição), `audio.set_volume(id, volume)` e `audio.stop(id)`.
+- `audio.stop_all()` interrompe todos os canais de uma vez.
+- Durante a pausa global do modo Play (`F6`), o áudio também é pausado e retoma quando o play volta.

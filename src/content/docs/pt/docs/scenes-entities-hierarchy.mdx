@@ -1,0 +1,39 @@
+---
+title: Cenas, Entidades e Hierarquia
+description: 'Como um mundo é construído por dentro: ECS, hierarquia, espaços de coordenadas, iluminação/câmeras e arquivos .zen.'
+---
+
+Um mundo no Zenith Engine não é um conjunto de objetos soltos: tudo o que você vê é uma entidade, e cada entidade é basicamente um contêiner vazio ao qual você adiciona componentes.
+
+## 1. O princípio da Entidade Única (ECS)
+
+- Toda entidade nasce vazia na cena: não existe uma classe separada de "inimigo", "luz" ou "elemento de UI". A diferença está nos componentes que ela possui.
+- Os componentes de identidade são: `Transform` (posição, rotação e escala locais), `MeshRenderer` (renderização de malha + material), `Light` (luz direcional, pontual, spot ou de área), `Camera` (câmera da cena), `UI` (entidade 2D) e `Script` (lógica em Lua). Um `Collider` (forma de colisão) e um `Physics` (dinâmica de corpo rígido) podem ser adicionados a qualquer entidade.
+- Sem componentes, a entidade existe, mas não faz nada visível.
+
+## 2. Hierarquia Pai-Filho e Herança
+
+- As relações são gerenciadas com `Parent`/`Children`; no editor, elas são criadas arrastando entidades ou criando hierarquia pelo painel Hierarquia.
+- Quando um filho é vinculado a um pai, suas transformações são interpretadas no espaço do pai: os filhos acompanham automaticamente o movimento, a rotação e a escala do pai.
+- A hierarquia rejeita ciclos e auto-parentesco; `remove_parent` desvincula o filho, e `despawn` destrói recursivamente a entidade e seus descendentes.
+- Pastas (entidades vazias) ajudam a organizar cenas grandes e manter a árvore legível.
+- Os nomes de entidade são estritamente únicos em cada cena: criar ou renomear uma entidade para um nome existente é rejeitado.
+- `Ctrl + D` duplica a entidade (ou pasta) selecionada mantendo seu pai/pasta original, com nomeação inteligente: `Plane` → `Plane 2` → `Plane 3`, e `Player` → `Player (2)` → `Player (3)`.
+- Clicar com o botão direito em uma pasta oferece Renomear e Criar prefab diretamente dentro dela.
+
+## 3. Os três espaços de coordenadas
+
+- **Local:** a transformação da própria entidade (`Transform`).
+- **Paterno/global:** a composição com o pai (`Global = parent × local`, em ordem topológica, com correção de matriz inversa do pai quando necessário).
+- Em resumo: alterações em um pai se propagam para os filhos que o acompanham, de modo que a hierarquia move a cena como uma peça só.
+
+## 4. Iluminação e câmeras da cena
+
+- As luzes vêm em quatro tipos, selecionáveis por entidade: **direcional** (luz infinita tipo sol, sem atenuação, direção -Z no espaço local), **pontual** (emite em todas as direções a partir de sua posição, com um alcance), **spot** (cone em torno do -Z local, com ângulos interno e externo em graus mais um alcance) e **de área** (emissor quadrado de lado `size` no plano XY local, com um alcance). Cada luz tem cor, intensidade e um sinalizador `casts_shadow`. Várias luzes podem coexistir (até 8) e suas contribuições se somam; as sombras dinâmicas funcionam simultaneamente, mas apenas as **4 primeiras luzes marcadas com `casts_shadow`** projetam mapa de sombras (as demais iluminam sem sombra).
+- Câmeras (`Camera`) ativas definem o que o jogador vê ao iniciar o jogo.
+- **Dica prática para câmeras em primeira/terceira pessoa:** posicione a `Camera` (ou uma entidade pivô vazia) como **filha direta** da entidade do jogador. Ela herdará automaticamente a posição e a rotação do jogador, de modo que você terá uma câmera em primeira ou terceira pessoa sem escrever nenhum script de acompanhamento. Ajuste o deslocamento local do filho (por exemplo `0, 1.6, 0` para a altura dos olhos) para refinar a visão.
+
+## 5. Arquivos de cena (.zen)
+
+- As cenas são salvas como texto legível (JSON) dentro de `scenes/`, então você pode editar o arquivo com qualquer editor de texto.
+- Um mesmo projeto pode conter várias cenas, uma por arquivo.

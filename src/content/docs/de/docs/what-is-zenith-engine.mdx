@@ -1,0 +1,15 @@
+---
+title: Was ist Zenith Engine
+description: Was Zenith Engine ist, woher es kommt und was es sein will.
+---
+
+Zenith Engine ist eine Open-Source-, leichtgewichtige und leistungsstarke 3D-Spiele-Engine, von Grund auf in Rust und Vulkan entwickelt, mit einem klaren Ziel: Ihnen ermöglichen, Spiele zu machen, ohne gegen die Engine kämpfen zu müssen. Es ist Open-Source-Software unter der **MIT-Lizenz**: 100 % kostenlos, ohne Royalties, für persönliche und kommerzielle Projekte.
+
+Statt jahrzehntelang gewachsener Tooling, endloser Menüs oder Gigabytes unnötiger Abhängigkeiten mitzuschleppen, setzt Zenith Engine auf eine saubere, direkte und vorhersehbare Architektur, bei der jedes Teil einen klaren Zweck hat.
+
+## Grundpfeiler
+
+- **Szenen und Komponenten (verkapseltes ECS):** Alles beginnt leer als Entität und gewinnt Identität durch explizite Komponenten (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). Entitäten können eine Eltern-Kind-Hierarchie (`Parent`/`Children`) haben und Namen sind pro Szene eindeutig. Der Motor kapselt `hecs` intern ein, ohne dessen Typen in der öffentlichen API offenzulegen.
+- **Lua-5.4-Scripting:** Skripte sind ebenfalls Komponenten. Um einer Entität Verhalten zu geben, fügen Sie eine Script-Komponente hinzu und verweisen Sie auf die entsprechende `.lua`-Datei. Von dort aus können Sie schnell und sicher die Logik Ihrer Szenen und Interfaces schreiben, mit bidirektionaler Skriptisolation (`isolation` und `reach`).
+- **Reines Vulkan-1.3-Rendering:** schnelle 3D-Grafik mit dynamischen Schatten (bis zu 8 Lichter, 4 werfen gleichzeitig Schatten: directional, point, spot und area), glTF/GLB-Modellen und einer integrierten 2D-SDF-Pipeline, optimiert, um auch auf bescheidener Hardware flüssig zu laufen.
+- **Plattformen:** Windows x64 (Version 0.9-beta). Linux und Android sind für zukünftige Versionen geplant.

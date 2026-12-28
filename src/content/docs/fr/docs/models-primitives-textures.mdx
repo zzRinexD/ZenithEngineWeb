@@ -1,0 +1,36 @@
+---
+title: Modèles 3D, primitives et textures
+description: 'Primitives intégrées, import de modèles glTF/GLB, textures et gestion de la VRAM.'
+---
+
+Après avoir organisé les entités et la hiérarchie, l'étape suivante consiste à donner une forme visuelle à votre monde 3D.
+
+## 1. Primitives intégrées
+
+- **Cube, Sphère, Capsule et Plan :** formes géométriques générées par le moteur à partir du code ; idéales pour prototyper des niveaux en quelques secondes.
+- Elles sont créées depuis la Hiérarchie et assignées au composant `MeshRenderer`.
+
+## 2. Import de modèles 3D (glTF / GLB)
+
+- Placez les fichiers `.glb` ou `.gltf` dans `assets/models/`.
+- Assignez le modèle au composant `MeshRenderer` d'une entité.
+- Un modèle peut contenir plusieurs primitives (meshes) ; toutes sont instanciées dans l'entité.
+- Conventions glTF : droitier, `Y` vers le haut, origine UV en haut à gauche.
+
+## 3. Textures et gestion de la VRAM (Texture)
+
+- Appliquez des images (`.png`, `.jpg`) au matériau d'un mesh (son composant `Texture`).
+- Les textures embarquées dans un `.glb` sont aussi chargées.
+- La gestion des textures se fait par contenu (hash) : si 100 objets partagent la même texture, elle n'est chargée qu'une seule fois en VRAM.
+- **Mappage UV avancé :** l'Inspector expose des contrôles UV par texture :
+  - **Mode de mappage :** `Repeat` ou `Clamp`.
+  - **Tiling (U/V) :** nombre de répétitions sur chaque axe.
+  - **Offset (U/V) :** décalage des coordonnées UV.
+  - **Rotation UV :** rotation en degrés.
+- **Compression GPU automatique :** à l'export, le moteur compresse les textures vers des formats natifs de blocs GPU — **BC1 pour les textures opaques (économie de VRAM ×8)** et **BC3 pour les textures avec transparence (économie de VRAM ×4)**. Les mipmaps sont pré-générés et le résultat est empaqueté en `.ztex` dans `game.zpak`, de sorte que le runtime les charge directement en VRAM sans décompression et avec un démarrage instantané.
+
+## 4. Optimisation visuelle
+
+- Utilisez des tailles de texture raisonnables : les mipmaps sont générés automatiquement à partir de la taille (niveaux de mip par dimension), ce qui maintient un FPS élevé.
+- Réutilisez les meshes et modèles identiques (le chargement par clé de contenu déduplique).
+- Lumières dynamiques avec ombres (jusqu'à 8 lumières, 4 projetant des ombres en même temps) pour la profondeur sans coût excessif.

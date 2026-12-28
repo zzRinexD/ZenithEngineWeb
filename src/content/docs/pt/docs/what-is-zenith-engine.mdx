@@ -1,0 +1,15 @@
+---
+title: O que é o Zenith Engine
+description: O que é o Zenith Engine, de onde vem e o que pretende ser.
+---
+
+O Zenith Engine é um motor de jogos 3D de código aberto, leve e de alto desempenho, construído do zero em Rust e Vulkan com um objetivo claro: permitir que você crie jogos sem lutar contra o motor. É um software de código aberto sob a **Licença MIT**: 100% gratuito, sem royalties, tanto para projetos pessoais quanto comerciais.
+
+Em vez de carregar décadas de ferramentas herdadas, menus intermináveis ou gigabytes de dependências desnecessárias, o Zenith Engine aposta em uma arquitetura limpa, direta e previsível, em que cada peça tem um propósito claro.
+
+## Pilares principais
+
+- **Cena e componentes (ECS encapsulado):** Tudo nasce vazio como uma entidade e ganha identidade por meio de componentes explícitos (`Transform`, `MeshRenderer`, `Light`, `Camera`, `UI`, `Script`, `Collider`, `Physics`). As entidades podem ter hierarquia pai-filho (`Parent`/`Children`) e os nomes são únicos por cena. O motor encapsula o `hecs` internamente sem expor seus tipos na API pública.
+- **Scripting em Lua 5.4:** Os scripts também são componentes. Para dar comportamento a uma entidade, você adiciona um componente Script e aponta para o arquivo `.lua` correspondente. A partir daí, você pode escrever a lógica das suas cenas e interfaces de forma rápida e segura, com isolamento bidirecional entre scripts (`isolation` e `reach`).
+- **Renderização pura em Vulkan 1.3:** Gráficos 3D rápidos com sombras dinâmicas (até 8 luzes, 4 projetando sombra ao mesmo tempo: direcional, pontual, spot e de área), modelos glTF/GLB e pipeline SDF 2D integrado, otimizado para rodar com fluidez até em hardware modesto.
+- **Plataformas:** Windows x64 (versão 0.9-beta). Linux e Android estão planejados para versões futuras.

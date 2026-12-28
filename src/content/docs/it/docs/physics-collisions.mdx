@@ -1,0 +1,33 @@
+---
+title: Fisica 3D e collisioni
+description: 'Peso, gravità, solidità e rilevamento del contatto con Rapier 3D.'
+---
+
+Una volta popolato il mondo di entità, modelli e texture, il passo successivo è dare loro peso, gravità, solidità e rilevamento del contatto.
+
+## 1. Come funziona la fisica in Zenith Engine
+
+- La simulazione avanza a **passo fisso di 1/60 s**, guidata da **Rapier 3D**, con la gravità rivolta verso il basso (9,81 m/s²).
+- Fisica e collider sono divisi in due componenti distinti: `Collider` (la forma di collisione) e `Physics` (la dinamica del corpo rigido).
+- Il `Collider` definisce la forma; il componente `Physics` definisce come si muove.
+
+## 2. Il componente Collider (forme di collisione)
+
+- **Forme analitiche veloci:** `Box` (cubo unitario), `Sphere` (sfera unitaria), `Capsule` (diametro 0,5 e altezza 1,0), `Mesh` (mesh dell'entità, trimesh o convex hull) e `Plane` (quad finito).
+- La dimensione reale deriva dalla moltiplicazione della forma unitaria per la scala del `Transform`.
+- **Proprietà chiave:** `offset` (spostamento locale), `rotation`, `scale` (moltiplicatore), `friction`, `restitution` (elasticità) e `is_trigger` (zona di rilevamento invisibile).
+- **Trigger:** rileva la sovrapposizione senza bloccare il movimento; ideale per checkpoint, trappole o obiettivi.
+
+## 3. Il componente Physics (corpi rigidi)
+
+- **Tre tipi di corpo:**
+  - `Dynamic`: influenzato da gravità e forze.
+  - `Kinematic`: mosso dal codice, spinge gli altri senza ricevere.
+  - `Static`: immobile (pavimenti e muri).
+- **Parametri fisici:** `mass` (minimo 0,01), `use_gravity`, `pushable` (se falso, un `Dynamic` non viene spinto dagli altri; si muove solo per gravità o script) e `freeze_rotation` (blocco per asse X/Y/Z, vitale affinché la capsula del personaggio non cada di lato).
+
+## 4. Eventi di contatto in Lua
+
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` e `on_trigger_exit(other)`.
+  - L'argomento `other` è una **stringa** con il nome dell'altra entità, non un oggetto entità completo. Non ha `.name` né `:send()`. Usa `world.find(other)` se devi accedere all'altra entità.
+- Applica forze e impulsi: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

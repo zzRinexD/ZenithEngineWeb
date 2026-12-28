@@ -1,0 +1,39 @@
+---
+title: Sceny, encje i hierarchia
+description: 'Jak buduje się świat od środka: ECS, hierarchia, przestrzenie współrzędnych, oświetlenie/kamery i pliki .zen.'
+---
+
+Świat w Zenith Engine to nie zbiór luźnych obiektów: wszystko, co widzisz, to encja, a każda encja to zasadniczo pusty kontener, do którego dodajesz komponenty.
+
+## 1. Zasada Single-Entity (ECS)
+
+- Każda encja zaczyna pusta w scenie: nie ma osobnej klasy « wroga », « światła » czy « elementu UI ». Różnica tkwi w komponentach, które posiada.
+- Komponenty tożsamości to: `Transform` (lokalna pozycja, rotacja i skala), `MeshRenderer` (renderowanie siatki + materiału), `Light` (światło kierunkowe, punktowe, spot lub area), `Camera` (kamera sceny), `UI` (encja 2D) i `Script` (logika Lua). Do dowolnej encji można dodać `Collider` (kształt kolizji) i `Physics` (dynamika ciała sztywnego).
+- Bez komponentów encja istnieje, ale nie robi nic widocznego.
+
+## 2. Hierarchia rodzic-dziecko i dziedziczenie
+
+- Relacje zarządzane są przez `Parent`/`Children`; w edytorze tworzy się je, przeciągając encje, albo tworząc hierarchię z panelu Hierarchia.
+- Gdy dziecko jest parentowane do rodzica, jego transformacje interpretowane są w przestrzeni rodzica: dzieci automatycznie podążają za ruchem, rotacją i skalą rodzica.
+- Hierarchia odrzuca cykle i parentowanie samego siebie; `remove_parent` odłącza dziecko, a `despawn` rekurencyjnie niszczy encję i jej potomków.
+- Foldery (puste encje) pomagają organizować duże sceny i utrzymać drzewo czytelnym.
+- Nazwy encji są ściśle unikalne w ramach sceny: tworzenie lub zmiana nazwy encji na istniejącą jest odrzucane.
+- `Ctrl + D` duplikuje wybraną encję (lub folder), zachowując oryginalnego rodzica/folder, z inteligentnym nazewnictwem: `Plane` → `Plane 2` → `Plane 3`, i `Player` → `Player (2)` → `Player (3)`.
+- Kliknięcie prawym przyciskiem na folderze oferuje Zmień nazwę i Utwórz prefab bezpośrednio w nim.
+
+## 3. Trzy przestrzenie współrzędnych
+
+- **Lokalna:** własna transformacja encji (`Transform`).
+- **Rodzicielska/globalna:** kompozycja z rodzicem (`Global = parent × local`, w porządku topologicznym, z korekcją odwrotności rodzica w razie potrzeby).
+- W skrócie: zmiany rodzica propagują się do dzieci, które go podążają, więc hierarchia porusza sceną jak jednym kawałkiem.
+
+## 4. Oświetlenie i kamery sceny
+
+- Światła występują w czterech rodzajach, wybieralnych per encja: **kierunkowe** (nieskończone światło typu słońce, bez tłumienia, kierunek -Z w przestrzeni lokalnej), **punktowe** (emituje we wszystkich kierunkach z pozycji, z zasięgiem), **spot** (stożek wokół -Z w przestrzeni lokalnej, z kątami wewnętrznym i zewnętrznym w stopniach plus zasięg) i **area** (kwadratowy emiter o boku `size` w płaszczyźnie XY lokalnej, z zasięgiem). Każde światło ma kolor, intensywność i flagę `casts_shadow`. Kilka świateł może koegzystować (do 8) i ich wkłady się sumują; dynamiczne cienie działają jednocześnie, ale tylko **pierwsze 4 światła oznaczone `casts_shadow`** rzucają shadow map (pozostałe świecą bez cienia).
+- Aktywne kamery (`Camera`) określają, co widzi gracz przy starcie gry.
+- **Praktyczna wskazówka dla kamer pierwszo-/trzecioosobowych:** umieść `Camera` (lub pustą encję pivot) jako **bezpośrednie dziecko** encji gracza. Automatycznie odziedziczy pozycję i rotację gracza, dając kamerę pierwszo- lub trzecioosobową bez żadnego skryptu śledzenia. Dostosuj lokalne przesunięcie dziecka (np. `0, 1.6, 0` dla wysokości oczu), by dopracować widok.
+
+## 5. Pliki sceny (.zen)
+
+- Sceny zapisywane są jako czytelny tekst (JSON) w `scenes/`, więc możesz edytować plik dowolnym edytorem tekstu.
+- Projekt może zawierać wiele scen, po jednej na plik.

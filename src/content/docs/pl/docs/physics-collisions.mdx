@@ -1,0 +1,33 @@
+---
+title: Fizyka 3D i kolizje
+description: 'Ciężar, grawitacja, solidność i wykrywanie kontaktu z Rapier 3D.'
+---
+
+Gdy świat jest zapełniony encjami, modelami i teksturami, kolejnym krokiem jest nadanie im ciężaru, grawitacji, solidności i wykrywania kontaktu.
+
+## 1. Jak działa fizyka w Zenith Engine
+
+- Symulacja postępuje w **stałym kroku 1/60 s**, napędzana przez **Rapier 3D**, z grawitacją skierowaną w dół (9,81 m/s²).
+- Fizyka i kolider są podzielone na dwa odrębne komponenty: `Collider` (kształt kolizji) i `Physics` (dynamika ciała sztywnego).
+- `Collider` definiuje kształt; komponent `Physics` definiuje, jak się porusza.
+
+## 2. Komponent Collider (kształty kolizji)
+
+- **Szybkie kształty analityczne:** `Box` (sześcian jednostkowy), `Sphere` (kula jednostkowa), `Capsule` (średnica 0,5 i wysokość 1,0), `Mesh` (siatka encji, trimesh lub convex hull) i `Plane` (skończony quad).
+- Rzeczywisty rozmiar powstaje z pomnożenia kształtu jednostkowego przez skalę `Transform`.
+- **Kluczowe właściwości:** `offset` (przesunięcie lokalne), `rotation`, `scale` (mnożnik), `friction`, `restitution` (sprężystość) i `is_trigger` (niewidoczna strefa wykrywania).
+- **Trigger:** wykrywa nakładanie się bez blokowania ruchu; idealny dla checkpointów, pułapek lub celów.
+
+## 3. Komponent Physics (ciała sztywne)
+
+- **Trzy typy ciał:**
+  - `Dynamic`: poddane działaniu grawitacji i sił.
+  - `Kinematic`: poruszane kodem, pcha inne bez otrzymywania.
+  - `Static`: nieruchome (podłogi i ściany).
+- **Parametry fizyczne:** `mass` (minimum 0,01), `use_gravity`, `pushable` (jeśli false, `Dynamic` nie jest pchany przez inne; porusza się tylko grawitacją lub skryptami) i `freeze_rotation` (blokada per os X/Y/Z, kluczowa, by kapsuła postaci nie przewracała się na bok).
+
+## 4. Zdarzenia kontaktu w Lua
+
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` i `on_trigger_exit(other)`.
+  - Argument `other` to **string** z nazwą drugiej encji, nie pełny obiekt encji. Nie ma `.name` ani `:send()`. Użyj `world.find(other)`, jeśli potrzebujesz dostępu do drugiej encji.
+- Stosuj siły i impulsy: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

@@ -1,0 +1,133 @@
+---
+title: Lua-Funktionsreferenz
+description: 'Vollständiger Katalog der Funktionen und Variablen, die aus Lua in Zenith Engine verfügbar sind.'
+---
+
+Dieses Kapitel ist der vollständige Katalog der Funktionen und Variablen, die Sie aus Zenith-Engine-Lua-Skripten nutzen können. Jeder Eintrag nennt, was er tut, und gibt ein minimales Nutzungsbeispiel.
+
+## Lebenszyklus
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `start()` | Wird einmal beim Start des Play-Modus aufgerufen. Ideal, um Zustand zu initialisieren. | `function start() isolation(2) end` |
+| `on_hover_enter()` | Wird aufgerufen, wenn der Cursor die Entität betritt (UI). | `function on_hover_enter() log.info("hover enter") end` |
+| `on_hover_exit()` | Wird aufgerufen, wenn der Cursor die Entität verlässt (UI). | `function on_hover_exit() log.info("hover exit") end` |
+| `on_pressed()` | Wird aufgerufen, wenn die Entität gedrückt wird (UI). | `function on_pressed() log.info("pressed") end` |
+| `on_released()` | Wird aufgerufen, wenn die Entität losgelassen wird (UI). | `function on_released() log.info("released") end` |
+| `on_click()` | Wird aufgerufen, wenn die Entität geklickt wird (UI). | `function on_click() log.info("click") end` |
+| `on_focus()` | Wird aufgerufen, wenn die Entität den Fokus erhält (UI). | `function on_focus() log.info("focus") end` |
+| `on_blur()` | Wird aufgerufen, wenn die Entität den Fokus verliert (UI). | `function on_blur() log.info("blur") end` |
+| `update(dt)` | Wird einmal pro Frame aufgerufen. Verwenden Sie es für Bewegung, Eingabe und Spiellogik. | `function update(dt) entity.position.x = entity.position.x + 5 * dt end` |
+| `fixed_update(dt)` | Wird pro festem Physik-Schritt (1/60 s) aufgerufen. Verwenden Sie es für Physik und stabile Bewegung. | `function fixed_update(dt) physics.apply_force(0, 0, 10) end` |
+| `on_collision(other)` | Wird aufgerufen, wenn ein solider Kontakt beginnt. | `function on_collision(other) log.info("hit") end` |
+| `on_collision_exit(other)` | Wird aufgerufen, wenn ein solider Kontakt endet. | `function on_collision_exit(other) log.info("left") end` |
+| `on_trigger(other)` | Wird aufgerufen, wenn ein Trigger betreten wird. | `function on_trigger(other) log.info("trigger") end` |
+| `on_trigger_exit(other)` | Wird aufgerufen, wenn ein Trigger verlassen wird. | `function on_trigger_exit(other) log.info("left trigger") end` |
+| `on_message(message, data)` | Wird beim Empfang von `entity:send(message, data)` aufgerufen. | `function on_message(message, data) if message == "open" then ... end end` |
+
+## Sicherheit
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `isolation(0..4)` | Setzt das Eingabe-Level: 0 hermetisch (Standard), 4 offen. | `isolation(2)` |
+| `reach(0..2)` | Setzt das Ausgabe-Level: 0 interagiert nicht, 1 respektiert die isolation des Ziels, 2 ignoriert sie. | `reach(1)` |
+
+## Entität (`entity`)
+
+| Funktion / Eigenschaft | Beschreibung | Beispiel |
+|---|---|---|
+| `entity.position` | Position der Entität (Tabelle `{x, y, z}`). | `entity.position = { x = 0, y = 5, z = 0 }` |
+| `entity.rotation` | Rotation der Entität (Tabelle `{x, y, z}` in Grad). | `entity.rotation = { x = 0, y = 90, z = 0 }` |
+| `entity.scale` | Skalierung der Entität (Tabelle `{x, y, z}`). | `entity.scale = { x = 2, y = 2, z = 2 }` |
+| `entity:get_script(path)` | Holt eine Referenz auf ein anderes Skript (unterliegt isolation/reach). | `local s = entity:get_script("player.lua")` |
+| `entity:send(message, data)` | Sendet eine entkoppelte Nachricht an eine andere Entität. | `entity:send("open", "Lever")` |
+
+## Physik (`physics`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `physics.set_velocity(x, y, z)` | Setzt die lineare Geschwindigkeit. | `physics.set_velocity(0, 5, 0)` |
+| `physics.get_velocity()` | Gibt die aktuelle Geschwindigkeit zurück. | `local v = physics.get_velocity()` |
+| `physics.apply_impulse(x, y, z)` | Wendet einen sofortigen Impuls an. | `physics.apply_impulse(0, 10, 0)` |
+| `physics.apply_force(x, y, z)` | Wendet eine kontinuierliche Kraft an. | `physics.apply_force(0, 0, 10)` |
+
+## Audio (`audio`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `audio.play(path[, volume])` | Spielt einmal (2D). | `audio.play("assets/audio/click.wav", 0.5)` |
+| `audio.play_loop(path[, volume])` | Looped (2D). | `audio.play_loop("assets/audio/theme.ogg", 0.8)` |
+| `audio.play_at(path, position[, options])` | Spielt an einer festen Welt-Position (3D). | `audio.play_at("assets/audio/explosion.wav", pos, { volume = 1.0, max_dist = 30 })` |
+| `audio.play_on(path, entity[, options])` | Spielt einmal, an eine Entität gebunden (3D). | `audio.play_on("assets/audio/paso.wav", entity)` |
+| `audio.loop_on(path, entity[, options])` | Looped, an eine Entität gebunden (3D). | `audio.loop_on("assets/audio/motor.ogg", entity, { volume = 0.6 })` |
+| `audio.pause(id)` | Pausiert einen Kanal (behält die Position). | `audio.pause(channel_id)` |
+| `audio.resume(id)` | Setzt einen pausierten Kanal fort. | `audio.resume(channel_id)` |
+| `audio.stop(id)` | Stoppt einen Kanal. | `audio.stop(channel_id)` |
+| `audio.set_volume(id, volume)` | Ändert das Volume live (0..1). | `audio.set_volume(channel_id, 0.3)` |
+| `audio.stop_all()` | Stoppt alle Kanäle. | `audio.stop_all()` |
+
+## Eingabe (`input`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `input.is_key_down(key)` | Ist die Taste gerade gedrückt? Gültige Tasten: einzelne Buchstaben/Ziffern (`"w"`, `"a"`, `"1"`), `"space"`, `"shift"`, `"control"`/`"ctrl"`, `"up"`/`"arrowup"`, `"down"`/`"arrowdown"`, `"left"`/`"arrowleft"`, `"right"`/`"arrowright"`, `"enter"`/`"return"`, `"escape"`/`"esc"`, `"tab"`, `"backspace"`. | `if input.is_key_down("space") then ... end` |
+| `input.is_key_just_pressed(key)` | Wurde die Taste in diesem Frame gedrückt? Dieselben gültigen Tasten wie `is_key_down`. | `if input.is_key_just_pressed("e") then ... end` |
+| `input.get_axis("horizontal" \| "vertical")` | Bewegungsachse (-1..1). | `local h = input.get_axis("horizontal")` |
+| `input.mouse_delta()` | Mausbewegung seit dem letzten Frame. | `local d = input.mouse_delta()` |
+| `input.is_mouse_button_down(button)` | Ist die Maustaste gedrückt? Gültige Tasten: `"left"` (Standard), `"right"`, `"middle"`. | `if input.is_mouse_button_down("left") then ... end` |
+| `input.set_cursor_locked(locked)` | Sperrt den Cursor in der Fenstermitte (`true`, standardmäßig versteckt) oder gibt ihn frei (`false`). Ideal für Orbit- oder FPS-Kameras. Im Editor gibt Pause mit F6 oder Stop mit Esc den Cursor automatisch frei. | `input.set_cursor_locked(true)` |
+| `input.is_cursor_locked()` | Gibt `true` zurück, wenn der Cursor aktuell erfasst ist. | `if input.is_cursor_locked() then ... end` |
+| `input.set_cursor_visible(visible)` | Zeigt (`true`) oder versteckt (`false`) den Systemzeiger explizit. | `input.set_cursor_visible(false)` |
+| `input.is_cursor_visible()` | Gibt `true` zurück, wenn der Systemzeiger sichtbar ist. | `local vis = input.is_cursor_visible()` |
+
+## Welt (`world`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `world.find(name)` | Findet eine Entität nach Name; gibt die Entität oder `nil` zurück. | `local door = world.find("MainDoor")` |
+
+## Deklarative UI-Variablen (ohne das Präfix `ui.` im Skript-Header deklariert)
+
+Diese Variablen werden auf der obersten Ebene der `.lua`-Datei (außerhalb von Funktionen) **ohne** das Präfix `ui.` deklariert, z. B. `background_color = { r = 0.14, ... }`. Innerhalb von Funktionen werden sie mit dem Präfix `ui.` gelesen/geschrieben, z. B. `ui.background_color`. Sie werden mit dem Inspector synchronisiert.
+
+| Variable (Header) | Zugriff in Funktionen | Beschreibung |
+|---|---|---|
+| `visible` | `ui.visible` | Element anzeigen/ausblenden. |
+| `enabled` | `ui.enabled` | Ob das Element Eingabe erhält. |
+| `position` | `ui.position` | Position `{ x, y }` in Pixeln. |
+| `size` | `ui.size` | Größe `{ width, height }` in Pixeln. |
+| `rotation` | `ui.rotation` | Rotation in Grad. |
+| `layer` | `ui.layer` | Zeichen-/Interaktionsreihenfolge (1..∞). |
+| `clip_children` | `ui.clip_children` | Überlauf der Kind-Elemente abschneiden. |
+| `background_color` | `ui.background_color` | Hintergrund RGBA `{ r, g, b, a }` oder `{ r = ..., g = ..., b = ..., a = ... }`, 0..1. |
+| `border_color` | `ui.border_color` | Rand RGBA. |
+| `border_width` | `ui.border_width` | Randstärke in Pixeln. |
+| `corner_radius` | `ui.corner_radius` | Eckenrundungsradius in Pixeln. |
+| `text` | `ui.text` | Textinhalt. |
+| `font_size` | `ui.font_size` | Schriftgröße in Pixeln. |
+| `color` | `ui.color` | Textfarbe RGBA. |
+| `alignment` | `ui.alignment` | Textausrichtung (`"center"`, `"left"`, `"right"`). |
+| `anchor` | `ui.anchor` | Name des Ankerpunkts (`"top_left"`, `"center"`, ...) oder Tabelle `{ x, y }`. |
+| `dock` | `ui.dock` | Andockkante (`"none"`, `"top"`, `"bottom"`, `"left"`, `"right"`, `"fill"`). |
+| `tab_stop` | `ui.tab_stop` | Ob das Element per Tab Fokus erhalten kann. |
+| `tab_index` | `ui.tab_index` | Tab-Navigationsreihenfolge. |
+| `presence` | `ui.presence` | Präsenz des UI-Elements (`"Incidental"` HUD oder `"Diegetic"` 3D-Welt). |
+| `text_key` | `ui.text_key` | Lokalisierbarer Textschlüssel. |
+| `texture` | `ui.texture` | Texturpfad. |
+| `tint_color` | `ui.tint_color` | Tint-Farbe (r, g, b, a). |
+
+> Im Skript-Header (außerhalb von Funktionen) deklarieren Sie sie ohne das Präfix `ui.`: `background_color = { r = 0.14, ... }`. In Event-Handlern (`on_hover_enter`, `on_click` usw.) lesen/schreiben Sie mit dem Präfix `ui.`: `ui.background_color = { ... }`. Von einer anderen Entität aus verwenden Sie `entity.ui.background_color`.
+
+## Log (`log`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `log.info(text)` | Informationsnachricht. | `log.info("Hello")` |
+| `log.warn(text)` | Warnung. | `log.warn("Caution")` |
+| `log.error(text)` | Fehler. | `log.error("Failure")` |
+
+## Spiel (`game`)
+
+| Funktion | Beschreibung | Beispiel |
+|---|---|---|
+| `game.quit()` | Fordert den Editor auf, den Play-Modus zu stoppen. | `game.quit()` |

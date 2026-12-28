@@ -1,0 +1,36 @@
+---
+title: Modelos 3D, Primitivas e Texturas
+description: 'Primitivas integradas, importação de modelos glTF/GLB, texturas e gestão de VRAM.'
+---
+
+Depois de organizar entidades e hierarquia, o próximo passo é dar forma visual ao seu mundo 3D.
+
+## 1. Primitivas integradas
+
+- **Cubo, Esfera, Cápsula e Plano:** formas geométricas geradas pelo motor a partir de código; ideais para prototipar níveis em segundos.
+- Elas são criadas pela Hierarquia e atribuídas ao componente `MeshRenderer`.
+
+## 2. Importação de modelos 3D (glTF / GLB)
+
+- Coloque arquivos `.glb` ou `.gltf` em `assets/models/`.
+- Atribua o modelo ao componente `MeshRenderer` de uma entidade.
+- Um modelo pode conter várias primitivas (malhas); todas são instanciadas na entidade.
+- Convenções do glTF: mão direita, `Y` para cima, origem UV no canto superior esquerdo.
+
+## 3. Texturas e gestão de VRAM (Texture)
+
+- Aplique imagens (`.png`, `.jpg`) ao material de uma malha (seu componente `Texture`).
+- Texturas embutidas em um `.glb` também são carregadas.
+- A gestão de texturas é por conteúdo (hash): se 100 objetos compartilham a mesma textura, ela é carregada apenas uma vez na VRAM.
+- **Mapeamento UV avançado:** o Inspector expõe controles UV por textura:
+  - **Modo de mapeamento:** `Repeat` ou `Clamp`.
+  - **Tiling (U/V):** contagem de repetição em cada eixo.
+  - **Offset (U/V):** deslocamento das coordenadas UV.
+  - **Rotação UV:** rotação em graus.
+- **Compressão GPU automática:** na exportação o motor comprime as texturas para formatos nativos de blocos da GPU — **BC1 para texturas opacas (economia de 8× na VRAM)** e **BC3 para texturas com transparência (economia de 4× na VRAM)**. Os mipmaps são pré-gerados e o resultado é empacotado como `.ztex` dentro de `game.zpak`, de modo que o runtime os carrega diretamente na VRAM sem descompressão e com inicialização instantânea.
+
+## 4. Otimização visual
+
+- Use tamanhos de textura razoáveis: os mipmaps são gerados automaticamente a partir do tamanho (níveis de mip por dimensão), o que mantém o FPS elevado.
+- Reutilize malhas e modelos idênticos (o carregamento por chave de conteúdo deduplica).
+- Luzes dinâmicas com sombras (até 8 luzes, 4 projetando sombras ao mesmo tempo) para dar profundidade sem custo excessivo.

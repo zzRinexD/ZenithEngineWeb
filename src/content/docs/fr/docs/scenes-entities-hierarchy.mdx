@@ -1,0 +1,39 @@
+---
+title: Scènes, entités et hiérarchie
+description: 'Comment un monde est construit de l''intérieur : ECS, hiérarchie, espaces de coordonnées, éclairage/caméras et fichiers .zen.'
+---
+
+Un monde dans Zenith Engine n'est pas un ensemble d'objets épars : tout ce que vous voyez est une entité, et toute entité est fondamentalement un conteneur vide auquel vous ajoutez des composants.
+
+## 1. Le principe de la Single-Entity (ECS)
+
+- Toute entité commence vide dans la scène : il n'y a pas de classe séparée d'« ennemi », de « lumière » ou d'« élément d'UI ». La différence vient des composants qu'elle possède.
+- Les composants d'identité sont : `Transform` (position, rotation et échelle locales), `MeshRenderer` (rendu de mesh + matériau), `Light` (lumière directionnelle, ponctuelle, spot ou aire), `Camera` (caméra de scène), `UI` (entité 2D) et `Script` (logique Lua). On peut ajouter un `Collider` (forme de collision) et `Physics` (dynamique de corps rigide) à n'importe quelle entité.
+- Sans composants, l'entité existe mais ne fait rien de visible.
+
+## 2. Hiérarchie parent-enfant et héritage
+
+- Les relations sont gérées avec `Parent`/`Children` ; dans l'éditeur elles sont créées en faisant glisser des entités ou en créant la hiérarchie depuis le panneau Hiérarchie.
+- Lorsqu'un enfant est parenté à un parent, ses transformations sont interprétées dans l'espace du parent : les enfants suivent automatiquement le mouvement, la rotation et l'échelle du parent.
+- La hiérarchie rejette les cycles et le parentage sur soi-même ; `remove_parent` détache l'enfant, et `despawn` détruit récursivement l'entité et ses descendants.
+- Les dossiers (entités vides) aident à organiser les grandes scènes et à garder l'arbre lisible.
+- Les noms d'entités sont strictement uniques au sein d'une scène : créer ou renommer une entité avec un nom existant est rejeté.
+- `Ctrl + D` duplique l'entité sélectionnée (ou le dossier) en conservant son parent/dossier d'origine, avec un nommage intelligent : `Plane` → `Plane 2` → `Plane 3`, et `Player` → `Player (2)` → `Player (3)`.
+- Un clic droit sur un dossier propose Renommer et Créer un prefab directement à l'intérieur.
+
+## 3. Les trois espaces de coordonnées
+
+- **Local :** la transformation propre de l'entité (`Transform`).
+- **Parental/global :** la composition avec le parent (`Global = parent × local`, dans l'ordre topologique, avec une correction par inverse du parent si nécessaire).
+- En résumé : les modifications d'un parent se propagent aux enfants qui le suivent, de sorte que la hiérarchie fait bouger la scène comme un seul bloc.
+
+## 4. Éclairage et caméras de scène
+
+- Les lumières se déclinent en quatre types, sélectionnables par entité : **directionnelle** (lumière infinie de type soleil, sans atténuation, direction -Z dans l'espace local), **ponctuelle** (émet dans toutes les directions depuis sa position, avec une portée), **spot** (cône autour de -Z dans l'espace local, avec angles interne et externe en degrés plus une portée) et **aire** (émetteur carré de côté `size` dans le plan XY local, avec une portée). Chaque lumière a une couleur, une intensité et un indicateur `casts_shadow`. Plusieurs lumières peuvent coexister (jusqu'à 8) et leurs contributions s'additionnent ; les ombres dynamiques fonctionnent simultanément, mais seules les **4 premières lumières marquées `casts_shadow`** projettent une shadow map (les autres éclairent sans ombre).
+- Les caméras actives (`Camera`) définissent ce que le joueur voit au démarrage du jeu.
+- **Astuce pratique pour les caméras à la première/troisième personne :** placez la `Camera` (ou une entité pivot vide) en **enfant direct** de l'entité du joueur. Elle héritera automatiquement de la position et de la rotation du joueur, ce qui donne une caméra à la première ou à la troisième personne sans écrire aucun script de suivi. Ajustez le décalage local de l'enfant (par exemple `0, 1.6, 0` pour la hauteur des yeux) pour affiner la vue.
+
+## 5. Fichiers de scène (.zen)
+
+- Les scènes sont enregistrées sous forme de texte lisible (JSON) dans `scenes/`, vous pouvez donc éditer le fichier avec n'importe quel éditeur de texte.
+- Un projet peut contenir plusieurs scènes, une par fichier.

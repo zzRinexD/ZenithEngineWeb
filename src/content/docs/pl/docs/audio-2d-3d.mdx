@@ -1,0 +1,32 @@
+---
+title: Audio 2D i przestrzenne 3D
+description: 'Dźwięk na żądanie: globalne 2D i przestrzenne 3D powiązane z encjami.'
+---
+
+Dźwięk gry buduje się przez wyzwalanie dźwięków z Lua, gdy zachodzą zdarzenia: muzyka, efekty i przestrzenny dźwięk 3D powiązany z encjami.
+
+## 1. Filozofia audio na żądanie
+
+- W Zenith Engine nie ma encji audio zaśmiecających Hierarchię: dźwięki to zasoby w `assets/audio/` (`.wav`, `.ogg`, `.mp3`) wyzwalane bezpośrednio z Lua, gdy zachodzą zdarzenia.
+- Silnik zarządza mikserem, cache'em próbek w RAM i słuchaczem; nie musisz umieszczać « głośników » w scenie. Próbki czytane są raz z dysku i ponownie używane, a bez urządzenia wyjściowego silnik działa w trybie cichym (bez panic).
+- Słuchacz podąża za aktywną `Camera` sceny (pozycja i orientacja), z dwoma uszami oddalonymi o 0,18 m wzdłuż prawej osi kamery.
+
+## 2. Audio 2D (muzyka i globalne efekty)
+
+- **Odtwarzanie one-shot:** `audio.play(path, volume)` dla przycisków, alertów lub efektów bez pozycji.
+- **Zapętlona muzyka tła:** `audio.play_loop(path, volume)` dla ciągłego zapętlenia.
+- `volume` jest opcjonalne (domyślnie 1,0) i ograniczone do 0..1.
+
+## 3. Przestrzenne audio 3D (pozycyjne i powiązane z encjami)
+
+- **Tłumienie odległościowe:** liniowe, z głośnością 1 przy słuchaczu i 0 przy maksymalnej odległości (domyślnie 25 m).
+- **Stała pozycja:** `audio.play_at(path, position, options)` wyzwala dźwięk we współrzędnych świata.
+- **Powiązane z encją:** `audio.play_on(path, entity, options)` (one-shot) i `audio.loop_on(path, entity, options)` (zapętlone), idealne dla silników, pochodni czy kroków. Dźwięk podąża za encją, gdy się porusza.
+- `options` to opcjonalna tabela z `volume` (0..1) i `max_dist` (maksymalna odległość słyszalna).
+
+## 4. Sterowanie per kanał
+
+- Każde odtwarzanie zwraca nieprzezroczyste `id` (ważne w trybie Play) używane do sterowania kanałem.
+- `audio.pause(id)`, `audio.resume(id)` (zachowuje pozycję), `audio.set_volume(id, volume)` i `audio.stop(id)`.
+- `audio.stop_all()` zatrzymuje wszystkie kanały naraz.
+- Podczas globalnej pauzy trybu Play (`F6`) audio również jest pauzowane i wznawiane, gdy play wraca.

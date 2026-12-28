@@ -1,0 +1,128 @@
+---
+title: Bezpieczeństwo i komunikacja między skryptami
+description: 'isolation i reach: kontrolowana komunikacja między skryptami Lua.'
+---
+
+W wielu silnikach gier każdy skrypt może odszukać dowolny obiekt sceny i modyfikować jego zmienne wewnętrzne bez ograniczeń. Na początku wydaje się to wygodne, ale w średnich i dużych projektach powoduje ciche błędy, ukryte zależności i kod trudny w utrzymaniu. Zenith Engine rozwiązuje to u źródła modelem bezpieczeństwa bidirectionalnym opartym na zasadzie najmniejszych uprawnień: każdy skrypt startuje całkowicie izolowany jako czarna skrzynka i pozwala tylko na komunikację, którą jawnie autoryzujesz.
+
+## 1. Model podwójnego klucza
+
+Aby Script A (nadawca) mógł współdziałać ze Scriptem B (odbiorca), muszą być spełnione dwa niezależne warunki:
+
+1. **Uprawnienie wyjścia (`reach` w nadawcy):** Script A musi być uprawniony do patrzenia lub działania poza sobą.
+2. **Uprawnienie wejścia (`isolation` w odbiorcy):** Script B musi otworzyć swoje drzwi na poziom wymagany dla tej operacji.
+
+Jeśli jedna ze stron nie udzieli uprawnienia, operacja jest bezpiecznie odrzucana, bez przerywania wykonania gry.
+
+## 2. Uprawnienia wejścia: `isolation(0..4)`
+
+Funkcja `isolation(level)` jest normalnie deklarowana w `start()` skryptu odbiorcy i określa, co inne skrypty mogą z nim robić:
+
+| Poziom | Nazwa | Co pozwala skryptom zewnętrznym | Zalecane użycie |
+|---|---|---|---|
+| 0 (domyślny) | Hermetyczny | Nic: nikt nie może czytać jego zmiennych, wysyłać mu wiadomości ani wywoływać jego funkcji. | Krytyczna logika wewnętrzna, kontrolery gracza, przyciski UI, które nie powinny być zmieniane. |
+| 1 | Tylko odczyt | Pozwala czytać jego zmienne publiczne z zewnątrz (`other.life`), ale blokuje jakikolwiek zapis. | Sensory, znaczniki punktów, paski statusu, które inne skrypty mają tylko odpytywać. |
+| 2 | Wiadomości | Pozwala czytać jego zmienne i odbierać odłączone polecenia przez `entity:send(message, data)` w `on_message`. | Drzwi, wrogowie, panele UI lub systemy reagujące na zdarzenia bez udostępniania zmiennych wewnętrznych. |
+| 3 | Wywołanie publiczne | Pozwala na wszystko powyżej plus wywoływanie publicznych funkcji skryptu bezpośrednio (`other:activate()`), przy blokadzie bezpośrednich zapisów zmiennych. | Menedżery audio, przełączniki, systemy z kontrolowanym API metod. |
+| 4 | Otwarty (odczyt/zapis) | Pełny dostęp: bezpośredni odczyt i zapis zmiennych, wiadomości i wywołania funkcji. | Narzędzia debugowania, szybkie prototypowanie lub w pełni zaufane komponenty pomocnicze. |
+
+> Jeśli skrypt nie wywoła `isolation(...)`, jego domyślny poziom to zawsze `0` (Hermetyczny).
+
+## 3. Uprawnienia wyjścia: `reach(0..2)`
+
+Funkcja `reach(level)` jest deklarowana w skrypcie nadawcy i określa jego zasięg wobec reszty sceny:
+
+| Poziom | Nazwa | Zachowanie wobec innych encji | Zalecane użycie |
+|---|---|---|---|
+| 0 (domyślny) | Lokalny | Może działać tylko na własnej encji. Każda próba dostępu do zewnętrznych skryptów jest odrzucana. | Samodzielne skrypty (obracanie monety, ruchome platformy, efekty wizualne). |
+| 1 | Respektujący | Może znajdować encje (`world.find`), czytać skrypty, wysyłać wiadomości i wywoływać funkcje, zawsze respektując `isolation` każdego celu. | Zdecydowana większość skryptów gry (gracz, broń, przyciski UI, triggery). |
+| 2 | Suwerenny | Ignoruje ograniczenia `isolation` skryptów docelowych, z pełnym dostępem do dowolnej encji sceny. | Kontrolery master gry, cinematics lub narzędzia debugowania. |
+
+## 4. Tabela kompatybilności (nadawca vs. odbiorca)
+
+Tabela pokazuje, co się dzieje, gdy skrypt z `reach` próbuje współdziałać z innym skryptem w zależności od jego `isolation`:
+
+| Akcja żądana przez nadawcę | `reach(0)` | `reach(1)` + `iso(0)` | `reach(1)` + `iso(1)` | `reach(1)` + `iso(2)` | `reach(1)` + `iso(3)` | `reach(1)` + `iso(4)` | `reach(2)` + dowolne `iso` |
+|---|---|---|---|---|---|---|---|
+| Pobranie referencji (`get_script`) | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Odczyt zmiennej publicznej | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Wysłanie wiadomości (`send`) | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Wywołanie funkcji publicznej | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Bezpośredni zapis zmiennej | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## 5. Praktyczne przykłady
+
+### Przykład A: bezpieczna komunikacja przez funkcje (`isolation(3)` + `reach(1)`)
+
+Menedżer muzyki, który pozwala innym skryptom go zatrzymać, ale bez możliwości przypadkowej zmiany wewnętrznego volume:
+
+```lua
+-- File: music_manager.lua (attached to the "Music" entity)
+isolation(3) -- Allows reading variables, receiving messages and calling public functions
+
+volume = 0.8
+local channel_id = nil
+
+function start()
+    channel_id = audio.play_loop("assets/audio/theme.ogg", volume)
+end
+
+function stop_music()
+    if channel_id ~= nil then
+        audio.stop(channel_id)
+        channel_id = nil
+    end
+end
+```
+
+Przycisk UI prosi o czyste i kontrolowane zatrzymanie muzyki:
+
+```lua
+-- File: mute_button.lua (attached to a UI Entity)
+isolation(0) -- Nobody external can alter this button
+reach(1)     -- Can interact with the world respecting permissions
+
+function on_click()
+    local entity = world.find("Music")
+    if entity ~= nil then
+        local music = entity:get_script("music_manager.lua")
+        if music ~= nil then
+            music:stop_music() -- Allowed because music_manager has isolation(3)
+        end
+    end
+end
+```
+
+### Przykład B: całkowite rozdzielenie przez wiadomości (`isolation(2)`)
+
+Gdy nie chcesz, aby nadawca znał nawet nazwę pliku `.lua` celu, użyj `send(message, data)` z `isolation(2)`:
+
+```lua
+-- File: door.lua (Receiver)
+isolation(2) -- Only accepts reading and messages
+
+function on_message(message, data)
+    if message == "open" then
+        entity.position.y = entity.position.y + 3.0
+        log.info("Door opened by: " .. tostring(data))
+    end
+end
+```
+
+```lua
+-- File: lever.lua (Emitter)
+reach(1)
+
+function on_trigger(other_entity)
+    local door = world.find("MainDoor")
+    if door ~= nil then
+        door:send("open", "LeverNorth")
+    end
+end
+```
+
+## 6. Dobre praktyki
+
+- Zawsze zaczynaj od `isolation(0)` i `reach(0)`: podnoś poziom tylko wtedy, gdy rzeczywista interakcja tego wymaga.
+- Preferuj `isolation(2)` lub `isolation(3)` zamiast `isolation(4)`: udostępnianie wiadomości lub funkcji zamiast bezpośrednich zapisów (`isolation(4)`) gwarantuje, że sam skrypt zwaliduje każdą zmianę swojego stanu wewnętrznego.
+- Zarezerwuj `reach(2)` dla systemów globalnych: używaj go tylko w menedżerach poziomów, cinematics lub narzędziach debugowania.

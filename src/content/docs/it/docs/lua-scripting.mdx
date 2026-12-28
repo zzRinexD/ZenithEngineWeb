@@ -1,0 +1,30 @@
+---
+title: Scripting in Lua
+description: 'Ogni Script ha la propria VM Lua 5.4: ciclo di vita, variabili pubbliche e controllo dell''entità.'
+---
+
+Ogni componente `Script` di un'entità esegue il proprio codice Lua 5.4 in una macchina virtuale indipendente. In questo modo, un file `.lua` non può entrare in collisione accidentale con un altro, e ciascuno ha il proprio ambiente e il proprio stato.
+
+## 1. Architettura di esecuzione
+
+- Ogni `Script` ha la **propria macchina virtuale Lua 5.4**: zero collisioni accidentali tra file `.lua`.
+- Gli script vengono eseguiti solo in **modalità Play** (F5): premere Esc (Stop) ripristina la scena e distrugge le macchine.
+
+## 2. Flusso di esecuzione (ciclo di vita)
+
+- **`start()`**: chiamata una volta all'avvio della modalità Play. Ideale per inizializzare lo stato.
+- **`update(dt)`**: chiamata una volta per frame. Usala per movimento, input e logica di gioco.
+- **`fixed_update(dt)`**: chiamata per passo fisso di fisica (1/60 s). Usala per la fisica e il movimento stabile.
+- **Eventi:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, più eventi dell'UI (`on_click`, ecc.).
+
+## 3. Variabili pubbliche nell'Inspector
+
+- Le variabili pubbliche di uno script (campi numerici, booleani e stringhe in alto) vengono rilevate automaticamente e mostrate nell'Inspector.
+- Possono essere regolate dall'editor senza toccare il codice: per esempio `velocidad = 5.0` o `activo = true`.
+- Le modifiche si applicano in tempo reale durante la modalità Play e vengono registrate nella cronologia annulla/ripeti.
+
+## 4. Controllo dell'entità stessa
+
+- Ogni script ha accesso a `entity` (la sua entità) e ai suoi componenti: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Anche ai namespace come `physics`, `input`, `audio`, `world`, `time`, `log` e `game`.
+- Per il catalogo completo di variabili e funzioni, vedi i capitoli **Riferimento variabili** e **Riferimento funzioni**.

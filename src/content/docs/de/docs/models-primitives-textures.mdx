@@ -1,0 +1,36 @@
+---
+title: 3D-Modelle, Primitive und Texturen
+description: 'Integrierte Primitive, glTF/GLB-Modellimport, Texturen und VRAM-Verwaltung.'
+---
+
+Nachdem Entitäten und Hierarchie organisiert sind, folgt der nächste Schritt: der 3D-Welt eine visuelle Form geben.
+
+## 1. Integrierte Primitive
+
+- **Cube, Sphere, Capsule und Plane:** geometrische Formen, die der Motor aus Code generiert; ideal, um Level in Sekunden zu prototypen.
+- Sie werden über die Hierarchie erstellt und der `MeshRenderer`-Komponente zugewiesen.
+
+## 2. 3D-Modellimport (glTF / GLB)
+
+- Legen Sie `.glb`- oder `.gltf`-Dateien in `assets/models/`.
+- Weisen Sie das Modell der `MeshRenderer`-Komponente einer Entität zu.
+- Ein Modell kann mehrere Primitive (Meshes) enthalten; alle werden in der Entität instanziiert.
+- glTF-Konventionen: rechtshändig, `Y` nach oben, UV-Ursprung oben links.
+
+## 3. Texturen und VRAM-Verwaltung (Texture)
+
+- Wenden Sie Bilder (`.png`, `.jpg`) auf das Material eines Meshs an (dessen `Texture`-Komponente).
+- Auch in einem `.glb` eingebettete Texturen werden geladen.
+- Die Texturverwaltung erfolgt nach Inhalt (Hash): wenn 100 Objekte dieselbe Textur teilen, wird sie nur einmal in den VRAM geladen.
+- **Erweitertes UV-Mapping:** der Inspector bietet UV-Steuerungen pro Textur:
+  - **Mapping-Modus:** `Repeat` oder `Clamp`.
+  - **Tiling (U/V):** Wiederholungszahl auf jeder Achse.
+  - **Offset (U/V):** Verschiebung der UV-Koordinaten.
+  - **UV-Rotation:** Rotation in Grad.
+- **Automatische GPU-Kompression:** beim Export komprimiert der Motor Texturen in native GPU-Blockformate — **BC1 für opake Texturen (8× VRAM-Einsparung)** und **BC3 für Texturen mit Transparenz (4× VRAM-Einsparung)**. Mipmaps werden vorab erzeugt und das Ergebnis als `.ztex` in `game.zpak` verpackt, sodass die Runtime sie direkt in den VRAM ohne Dekompression und mit sofortigem Start lädt.
+
+## 4. Visuelle Optimierung
+
+- Verwenden Sie vernünftige Texturgrößen: Mipmaps werden automatisch aus der Größe erzeugt (Mip-Level pro Dimension), was die FPS hoch hält.
+- Identische Meshes und Modelle wiederverwenden (Content-Keyed Loading dedupliziert).
+- Dynamische Lichter mit Schatten (bis zu 8 Lichter, 4 werfen gleichzeitig Schatten) für Tiefe ohne übermäßige Kosten.

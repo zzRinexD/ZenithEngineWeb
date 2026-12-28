@@ -1,0 +1,69 @@
+---
+title: Esportazione e distribuzione
+description: 'Come esportare il tuo gioco come eseguibile autonomo.'
+---
+
+Una volta che il tuo gioco funziona in modalità Play nell'editor, trasformarlo in un eseguibile autonomo per la distribuzione richiede solo pochi secondi.
+
+## 1. Come esportare il tuo progetto
+
+1. Apri il tuo progetto nell'editor visivo (`Zenith.exe`, GameDitor).
+2. Nella barra superiore, vai su **File → Export…**.
+3. Scegli una cartella di destinazione pulita e conferma l'esportazione.
+
+**Esportazione istantanea:** se hai `gn-runtime.exe` accanto all'eseguibile dell'editor (incluso per default nei download ufficiali), l'esportazione copia il runtime precompilato e impacchetta le tue scene e i tuoi asset in meno di un secondo, senza bisogno di Rust o di compilatori installati sulla tua macchina.
+
+## 1.1 Configurazione del gioco (zen.config)
+
+Fai clic sull'**icona dell'ingranaggio** nell'editor per aprire il pannello di configurazione del gioco (`zen.config`):
+
+- **Nome dell'eseguibile** (`.exe`).
+- **Titolo della finestra**.
+- **Icona** (`.ico`).
+- **Modalità finestra:** `Windowed`, `Maximized`, `BorderlessFullscreen` o `Fullscreen`.
+- **Risoluzione** e **scena iniziale**.
+
+## 1.2 Procedura guidata di esportazione
+
+La nuova **procedura guidata di esportazione** ti permette di:
+
+- **Selezionare le scene** da includere nell'esportazione.
+- Scegliere la modalità di impacchettamento:
+  - **Pacchetto binario** (`game.zpak`) — predefinito, impacchetta tutto in un unico binario.
+  - **Cartella aperta** — mantiene `scenes/` e `assets/` come file liberi (utile per i mod).
+
+## 1.3 Strumento a riga di comando `zenith`
+
+Uno strumento a riga di comando (`zenith`) viene fornito con l'editor per scripting e automazione:
+
+- `zenith create` — crea una nuova entità.
+- `zenith move` — sposta un'entità.
+- `zenith rotate` — ruota un'entità.
+- `zenith scale` — scala un'entità.
+- `zenith list` — elenca le entità di una scena.
+- `zenith inspect` — ispeziona un'entità o un componente.
+
+## 2. Struttura del gioco esportato
+
+Nella cartella di destinazione viene generata una struttura pulita, pronta per essere compressa in `.zip` e condivisa:
+
+```text
+MyGameExported/
+├─ MyGame.exe          # Standalone executable based on gn-runtime
+├─ game.zenproj        # Game configuration (window title, starting scene)
+├─ scenes/
+│  └─ main.zen         # Game scenes
+└─ assets/
+   ├─ models/          # 3D models (.glb / .gltf)
+   ├─ textures/        # Textures (.png / .jpg)
+   ├─ audio/           # Sounds and music
+   └─ scripts/         # Lua scripts of the game
+```
+
+## 3. Distribuzione e supporto ai mod
+
+- **Nessuna dipendenza esterna:** l'utente finale deve solo fare doppio clic su `MyGame.exe` su qualsiasi PC compatibile con Vulkan 1.3 (nessun installatore aggiuntivo).
+- **Compressione automatica delle texture:** le texture sono pre-comprese in BC1 (opache, risparmio VRAM 8×) o BC3 (trasparenti, risparmio VRAM 4×) e impacchettate come `.ztex` all'interno di `game.zpak`, così il gioco esportato si avvia istantaneamente e usa molta meno memoria video.
+- **Compatibile con i mod:** mantenere `scenes/` e `assets/` in cartelle standard accanto all'eseguibile permette alla community di modificare livelli, texture o script Lua facilmente, se scegli di consentirlo.
+- **Titolo della finestra:** all'esportazione, il titolo della finestra dell'eseguibile assume automaticamente il nome della scena iniziale (invece del nome interno del progetto di sviluppo).
+- **Interazioni native in `gn-runtime`:** tutte le interazioni del mouse, l'UI 2D/3D e la cattura del cursore funzionano nativamente nel runtime esportato.

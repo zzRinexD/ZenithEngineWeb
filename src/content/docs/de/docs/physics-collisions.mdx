@@ -1,0 +1,33 @@
+---
+title: 3D-Physik und Kollisionen
+description: 'Gewicht, Schwerkraft, Solidität und Kontakterkennung mit Rapier 3D.'
+---
+
+Sobald die Welt mit Entitäten, Modellen und Texturen bevölkert ist, folgt der nächste Schritt: ihr Gewicht, Schwerkraft, Solidität und Kontakterkennung zu geben.
+
+## 1. Wie Physik in Zenith Engine funktioniert
+
+- Die Simulation schreitet in **festen Schritten von 1/60 s** voran, gesteuert von **Rapier 3D**, mit Schwerkraft nach unten (9,81 m/s²).
+- Physik und Collider sind in zwei verschiedene Komponenten geteilt: `Collider` (die Kollisionsform) und `Physics` (die Dynamik des starren Körpers).
+- Der `Collider` definiert die Form; die `Physics`-Komponente definiert, wie sie sich bewegt.
+
+## 2. Die Collider-Komponente (Kollisionsformen)
+
+- **Schnelle analytische Formen:** `Box` (Einheitswürfel), `Sphere` (Einheitskugel), `Capsule` (Durchmesser 0,5 und Höhe 1,0), `Mesh` (Mesh der Entität, Trimesh oder Convex Hull) und `Plane` (endliches Quad).
+- Die tatsächliche Größe ergibt sich aus der Multiplikation der Einheitsform mit dem `Transform`-Scale.
+- **Schlüsseleigenschaften:** `offset` (lokale Verschiebung), `rotation`, `scale` (Multiplikator), `friction`, `restitution` (Elastizität) und `is_trigger` (unsichtbare Erkennungszone).
+- **Trigger:** erkennt Überlappung, ohne Bewegung zu blockieren; ideal für Checkpoints, Fallen oder Ziele.
+
+## 3. Die Physics-Komponente (starre Körper)
+
+- **Drei Körpertypen:**
+  - `Dynamic`: von Schwerkraft und Kräften beeinflusst.
+  - `Kinematic`: durch Code bewegt, stößt andere, ohne selbst gestoßen zu werden.
+  - `Static`: unbeweglich (Böden und Wände).
+- **Physikalische Parameter:** `mass` (Minimum 0,01), `use_gravity`, `pushable` (wenn false, wird ein `Dynamic` nicht von anderen gestoßen; er bewegt sich nur durch Schwerkraft oder Skripte) und `freeze_rotation` (Sperre pro Achse X/Y/Z, lebenswichtig, damit die Kapsel des Charakters nicht seitlich umfällt).
+
+## 4. Kontaktevents in Lua
+
+- `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)` und `on_trigger_exit(other)`.
+  - Das Argument `other` ist ein **String** mit dem Namen der anderen Entität, kein vollständiges Entitätsobjekt. Es hat kein `.name` und kein `:send()`. Verwenden Sie `world.find(other)`, wenn Sie auf die andere Entität zugreifen müssen.
+- Kräfte und Impulse anwenden: `physics.set_velocity`, `physics.apply_impulse`, `physics.apply_force`, `physics.get_velocity`.

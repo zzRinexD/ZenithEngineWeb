@@ -1,0 +1,30 @@
+---
+title: Scripting Lua
+description: 'Chaque Script possède sa propre VM Lua 5.4 : cycle de vie, variables publiques et contrôle d''entité.'
+---
+
+Chaque composant `Script` d'une entité exécute son propre code Lua 5.4 dans une machine virtuelle indépendante. Ainsi, un fichier `.lua` ne peut pas entrer en collision accidentelle avec un autre, et chacun possède son propre environnement et son propre état.
+
+## 1. Architecture d'exécution
+
+- Chaque `Script` possède sa **propre machine virtuelle Lua 5.4** : zéro collision accidentelle entre les fichiers `.lua`.
+- Les scripts ne s'exécutent qu'en **mode Play** (F5) : appuyer sur Échap (Stop) restaure la scène et détruit les machines.
+
+## 2. Flux d'exécution (cycle de vie)
+
+- **`start()`** : appelée une fois au démarrage du mode Play. Idéale pour initialiser l'état.
+- **`update(dt)`** : appelée une fois par frame. À utiliser pour le mouvement, l'entrée et la logique de jeu.
+- **`fixed_update(dt)`** : appelée à chaque pas fixe de physique (1/60 s). À utiliser pour la physique et le mouvement stable.
+- **Événements :** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus les événements d'UI (`on_click`, etc.).
+
+## 3. Variables publiques dans l'Inspector
+
+- Les variables publiques d'un script (champs numériques, booléens et chaînes en haut du fichier) sont détectées automatiquement et affichées dans l'Inspector.
+- Elles peuvent être réglées depuis l'éditeur sans toucher au code : par exemple `velocidad = 5.0` ou `activo = true`.
+- Les modifications s'appliquent en direct pendant le mode Play et sont enregistrées dans l'historique d'annulation/rétablissement.
+
+## 4. Contrôle de l'entité elle-même
+
+- Chaque script a accès à `entity` (son entité) et à ses composants : `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Également aux namespaces comme `physics`, `input`, `audio`, `world`, `time`, `log` et `game`.
+- Pour le catalogue complet des variables et des fonctions, voir les chapitres **Référence des variables** et **Référence des fonctions**.

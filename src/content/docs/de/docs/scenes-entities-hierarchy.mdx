@@ -1,0 +1,39 @@
+---
+title: Szenen, Entitäten und Hierarchie
+description: 'Wie eine Welt von innen aufgebaut wird: ECS, Hierarchie, Koordinatenräume, Beleuchtung/Kameras und .zen-Dateien.'
+---
+
+Eine Welt in Zenith Engine ist keine Sammlung loser Objekte: alles, was Sie sehen, ist eine Entität, und jede Entität ist im Grunde ein leerer Container, dem Sie Komponenten hinzufügen.
+
+## 1. Das Single-Entity-Prinzip (ECS)
+
+- Jede Entität startet leer in der Szene: es gibt keine separate Klasse von „Feind“, „Licht“ oder „UI-Element“. Der Unterschied liegt in den Komponenten, die sie hat.
+- Die Identitätskomponenten sind: `Transform` (lokale Position, Rotation und Skalierung), `MeshRenderer` (Mesh- und Material-Rendering), `Light` (directional-, point-, spot- oder area-Licht), `Camera` (Szenenkamera), `UI` (2D-Entität) und `Script` (Lua-Logik). Einer beliebigen Entität können ein `Collider` (Kollisionsform) und `Physics` (starre-Körper-Dynamik) hinzugefügt werden.
+- Ohne Komponenten existiert die Entität, tut aber nichts Sichtbares.
+
+## 2. Eltern-Kind-Hierarchie und Vererbung
+
+- Beziehungen werden mit `Parent`/`Children` verwaltet; im Editor werden sie durch Ziehen von Entitäten oder durch Erstellen der Hierarchie aus dem Hierarchie-Panel erstellt.
+- Wenn ein Kind an ein Elternteil gehängt wird, werden seine Transformationen im Raum des Elternteils interpretiert: Kinder folgen automatisch der Bewegung, Rotation und Skalierung des Elternteils.
+- Die Hierarchie lehnt Zyklen und Selbst-Parenting ab; `remove_parent` löst das Kind, und `despawn` zerstört rekursiv die Entität und ihre Nachkommen.
+- Ordner (leere Entitäten) helfen, große Szenen zu organisieren und den Baum lesbar zu halten.
+- Entitätsnamen sind innerhalb einer Szene strikt eindeutig: das Erstellen oder Umbenennen einer Entität auf einen vorhandenen Namen wird abgelehnt.
+- `Ctrl + D` dupliziert die ausgewählte Entität (oder den Ordner) unter Beibehaltung des ursprünglichen Elternteils/Ordners, mit intelligentem Naming: `Plane` → `Plane 2` → `Plane 3`, und `Player` → `Player (2)` → `Player (3)`.
+- Rechtsklick auf einen Ordner bietet Umbenennen und Prefab direkt darin erstellen.
+
+## 3. Die drei Koordinatenräume
+
+- **Lokal:** die eigene Transformation der Entität (`Transform`).
+- **Parental/global:** die Komposition mit dem Elternteil (`Global = parent × local`, in topologischer Reihenfolge, mit einer Eltern-Invers-Korrektur, falls nötig).
+- Kurz: Änderungen an einem Elternteil propagieren zu den Kindern, die ihm folgen, sodass die Hierarchie die Szene wie ein einziges Stück bewegt.
+
+## 4. Beleuchtung und Szenenkameras
+
+- Lichter gibt es in vier Arten, pro Entität wählbar: **directional** (unendliches Sonnenlicht, keine Abschwächung, Richtung -Z im lokalen Raum), **point** (strahlt in alle Richtungen von seiner Position, mit Reichweite), **spot** (Kegel um -Z im lokalen Raum, mit innerem und äußerem Winkel in Grad plus Reichweite) und **area** (quadratischer Emitter der Seite `size` in der lokalen XY-Ebene, mit Reichweite). Jedes Licht hat Farbe, Intensität und ein `casts_shadow`-Flag. Mehrere Lichter können koexistieren (bis zu 8) und ihre Beiträge addieren sich; dynamische Schatten funktionieren gleichzeitig, aber nur die **ersten 4 mit `casts_shadow` markierten Lichter** werfen eine Shadow Map (die restlichen leuchten ohne Schatten).
+- Aktive Kameras (`Camera`) definieren, was der Spieler beim Start des Spiels sieht.
+- **Praktischer Tipp für Erste-/Dritte-Person-Kameras:** platzieren Sie die `Camera` (oder eine leere Pivot-Entität) als **direktes Kind** der Spielerentität. Sie erbt automatisch Position und Rotation des Spielers, sodass Sie eine Erste- oder Dritte-Person-Kamera ohne Follow-Skript erhalten. Passen Sie den lokalen Offset des Kindes (z. B. `0, 1.6, 0` für Augenhöhe) an, um die Sicht zu verfeinern.
+
+## 5. Szenendateien (.zen)
+
+- Szenen werden als lesbarer Text (JSON) in `scenes/` gespeichert, sodass Sie die Datei mit jedem Texteditor bearbeiten können.
+- Ein Projekt kann mehrere Szenen enthalten, eine pro Datei.

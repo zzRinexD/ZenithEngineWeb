@@ -1,0 +1,30 @@
+---
+title: Skrypty w Lua
+description: 'Każdy Script ma własną VM Lua 5.4: cykl życia, zmienne publiczne i kontrola encji.'
+---
+
+Każdy komponent `Script` encji wykonuje własny kod Lua 5.4 w niezależnej maszynie wirtualnej. Dzięki temu plik `.lua` nie może przypadkowo zderzyć się z innym, a każdy ma własne środowisko i stan.
+
+## 1. Architektura wykonania
+
+- Każdy `Script` ma **własną maszynę wirtualną Lua 5.4**: zero przypadkowych kolizji między plikami `.lua`.
+- Skrypty działają tylko w **trybie Play** (F5): naciśnięcie Esc (Stop) przywraca scenę i niszczy maszyny.
+
+## 2. Przepływ wykonania (cykl życia)
+
+- **`start()`**: wywoływane raz przy starcie trybu Play. Idealne do inicjalizacji stanu.
+- **`update(dt)`**: wywoływane raz na klatkę. Używaj do ruchu, wejścia i logiki gry.
+- **`fixed_update(dt)`**: wywoływane na każdy ustalony krok fizyki (1/60 s). Używaj do fizyki i stabilnego ruchu.
+- **Zdarzenia:** `on_collision(other)`, `on_collision_exit(other)`, `on_trigger(other)`, `on_trigger_exit(other)`, `on_message(message, data)`, plus zdarzenia UI (`on_click` itd.).
+
+## 3. Zmienne publiczne w Inspectorze
+
+- Zmienne publiczne skryptu (pola numeryczne, logiczne i stringowe na górze) są wykrywane automatycznie i wyświetlane w Inspectorze.
+- Można je dostroić w edytorze bez dotykania kodu: na przykład `velocidad = 5.0` albo `activo = true`.
+- Zmiany stosują się na żywo w trybie Play i są rejestrowane w historii cofnij/ponów.
+
+## 4. Kontrola samej encji
+
+- Każdy skrypt ma dostęp do `entity` (swojej encji) i jej komponentów: `entity.position`, `entity.rotation`, `entity.scale`, `entity.collider`, `entity.light`, `entity.physics`.
+- Również do przestrzeni nazw takich jak `physics`, `input`, `audio`, `world`, `time`, `log` i `game`.
+- Pełny katalog zmiennych i funkcji znajdziesz w rozdziałach **Dokumentacja zmiennych** i **Dokumentacja funkcji**.

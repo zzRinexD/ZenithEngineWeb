@@ -1,0 +1,32 @@
+---
+title: 2D- und räumliches 3D-Audio
+description: 'Sound auf Abruf: globales 2D und räumliches 3D, an Entitäten gebunden.'
+---
+
+Der Sound des Spiels wird aufgebaut, indem aus Lua heraus Klänge ausgelöst werden, wenn Ereignisse stattfinden: Musik, Effekte und räumlicher 3D-Sound, an Entitäten gebunden.
+
+## 1. Die Audio-auf-Abruf-Philosophie
+
+- In Zenith Engine gibt es keine Audio-Entitäten, die die Hierarchie zustellen: Klänge sind Ressourcen in `assets/audio/` (`.wav`, `.ogg`, `.mp3`), die direkt aus Lua ausgelöst werden, wenn Ereignisse stattfinden.
+- Der Motor verwaltet einen Mixer, einen Sample-Cache im RAM und einen Listener; Sie müssen keine „Lautsprecher“ in der Szene platzieren. Samples werden einmal von der Festplatte gelesen und wiederverwendet, und ohne Ausgabegerät läuft der Motor im stillen Modus (kein Panic).
+- Der Listener folgt der aktiven `Camera` der Szene (Position und Ausrichtung), mit zwei Ohren, 0,18 m entlang der rechten Achse der Kamera auseinander.
+
+## 2. 2D-Audio (Musik und globale Effekte)
+
+- **Einmalige Wiedergabe:** `audio.play(path, volume)` für Buttons, Warnungen oder positionslose Effekte.
+- **Loopende Hintergrundmusik:** `audio.play_loop(path, volume)` für kontinuierliches Looping.
+- `volume` ist optional (Standard 1,0) und wird auf 0..1 begrenzt.
+
+## 3. Räumliches 3D-Audio (positionsbezogen und an Entitäten gebunden)
+
+- **Distanzdämpfung:** linear, mit Volume 1 am Listener und 0 bei maximaler Distanz (Standard 25 m).
+- **Feste Position:** `audio.play_at(path, position, options)` löst einen Klang an Weltkoordinaten aus.
+- **An eine Entität gebunden:** `audio.play_on(path, entity, options)` (einmalig) und `audio.loop_on(path, entity, options)` (loopend), ideal für Motoren, Fackeln oder Schritte. Der Klang folgt der Entität, während sie sich bewegt.
+- `options` ist eine optionale Tabelle mit `volume` (0..1) und `max_dist` (maximal hörbare Distanz).
+
+## 4. Steuerung pro Kanal
+
+- Jede Wiedergabe gibt eine opake `id` (gültig innerhalb des Play-Modus) zurück, mit der der Kanal gesteuert wird.
+- `audio.pause(id)`, `audio.resume(id)` (behält die Position), `audio.set_volume(id, volume)` und `audio.stop(id)`.
+- `audio.stop_all()` stoppt alle Kanäle auf einmal.
+- Während der globalen Pause des Play-Modus (`F6`) wird auch Audio pausiert und bei Fortsetzung des Plays fortgesetzt.
