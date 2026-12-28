@@ -2,15 +2,27 @@
  * Idiomas de la web y textos de la landing.
  *
  * - `en` es el idioma principal y vive en la raíz (`/`).
- * - Cada idioma adicional vive bajo su prefijo (`/es/`) y su documentación
+ * - Cada idioma adicional vive bajo su prefijo (`/<código>/`) y su documentación
  *   en `/<código>/docs/`.
- * - `en` está tipado como `typeof es`, así que TypeScript obliga a que ambas
- *   traducciones tengan exactamente las mismas claves.
+ * - Todos los diccionarios están tipados como `Translation` (`typeof es`), así
+ *   que TypeScript obliga a que tengan exactamente las mismas claves.
  *
- * Para añadir un idioma: añádelo a `languages`, crea su diccionario con la
- * misma forma que `es`, registra sus docs en `astro.config.mjs` y crea sus
- * páginas (`src/pages/<código>/index.astro` + docs en `src/content/docs/<código>/`).
+ * Para añadir un idioma: añádelo a `languages`, crea su diccionario en
+ * `src/i18n/locales/`, regístralo en `translations`, añade su locale y labels
+ * en `astro.config.mjs`, y crea sus páginas (`src/pages/<código>/index.astro`
+ * + docs en `src/content/docs/<código>/`).
  */
+
+import { pt } from './locales/pt';
+import { fr } from './locales/fr';
+import { it } from './locales/it';
+import { de } from './locales/de';
+import { ru } from './locales/ru';
+import { pl } from './locales/pl';
+import { ja } from './locales/ja';
+import { zhHans } from './locales/zh-hans';
+import { zhHant } from './locales/zh-hant';
+import { ko } from './locales/ko';
 
 export const languages = {
 	en: {
@@ -26,6 +38,76 @@ export const languages = {
 		htmlLang: 'es',
 		base: '/es/',
 		docs: '/es/docs/',
+	},
+	pt: {
+		label: 'Português',
+		short: 'PT',
+		htmlLang: 'pt',
+		base: '/pt/',
+		docs: '/pt/docs/',
+	},
+	fr: {
+		label: 'Français',
+		short: 'FR',
+		htmlLang: 'fr',
+		base: '/fr/',
+		docs: '/fr/docs/',
+	},
+	it: {
+		label: 'Italiano',
+		short: 'IT',
+		htmlLang: 'it',
+		base: '/it/',
+		docs: '/it/docs/',
+	},
+	de: {
+		label: 'Deutsch',
+		short: 'DE',
+		htmlLang: 'de',
+		base: '/de/',
+		docs: '/de/docs/',
+	},
+	ru: {
+		label: 'Русский',
+		short: 'RU',
+		htmlLang: 'ru',
+		base: '/ru/',
+		docs: '/ru/docs/',
+	},
+	pl: {
+		label: 'Polski',
+		short: 'PL',
+		htmlLang: 'pl',
+		base: '/pl/',
+		docs: '/pl/docs/',
+	},
+	ja: {
+		label: '日本語',
+		short: 'JA',
+		htmlLang: 'ja',
+		base: '/ja/',
+		docs: '/ja/docs/',
+	},
+	'zh-hans': {
+		label: '简体中文',
+		short: '简中',
+		htmlLang: 'zh-Hans',
+		base: '/zh-hans/',
+		docs: '/zh-hans/docs/',
+	},
+	'zh-hant': {
+		label: '繁體中文',
+		short: '繁中',
+		htmlLang: 'zh-Hant',
+		base: '/zh-hant/',
+		docs: '/zh-hant/docs/',
+	},
+	ko: {
+		label: '한국어',
+		short: 'KO',
+		htmlLang: 'ko',
+		base: '/ko/',
+		docs: '/ko/docs/',
 	},
 } as const;
 
@@ -224,7 +306,9 @@ const es = {
 	},
 };
 
-const en: typeof es = {
+export type Translation = typeof es;
+
+const en: Translation = {
 	size: '12.5 MB',
 	skipLink: 'Skip to content',
 	meta: {
@@ -408,4 +492,17 @@ const en: typeof es = {
 	},
 };
 
-export const translations: Record<Lang, typeof es> = { en, es };
+export const translations: Record<Lang, Translation> = {
+	en,
+	es,
+	pt,
+	fr,
+	it,
+	de,
+	ru,
+	pl,
+	ja,
+	'zh-hans': zhHans,
+	'zh-hant': zhHant,
+	ko,
+};
